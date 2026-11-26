@@ -1,0 +1,6318 @@
+{
+ "behaviour": {
+  "EURUSD": {
+   "rango_diario_medio_pips": 72.7,
+   "rango_medio_vela_5min_pips": 3.71,
+   "coste_tipico_pips": 1.2,
+   "coste_vs_vela_5min_pct": 32.4,
+   "volatilidad_por_hora_utc_pips_5min": {
+    "0": 2.5,
+    "1": 3.3,
+    "2": 3.2,
+    "3": 2.6,
+    "4": 2.3,
+    "5": 2.3,
+    "6": 2.9,
+    "7": 4.4,
+    "8": 4.9,
+    "9": 4.5,
+    "10": 3.9,
+    "11": 3.9,
+    "12": 4.3,
+    "13": 5.9,
+    "14": 5.8,
+    "15": 6.3,
+    "16": 5.1,
+    "17": 4.1,
+    "18": 3.6,
+    "19": 3.4,
+    "20": 2.9,
+    "21": 2.3,
+    "22": 2.2,
+    "23": 2.4
+   },
+   "precio": {
+    "2025": {
+     "inicio": 1.03503,
+     "fin": 1.17506,
+     "cambio_pct": 13.53
+    },
+    "2026_ene_oct": {
+     "inicio": 1.17387,
+     "fin": 1.11591,
+     "cambio_pct": -4.94
+    }
+   }
+  },
+  "GBPUSD": {
+   "rango_diario_medio_pips": 86.0,
+   "rango_medio_vela_5min_pips": 4.44,
+   "coste_tipico_pips": 1.6,
+   "coste_vs_vela_5min_pct": 36.1,
+   "volatilidad_por_hora_utc_pips_5min": {
+    "0": 2.8,
+    "1": 3.7,
+    "2": 3.6,
+    "3": 3.0,
+    "4": 2.6,
+    "5": 2.6,
+    "6": 3.3,
+    "7": 5.4,
+    "8": 6.0,
+    "9": 5.5,
+    "10": 4.8,
+    "11": 4.9,
+    "12": 5.3,
+    "13": 6.8,
+    "14": 6.9,
+    "15": 7.6,
+    "16": 6.0,
+    "17": 4.8,
+    "18": 4.3,
+    "19": 3.9,
+    "20": 3.3,
+    "21": 2.9,
+    "22": 3.7,
+    "23": 2.8
+   },
+   "precio": {
+    "2025": {
+     "inicio": 1.25134,
+     "fin": 1.34735,
+     "cambio_pct": 7.67
+    },
+    "2026_ene_oct": {
+     "inicio": 1.34643,
+     "fin": 1.33887,
+     "cambio_pct": -0.56
+    }
+   }
+  },
+  "USDJPY": {
+   "rango_diario_medio_pips": 118.7,
+   "rango_medio_vela_5min_pips": 5.95,
+   "coste_tipico_pips": 1.4,
+   "coste_vs_vela_5min_pct": 23.5,
+   "volatilidad_por_hora_utc_pips_5min": {
+    "0": 6.3,
+    "1": 7.7,
+    "2": 6.5,
+    "3": 5.2,
+    "4": 4.7,
+    "5": 4.9,
+    "6": 5.5,
+    "7": 7.0,
+    "8": 7.4,
+    "9": 6.6,
+    "10": 5.5,
+    "11": 5.2,
+    "12": 5.8,
+    "13": 8.2,
+    "14": 8.4,
+    "15": 8.8,
+    "16": 6.8,
+    "17": 5.5,
+    "18": 5.1,
+    "19": 4.8,
+    "20": 4.2,
+    "21": 3.6,
+    "22": 4.0,
+    "23": 5.0
+   },
+   "precio": {
+    "2025": {
+     "inicio": 157.151,
+     "fin": 156.722,
+     "cambio_pct": -0.27
+    },
+    "2026_ene_oct": {
+     "inicio": 156.501,
+     "fin": 157.574,
+     "cambio_pct": 0.69
+    }
+   }
+  },
+  "XAUUSD": {
+   "rango_diario_medio_pips": 865.3,
+   "rango_medio_vela_5min_pips": 45.66,
+   "coste_tipico_pips": 3.0,
+   "coste_vs_vela_5min_pct": 6.6,
+   "volatilidad_por_hora_utc_pips_5min": {
+    "0": 39.3,
+    "1": 53.5,
+    "2": 56.0,
+    "3": 42.7,
+    "4": 33.7,
+    "5": 34.6,
+    "6": 44.1,
+    "7": 43.4,
+    "8": 44.8,
+    "9": 42.4,
+    "10": 38.4,
+    "11": 38.5,
+    "12": 42.3,
+    "13": 61.7,
+    "14": 71.6,
+    "15": 70.1,
+    "16": 54.4,
+    "17": 44.3,
+    "18": 41.8,
+    "19": 39.6,
+    "20": 37.7,
+    "21": 27.0,
+    "22": 62.2,
+    "23": 44.2
+   },
+   "precio": {
+    "2025": {
+     "inicio": 2625.098,
+     "fin": 4347.805,
+     "cambio_pct": 65.62
+    },
+    "2026_ene_oct": {
+     "inicio": 4323.698,
+     "fin": 3875.165,
+     "cambio_pct": -10.37
+    }
+   }
+  }
+ },
+ "results": [
+  {
+   "pair": "EURUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 1.0, (30, 70))",
+   "train_bajo": {
+    "trades": 513,
+    "win_rate": 31.2,
+    "net_pips_per_trade": -0.31,
+    "usd_total_0.01lot": -15.85,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -28.67,
+    "avg_minutes": 25.4
+   },
+   "test_bajo": {
+    "trades": 452,
+    "win_rate": 31.0,
+    "net_pips_per_trade": -0.39,
+    "usd_total_0.01lot": -17.8,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -22.7,
+    "avg_minutes": 26.1
+   },
+   "train_tipico": {
+    "trades": 513,
+    "win_rate": 29.6,
+    "net_pips_per_trade": -0.91,
+    "usd_total_0.01lot": -46.63,
+    "profit_factor": 0.7,
+    "max_drawdown_usd_0.01lot": -49.72,
+    "avg_minutes": 25.4
+   },
+   "test_tipico": {
+    "trades": 452,
+    "win_rate": 30.1,
+    "net_pips_per_trade": -0.99,
+    "usd_total_0.01lot": -44.92,
+    "profit_factor": 0.61,
+    "max_drawdown_usd_0.01lot": -48.16,
+    "avg_minutes": 26.1
+   },
+   "train_alto": {
+    "trades": 513,
+    "win_rate": 28.1,
+    "net_pips_per_trade": -1.71,
+    "usd_total_0.01lot": -87.67,
+    "profit_factor": 0.52,
+    "max_drawdown_usd_0.01lot": -88.5,
+    "avg_minutes": 25.4
+   },
+   "test_alto": {
+    "trades": 452,
+    "win_rate": 28.1,
+    "net_pips_per_trade": -1.79,
+    "usd_total_0.01lot": -81.08,
+    "profit_factor": 0.43,
+    "max_drawdown_usd_0.01lot": -82.42,
+    "avg_minutes": 26.1
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 1.0, (25, 75))",
+   "train_bajo": {
+    "trades": 230,
+    "win_rate": 28.7,
+    "net_pips_per_trade": -0.46,
+    "usd_total_0.01lot": -10.62,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -12.18,
+    "avg_minutes": 24.4
+   },
+   "test_bajo": {
+    "trades": 215,
+    "win_rate": 28.8,
+    "net_pips_per_trade": -0.5,
+    "usd_total_0.01lot": -10.7,
+    "profit_factor": 0.8,
+    "max_drawdown_usd_0.01lot": -18.12,
+    "avg_minutes": 27.4
+   },
+   "train_tipico": {
+    "trades": 230,
+    "win_rate": 26.5,
+    "net_pips_per_trade": -1.06,
+    "usd_total_0.01lot": -24.42,
+    "profit_factor": 0.68,
+    "max_drawdown_usd_0.01lot": -25.86,
+    "avg_minutes": 24.4
+   },
+   "test_tipico": {
+    "trades": 215,
+    "win_rate": 27.9,
+    "net_pips_per_trade": -1.1,
+    "usd_total_0.01lot": -23.6,
+    "profit_factor": 0.62,
+    "max_drawdown_usd_0.01lot": -29.22,
+    "avg_minutes": 27.4
+   },
+   "train_alto": {
+    "trades": 230,
+    "win_rate": 25.7,
+    "net_pips_per_trade": -1.86,
+    "usd_total_0.01lot": -42.82,
+    "profit_factor": 0.53,
+    "max_drawdown_usd_0.01lot": -44.1,
+    "avg_minutes": 24.4
+   },
+   "test_alto": {
+    "trades": 215,
+    "win_rate": 27.0,
+    "net_pips_per_trade": -1.9,
+    "usd_total_0.01lot": -40.8,
+    "profit_factor": 0.46,
+    "max_drawdown_usd_0.01lot": -44.41,
+    "avg_minutes": 27.4
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 2.0, (30, 70))",
+   "train_bajo": {
+    "trades": 404,
+    "win_rate": 45.0,
+    "net_pips_per_trade": -0.16,
+    "usd_total_0.01lot": -6.62,
+    "profit_factor": 0.95,
+    "max_drawdown_usd_0.01lot": -19.47,
+    "avg_minutes": 38.8
+   },
+   "test_bajo": {
+    "trades": 354,
+    "win_rate": 42.1,
+    "net_pips_per_trade": -0.59,
+    "usd_total_0.01lot": -20.79,
+    "profit_factor": 0.78,
+    "max_drawdown_usd_0.01lot": -23.54,
+    "avg_minutes": 39.1
+   },
+   "train_tipico": {
+    "trades": 404,
+    "win_rate": 43.3,
+    "net_pips_per_trade": -0.76,
+    "usd_total_0.01lot": -30.86,
+    "profit_factor": 0.78,
+    "max_drawdown_usd_0.01lot": -35.67,
+    "avg_minutes": 38.8
+   },
+   "test_tipico": {
+    "trades": 354,
+    "win_rate": 39.5,
+    "net_pips_per_trade": -1.19,
+    "usd_total_0.01lot": -42.03,
+    "profit_factor": 0.61,
+    "max_drawdown_usd_0.01lot": -44.3,
+    "avg_minutes": 39.1
+   },
+   "train_alto": {
+    "trades": 404,
+    "win_rate": 39.6,
+    "net_pips_per_trade": -1.56,
+    "usd_total_0.01lot": -63.18,
+    "profit_factor": 0.61,
+    "max_drawdown_usd_0.01lot": -64.51,
+    "avg_minutes": 38.8
+   },
+   "test_alto": {
+    "trades": 354,
+    "win_rate": 35.3,
+    "net_pips_per_trade": -1.99,
+    "usd_total_0.01lot": -70.35,
+    "profit_factor": 0.44,
+    "max_drawdown_usd_0.01lot": -71.98,
+    "avg_minutes": 39.1
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 2.0, (25, 75))",
+   "train_bajo": {
+    "trades": 186,
+    "win_rate": 41.9,
+    "net_pips_per_trade": -0.36,
+    "usd_total_0.01lot": -6.6,
+    "profit_factor": 0.9,
+    "max_drawdown_usd_0.01lot": -9.45,
+    "avg_minutes": 38.4
+   },
+   "test_bajo": {
+    "trades": 166,
+    "win_rate": 40.4,
+    "net_pips_per_trade": -1.11,
+    "usd_total_0.01lot": -18.36,
+    "profit_factor": 0.67,
+    "max_drawdown_usd_0.01lot": -22.23,
+    "avg_minutes": 41.1
+   },
+   "train_tipico": {
+    "trades": 186,
+    "win_rate": 38.2,
+    "net_pips_per_trade": -0.96,
+    "usd_total_0.01lot": -17.76,
+    "profit_factor": 0.76,
+    "max_drawdown_usd_0.01lot": -19.64,
+    "avg_minutes": 38.4
+   },
+   "test_tipico": {
+    "trades": 166,
+    "win_rate": 37.3,
+    "net_pips_per_trade": -1.71,
+    "usd_total_0.01lot": -28.32,
+    "profit_factor": 0.54,
+    "max_drawdown_usd_0.01lot": -31.23,
+    "avg_minutes": 41.1
+   },
+   "train_alto": {
+    "trades": 186,
+    "win_rate": 35.5,
+    "net_pips_per_trade": -1.76,
+    "usd_total_0.01lot": -32.64,
+    "profit_factor": 0.61,
+    "max_drawdown_usd_0.01lot": -33.93,
+    "avg_minutes": 38.4
+   },
+   "test_alto": {
+    "trades": 166,
+    "win_rate": 34.3,
+    "net_pips_per_trade": -2.51,
+    "usd_total_0.01lot": -41.6,
+    "profit_factor": 0.41,
+    "max_drawdown_usd_0.01lot": -43.56,
+    "avg_minutes": 41.1
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 1.0, (30, 70))",
+   "train_bajo": {
+    "trades": 258,
+    "win_rate": 30.6,
+    "net_pips_per_trade": -0.16,
+    "usd_total_0.01lot": -4.23,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -13.2,
+    "avg_minutes": 24.4
+   },
+   "test_bajo": {
+    "trades": 202,
+    "win_rate": 32.7,
+    "net_pips_per_trade": -0.13,
+    "usd_total_0.01lot": -2.61,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -8.33,
+    "avg_minutes": 25.5
+   },
+   "train_tipico": {
+    "trades": 258,
+    "win_rate": 29.5,
+    "net_pips_per_trade": -0.76,
+    "usd_total_0.01lot": -19.71,
+    "profit_factor": 0.75,
+    "max_drawdown_usd_0.01lot": -23.87,
+    "avg_minutes": 24.4
+   },
+   "test_tipico": {
+    "trades": 202,
+    "win_rate": 31.7,
+    "net_pips_per_trade": -0.73,
+    "usd_total_0.01lot": -14.73,
+    "profit_factor": 0.7,
+    "max_drawdown_usd_0.01lot": -18.16,
+    "avg_minutes": 25.5
+   },
+   "train_alto": {
+    "trades": 258,
+    "win_rate": 27.1,
+    "net_pips_per_trade": -1.56,
+    "usd_total_0.01lot": -40.35,
+    "profit_factor": 0.57,
+    "max_drawdown_usd_0.01lot": -41.04,
+    "avg_minutes": 24.4
+   },
+   "test_alto": {
+    "trades": 202,
+    "win_rate": 29.7,
+    "net_pips_per_trade": -1.53,
+    "usd_total_0.01lot": -30.89,
+    "profit_factor": 0.49,
+    "max_drawdown_usd_0.01lot": -32.0,
+    "avg_minutes": 25.5
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 1.0, (25, 75))",
+   "train_bajo": {
+    "trades": 133,
+    "win_rate": 29.3,
+    "net_pips_per_trade": 0.01,
+    "usd_total_0.01lot": 0.17,
+    "profit_factor": 1.0,
+    "max_drawdown_usd_0.01lot": -8.46,
+    "avg_minutes": 23.6
+   },
+   "test_bajo": {
+    "trades": 97,
+    "win_rate": 27.8,
+    "net_pips_per_trade": -0.38,
+    "usd_total_0.01lot": -3.68,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -11.22,
+    "avg_minutes": 25.9
+   },
+   "train_tipico": {
+    "trades": 133,
+    "win_rate": 27.1,
+    "net_pips_per_trade": -0.59,
+    "usd_total_0.01lot": -7.81,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -10.91,
+    "avg_minutes": 23.6
+   },
+   "test_tipico": {
+    "trades": 97,
+    "win_rate": 26.8,
+    "net_pips_per_trade": -0.98,
+    "usd_total_0.01lot": -9.5,
+    "profit_factor": 0.66,
+    "max_drawdown_usd_0.01lot": -15.62,
+    "avg_minutes": 25.9
+   },
+   "train_alto": {
+    "trades": 133,
+    "win_rate": 25.6,
+    "net_pips_per_trade": -1.39,
+    "usd_total_0.01lot": -18.45,
+    "profit_factor": 0.64,
+    "max_drawdown_usd_0.01lot": -19.73,
+    "avg_minutes": 23.6
+   },
+   "test_alto": {
+    "trades": 97,
+    "win_rate": 26.8,
+    "net_pips_per_trade": -1.78,
+    "usd_total_0.01lot": -17.26,
+    "profit_factor": 0.49,
+    "max_drawdown_usd_0.01lot": -21.94,
+    "avg_minutes": 25.9
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 2.0, (30, 70))",
+   "train_bajo": {
+    "trades": 224,
+    "win_rate": 46.0,
+    "net_pips_per_trade": 0.02,
+    "usd_total_0.01lot": 0.42,
+    "profit_factor": 1.01,
+    "max_drawdown_usd_0.01lot": -13.1,
+    "avg_minutes": 38.0
+   },
+   "test_bajo": {
+    "trades": 177,
+    "win_rate": 46.3,
+    "net_pips_per_trade": -0.32,
+    "usd_total_0.01lot": -5.72,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -10.59,
+    "avg_minutes": 37.1
+   },
+   "train_tipico": {
+    "trades": 224,
+    "win_rate": 43.8,
+    "net_pips_per_trade": -0.58,
+    "usd_total_0.01lot": -13.02,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -21.26,
+    "avg_minutes": 38.0
+   },
+   "test_tipico": {
+    "trades": 177,
+    "win_rate": 42.9,
+    "net_pips_per_trade": -0.92,
+    "usd_total_0.01lot": -16.34,
+    "profit_factor": 0.7,
+    "max_drawdown_usd_0.01lot": -20.07,
+    "avg_minutes": 37.1
+   },
+   "train_alto": {
+    "trades": 224,
+    "win_rate": 39.7,
+    "net_pips_per_trade": -1.38,
+    "usd_total_0.01lot": -30.94,
+    "profit_factor": 0.67,
+    "max_drawdown_usd_0.01lot": -33.23,
+    "avg_minutes": 38.0
+   },
+   "test_alto": {
+    "trades": 177,
+    "win_rate": 39.0,
+    "net_pips_per_trade": -1.72,
+    "usd_total_0.01lot": -30.5,
+    "profit_factor": 0.51,
+    "max_drawdown_usd_0.01lot": -32.71,
+    "avg_minutes": 37.1
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 2.0, (25, 75))",
+   "train_bajo": {
+    "trades": 111,
+    "win_rate": 43.2,
+    "net_pips_per_trade": 0.13,
+    "usd_total_0.01lot": 1.44,
+    "profit_factor": 1.04,
+    "max_drawdown_usd_0.01lot": -7.58,
+    "avg_minutes": 36.6
+   },
+   "test_bajo": {
+    "trades": 85,
+    "win_rate": 41.2,
+    "net_pips_per_trade": -1.07,
+    "usd_total_0.01lot": -9.08,
+    "profit_factor": 0.7,
+    "max_drawdown_usd_0.01lot": -14.49,
+    "avg_minutes": 38.3
+   },
+   "train_tipico": {
+    "trades": 111,
+    "win_rate": 37.8,
+    "net_pips_per_trade": -0.47,
+    "usd_total_0.01lot": -5.22,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -11.23,
+    "avg_minutes": 36.6
+   },
+   "test_tipico": {
+    "trades": 85,
+    "win_rate": 38.8,
+    "net_pips_per_trade": -1.67,
+    "usd_total_0.01lot": -14.18,
+    "profit_factor": 0.57,
+    "max_drawdown_usd_0.01lot": -18.58,
+    "avg_minutes": 38.3
+   },
+   "train_alto": {
+    "trades": 111,
+    "win_rate": 35.1,
+    "net_pips_per_trade": -1.27,
+    "usd_total_0.01lot": -14.1,
+    "profit_factor": 0.72,
+    "max_drawdown_usd_0.01lot": -16.64,
+    "avg_minutes": 36.6
+   },
+   "test_alto": {
+    "trades": 85,
+    "win_rate": 36.5,
+    "net_pips_per_trade": -2.47,
+    "usd_total_0.01lot": -20.98,
+    "profit_factor": 0.44,
+    "max_drawdown_usd_0.01lot": -24.34,
+    "avg_minutes": 38.3
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(0.5, 1.0)",
+   "train_bajo": {
+    "trades": 206,
+    "win_rate": 45.6,
+    "net_pips_per_trade": -2.96,
+    "usd_total_0.01lot": -60.95,
+    "profit_factor": 0.67,
+    "max_drawdown_usd_0.01lot": -66.02,
+    "avg_minutes": 94.3
+   },
+   "test_bajo": {
+    "trades": 174,
+    "win_rate": 52.3,
+    "net_pips_per_trade": -0.24,
+    "usd_total_0.01lot": -4.2,
+    "profit_factor": 0.96,
+    "max_drawdown_usd_0.01lot": -19.8,
+    "avg_minutes": 103.3
+   },
+   "train_tipico": {
+    "trades": 206,
+    "win_rate": 45.6,
+    "net_pips_per_trade": -3.56,
+    "usd_total_0.01lot": -73.31,
+    "profit_factor": 0.61,
+    "max_drawdown_usd_0.01lot": -76.11,
+    "avg_minutes": 94.3
+   },
+   "test_tipico": {
+    "trades": 174,
+    "win_rate": 52.3,
+    "net_pips_per_trade": -0.84,
+    "usd_total_0.01lot": -14.64,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -27.12,
+    "avg_minutes": 103.3
+   },
+   "train_alto": {
+    "trades": 206,
+    "win_rate": 45.6,
+    "net_pips_per_trade": -4.36,
+    "usd_total_0.01lot": -89.79,
+    "profit_factor": 0.55,
+    "max_drawdown_usd_0.01lot": -92.19,
+    "avg_minutes": 94.3
+   },
+   "test_alto": {
+    "trades": 174,
+    "win_rate": 52.3,
+    "net_pips_per_trade": -1.64,
+    "usd_total_0.01lot": -28.56,
+    "profit_factor": 0.73,
+    "max_drawdown_usd_0.01lot": -36.88,
+    "avg_minutes": 103.3
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(0.5, 1.5)",
+   "train_bajo": {
+    "trades": 206,
+    "win_rate": 38.8,
+    "net_pips_per_trade": -1.98,
+    "usd_total_0.01lot": -40.78,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -64.97,
+    "avg_minutes": 134.0
+   },
+   "test_bajo": {
+    "trades": 174,
+    "win_rate": 46.6,
+    "net_pips_per_trade": 0.97,
+    "usd_total_0.01lot": 16.88,
+    "profit_factor": 1.16,
+    "max_drawdown_usd_0.01lot": -15.47,
+    "avg_minutes": 141.9
+   },
+   "train_tipico": {
+    "trades": 206,
+    "win_rate": 38.8,
+    "net_pips_per_trade": -2.58,
+    "usd_total_0.01lot": -53.14,
+    "profit_factor": 0.74,
+    "max_drawdown_usd_0.01lot": -74.03,
+    "avg_minutes": 134.0
+   },
+   "test_tipico": {
+    "trades": 174,
+    "win_rate": 46.6,
+    "net_pips_per_trade": 0.37,
+    "usd_total_0.01lot": 6.44,
+    "profit_factor": 1.06,
+    "max_drawdown_usd_0.01lot": -17.21,
+    "avg_minutes": 141.9
+   },
+   "train_alto": {
+    "trades": 206,
+    "win_rate": 38.8,
+    "net_pips_per_trade": -3.38,
+    "usd_total_0.01lot": -69.62,
+    "profit_factor": 0.68,
+    "max_drawdown_usd_0.01lot": -86.11,
+    "avg_minutes": 134.0
+   },
+   "test_alto": {
+    "trades": 174,
+    "win_rate": 46.6,
+    "net_pips_per_trade": -0.43,
+    "usd_total_0.01lot": -7.48,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -22.83,
+    "avg_minutes": 141.9
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(0.5, 2.0)",
+   "train_bajo": {
+    "trades": 206,
+    "win_rate": 33.0,
+    "net_pips_per_trade": -1.7,
+    "usd_total_0.01lot": -34.96,
+    "profit_factor": 0.83,
+    "max_drawdown_usd_0.01lot": -60.8,
+    "avg_minutes": 154.5
+   },
+   "test_bajo": {
+    "trades": 174,
+    "win_rate": 41.4,
+    "net_pips_per_trade": 0.69,
+    "usd_total_0.01lot": 12.08,
+    "profit_factor": 1.11,
+    "max_drawdown_usd_0.01lot": -22.86,
+    "avg_minutes": 183.4
+   },
+   "train_tipico": {
+    "trades": 206,
+    "win_rate": 33.0,
+    "net_pips_per_trade": -2.3,
+    "usd_total_0.01lot": -47.32,
+    "profit_factor": 0.78,
+    "max_drawdown_usd_0.01lot": -69.98,
+    "avg_minutes": 154.5
+   },
+   "test_tipico": {
+    "trades": 174,
+    "win_rate": 41.4,
+    "net_pips_per_trade": 0.09,
+    "usd_total_0.01lot": 1.64,
+    "profit_factor": 1.01,
+    "max_drawdown_usd_0.01lot": -25.86,
+    "avg_minutes": 183.4
+   },
+   "train_alto": {
+    "trades": 206,
+    "win_rate": 33.0,
+    "net_pips_per_trade": -3.1,
+    "usd_total_0.01lot": -63.8,
+    "profit_factor": 0.72,
+    "max_drawdown_usd_0.01lot": -82.22,
+    "avg_minutes": 154.5
+   },
+   "test_alto": {
+    "trades": 174,
+    "win_rate": 41.4,
+    "net_pips_per_trade": -0.71,
+    "usd_total_0.01lot": -12.28,
+    "profit_factor": 0.9,
+    "max_drawdown_usd_0.01lot": -29.86,
+    "avg_minutes": 183.4
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(1.0, 1.0)",
+   "train_bajo": {
+    "trades": 206,
+    "win_rate": 44.2,
+    "net_pips_per_trade": -2.75,
+    "usd_total_0.01lot": -56.69,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -76.45,
+    "avg_minutes": 259.0
+   },
+   "test_bajo": {
+    "trades": 174,
+    "win_rate": 54.0,
+    "net_pips_per_trade": 0.29,
+    "usd_total_0.01lot": 5.01,
+    "profit_factor": 1.03,
+    "max_drawdown_usd_0.01lot": -28.14,
+    "avg_minutes": 278.8
+   },
+   "train_tipico": {
+    "trades": 206,
+    "win_rate": 44.2,
+    "net_pips_per_trade": -3.35,
+    "usd_total_0.01lot": -69.05,
+    "profit_factor": 0.76,
+    "max_drawdown_usd_0.01lot": -85.57,
+    "avg_minutes": 259.0
+   },
+   "test_tipico": {
+    "trades": 174,
+    "win_rate": 54.0,
+    "net_pips_per_trade": -0.31,
+    "usd_total_0.01lot": -5.43,
+    "profit_factor": 0.97,
+    "max_drawdown_usd_0.01lot": -30.54,
+    "avg_minutes": 278.8
+   },
+   "train_alto": {
+    "trades": 206,
+    "win_rate": 44.2,
+    "net_pips_per_trade": -4.15,
+    "usd_total_0.01lot": -85.53,
+    "profit_factor": 0.71,
+    "max_drawdown_usd_0.01lot": -97.73,
+    "avg_minutes": 259.0
+   },
+   "test_alto": {
+    "trades": 174,
+    "win_rate": 54.0,
+    "net_pips_per_trade": -1.11,
+    "usd_total_0.01lot": -19.35,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -33.74,
+    "avg_minutes": 278.8
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(1.0, 1.5)",
+   "train_bajo": {
+    "trades": 206,
+    "win_rate": 40.8,
+    "net_pips_per_trade": -1.46,
+    "usd_total_0.01lot": -30.01,
+    "profit_factor": 0.9,
+    "max_drawdown_usd_0.01lot": -64.82,
+    "avg_minutes": 306.5
+   },
+   "test_bajo": {
+    "trades": 174,
+    "win_rate": 51.1,
+    "net_pips_per_trade": 1.07,
+    "usd_total_0.01lot": 18.56,
+    "profit_factor": 1.12,
+    "max_drawdown_usd_0.01lot": -23.48,
+    "avg_minutes": 323.4
+   },
+   "train_tipico": {
+    "trades": 206,
+    "win_rate": 40.8,
+    "net_pips_per_trade": -2.06,
+    "usd_total_0.01lot": -42.37,
+    "profit_factor": 0.86,
+    "max_drawdown_usd_0.01lot": -73.94,
+    "avg_minutes": 306.5
+   },
+   "test_tipico": {
+    "trades": 174,
+    "win_rate": 51.1,
+    "net_pips_per_trade": 0.47,
+    "usd_total_0.01lot": 8.12,
+    "profit_factor": 1.05,
+    "max_drawdown_usd_0.01lot": -26.54,
+    "avg_minutes": 323.4
+   },
+   "train_alto": {
+    "trades": 206,
+    "win_rate": 40.8,
+    "net_pips_per_trade": -2.86,
+    "usd_total_0.01lot": -58.85,
+    "profit_factor": 0.81,
+    "max_drawdown_usd_0.01lot": -86.1,
+    "avg_minutes": 306.5
+   },
+   "test_alto": {
+    "trades": 174,
+    "win_rate": 51.1,
+    "net_pips_per_trade": -0.33,
+    "usd_total_0.01lot": -5.8,
+    "profit_factor": 0.97,
+    "max_drawdown_usd_0.01lot": -31.02,
+    "avg_minutes": 323.4
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(1.0, 2.0)",
+   "train_bajo": {
+    "trades": 206,
+    "win_rate": 40.3,
+    "net_pips_per_trade": -0.82,
+    "usd_total_0.01lot": -16.84,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -46.39,
+    "avg_minutes": 333.0
+   },
+   "test_bajo": {
+    "trades": 174,
+    "win_rate": 49.4,
+    "net_pips_per_trade": -0.13,
+    "usd_total_0.01lot": -2.29,
+    "profit_factor": 0.99,
+    "max_drawdown_usd_0.01lot": -31.8,
+    "avg_minutes": 354.2
+   },
+   "train_tipico": {
+    "trades": 206,
+    "win_rate": 40.3,
+    "net_pips_per_trade": -1.42,
+    "usd_total_0.01lot": -29.2,
+    "profit_factor": 0.9,
+    "max_drawdown_usd_0.01lot": -55.01,
+    "avg_minutes": 333.0
+   },
+   "test_tipico": {
+    "trades": 174,
+    "win_rate": 49.4,
+    "net_pips_per_trade": -0.73,
+    "usd_total_0.01lot": -12.73,
+    "profit_factor": 0.92,
+    "max_drawdown_usd_0.01lot": -36.06,
+    "avg_minutes": 354.2
+   },
+   "train_alto": {
+    "trades": 206,
+    "win_rate": 40.3,
+    "net_pips_per_trade": -2.22,
+    "usd_total_0.01lot": -45.68,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -67.17,
+    "avg_minutes": 333.0
+   },
+   "test_alto": {
+    "trades": 174,
+    "win_rate": 49.4,
+    "net_pips_per_trade": -1.53,
+    "usd_total_0.01lot": -26.65,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -41.74,
+    "avg_minutes": 354.2
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 1.5, 1.5)",
+   "train_bajo": {
+    "trades": 758,
+    "win_rate": 40.5,
+    "net_pips_per_trade": -0.78,
+    "usd_total_0.01lot": -59.01,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -70.4,
+    "avg_minutes": 37.5
+   },
+   "test_bajo": {
+    "trades": 623,
+    "win_rate": 40.8,
+    "net_pips_per_trade": -0.46,
+    "usd_total_0.01lot": -28.35,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -31.61,
+    "avg_minutes": 40.4
+   },
+   "train_tipico": {
+    "trades": 758,
+    "win_rate": 40.5,
+    "net_pips_per_trade": -1.38,
+    "usd_total_0.01lot": -104.49,
+    "profit_factor": 0.74,
+    "max_drawdown_usd_0.01lot": -108.56,
+    "avg_minutes": 37.5
+   },
+   "test_tipico": {
+    "trades": 623,
+    "win_rate": 40.8,
+    "net_pips_per_trade": -1.06,
+    "usd_total_0.01lot": -65.73,
+    "profit_factor": 0.74,
+    "max_drawdown_usd_0.01lot": -66.72,
+    "avg_minutes": 40.4
+   },
+   "train_alto": {
+    "trades": 758,
+    "win_rate": 40.4,
+    "net_pips_per_trade": -2.18,
+    "usd_total_0.01lot": -165.13,
+    "profit_factor": 0.62,
+    "max_drawdown_usd_0.01lot": -166.28,
+    "avg_minutes": 37.5
+   },
+   "test_alto": {
+    "trades": 623,
+    "win_rate": 40.3,
+    "net_pips_per_trade": -1.86,
+    "usd_total_0.01lot": -115.57,
+    "profit_factor": 0.59,
+    "max_drawdown_usd_0.01lot": -116.0,
+    "avg_minutes": 40.4
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 1.5, 2.0)",
+   "train_bajo": {
+    "trades": 742,
+    "win_rate": 34.8,
+    "net_pips_per_trade": -0.57,
+    "usd_total_0.01lot": -42.05,
+    "profit_factor": 0.89,
+    "max_drawdown_usd_0.01lot": -56.36,
+    "avg_minutes": 47.3
+   },
+   "test_bajo": {
+    "trades": 613,
+    "win_rate": 34.9,
+    "net_pips_per_trade": -0.32,
+    "usd_total_0.01lot": -19.42,
+    "profit_factor": 0.92,
+    "max_drawdown_usd_0.01lot": -33.22,
+    "avg_minutes": 52.3
+   },
+   "train_tipico": {
+    "trades": 742,
+    "win_rate": 34.6,
+    "net_pips_per_trade": -1.17,
+    "usd_total_0.01lot": -86.57,
+    "profit_factor": 0.8,
+    "max_drawdown_usd_0.01lot": -93.92,
+    "avg_minutes": 47.3
+   },
+   "test_tipico": {
+    "trades": 613,
+    "win_rate": 34.6,
+    "net_pips_per_trade": -0.92,
+    "usd_total_0.01lot": -56.2,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -56.49,
+    "avg_minutes": 52.3
+   },
+   "train_alto": {
+    "trades": 742,
+    "win_rate": 34.5,
+    "net_pips_per_trade": -1.97,
+    "usd_total_0.01lot": -145.93,
+    "profit_factor": 0.69,
+    "max_drawdown_usd_0.01lot": -148.07,
+    "avg_minutes": 47.3
+   },
+   "test_alto": {
+    "trades": 613,
+    "win_rate": 34.1,
+    "net_pips_per_trade": -1.72,
+    "usd_total_0.01lot": -105.24,
+    "profit_factor": 0.65,
+    "max_drawdown_usd_0.01lot": -104.97,
+    "avg_minutes": 52.3
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 2.5, 1.5)",
+   "train_bajo": {
+    "trades": 601,
+    "win_rate": 43.8,
+    "net_pips_per_trade": -0.18,
+    "usd_total_0.01lot": -10.67,
+    "profit_factor": 0.98,
+    "max_drawdown_usd_0.01lot": -47.96,
+    "avg_minutes": 90.8
+   },
+   "test_bajo": {
+    "trades": 504,
+    "win_rate": 42.3,
+    "net_pips_per_trade": -0.33,
+    "usd_total_0.01lot": -16.66,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -35.58,
+    "avg_minutes": 90.0
+   },
+   "train_tipico": {
+    "trades": 601,
+    "win_rate": 43.3,
+    "net_pips_per_trade": -0.78,
+    "usd_total_0.01lot": -46.73,
+    "profit_factor": 0.9,
+    "max_drawdown_usd_0.01lot": -69.02,
+    "avg_minutes": 90.8
+   },
+   "test_tipico": {
+    "trades": 504,
+    "win_rate": 42.3,
+    "net_pips_per_trade": -0.93,
+    "usd_total_0.01lot": -46.9,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -48.3,
+    "avg_minutes": 90.0
+   },
+   "train_alto": {
+    "trades": 601,
+    "win_rate": 42.4,
+    "net_pips_per_trade": -1.58,
+    "usd_total_0.01lot": -94.81,
+    "profit_factor": 0.8,
+    "max_drawdown_usd_0.01lot": -97.1,
+    "avg_minutes": 90.8
+   },
+   "test_alto": {
+    "trades": 504,
+    "win_rate": 41.7,
+    "net_pips_per_trade": -1.73,
+    "usd_total_0.01lot": -87.22,
+    "profit_factor": 0.73,
+    "max_drawdown_usd_0.01lot": -87.42,
+    "avg_minutes": 90.0
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 2.5, 2.0)",
+   "train_bajo": {
+    "trades": 586,
+    "win_rate": 39.6,
+    "net_pips_per_trade": 0.04,
+    "usd_total_0.01lot": 2.47,
+    "profit_factor": 1.01,
+    "max_drawdown_usd_0.01lot": -31.39,
+    "avg_minutes": 107.7
+   },
+   "test_bajo": {
+    "trades": 494,
+    "win_rate": 39.5,
+    "net_pips_per_trade": -0.33,
+    "usd_total_0.01lot": -16.16,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -36.25,
+    "avg_minutes": 105.6
+   },
+   "train_tipico": {
+    "trades": 586,
+    "win_rate": 38.7,
+    "net_pips_per_trade": -0.56,
+    "usd_total_0.01lot": -32.69,
+    "profit_factor": 0.93,
+    "max_drawdown_usd_0.01lot": -51.97,
+    "avg_minutes": 107.7
+   },
+   "test_tipico": {
+    "trades": 494,
+    "win_rate": 39.5,
+    "net_pips_per_trade": -0.93,
+    "usd_total_0.01lot": -45.8,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -48.47,
+    "avg_minutes": 105.6
+   },
+   "train_alto": {
+    "trades": 586,
+    "win_rate": 37.7,
+    "net_pips_per_trade": -1.36,
+    "usd_total_0.01lot": -79.57,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -80.63,
+    "avg_minutes": 107.7
+   },
+   "test_alto": {
+    "trades": 494,
+    "win_rate": 38.5,
+    "net_pips_per_trade": -1.73,
+    "usd_total_0.01lot": -85.32,
+    "profit_factor": 0.74,
+    "max_drawdown_usd_0.01lot": -86.15,
+    "avg_minutes": 105.6
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 1.5, 1.5)",
+   "train_bajo": {
+    "trades": 488,
+    "win_rate": 42.4,
+    "net_pips_per_trade": -0.13,
+    "usd_total_0.01lot": -6.34,
+    "profit_factor": 0.97,
+    "max_drawdown_usd_0.01lot": -36.94,
+    "avg_minutes": 37.9
+   },
+   "test_bajo": {
+    "trades": 379,
+    "win_rate": 38.5,
+    "net_pips_per_trade": -1.0,
+    "usd_total_0.01lot": -38.0,
+    "profit_factor": 0.76,
+    "max_drawdown_usd_0.01lot": -43.12,
+    "avg_minutes": 39.8
+   },
+   "train_tipico": {
+    "trades": 488,
+    "win_rate": 42.4,
+    "net_pips_per_trade": -0.73,
+    "usd_total_0.01lot": -35.62,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -56.12,
+    "avg_minutes": 37.9
+   },
+   "test_tipico": {
+    "trades": 379,
+    "win_rate": 38.5,
+    "net_pips_per_trade": -1.6,
+    "usd_total_0.01lot": -60.74,
+    "profit_factor": 0.64,
+    "max_drawdown_usd_0.01lot": -64.48,
+    "avg_minutes": 39.8
+   },
+   "train_alto": {
+    "trades": 488,
+    "win_rate": 42.4,
+    "net_pips_per_trade": -1.53,
+    "usd_total_0.01lot": -74.66,
+    "profit_factor": 0.72,
+    "max_drawdown_usd_0.01lot": -83.64,
+    "avg_minutes": 37.9
+   },
+   "test_alto": {
+    "trades": 379,
+    "win_rate": 38.3,
+    "net_pips_per_trade": -2.4,
+    "usd_total_0.01lot": -91.06,
+    "profit_factor": 0.52,
+    "max_drawdown_usd_0.01lot": -94.24,
+    "avg_minutes": 39.8
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 1.5, 2.0)",
+   "train_bajo": {
+    "trades": 488,
+    "win_rate": 36.3,
+    "net_pips_per_trade": -0.22,
+    "usd_total_0.01lot": -10.79,
+    "profit_factor": 0.96,
+    "max_drawdown_usd_0.01lot": -35.82,
+    "avg_minutes": 47.8
+   },
+   "test_bajo": {
+    "trades": 379,
+    "win_rate": 35.1,
+    "net_pips_per_trade": -0.55,
+    "usd_total_0.01lot": -20.68,
+    "profit_factor": 0.87,
+    "max_drawdown_usd_0.01lot": -25.23,
+    "avg_minutes": 49.1
+   },
+   "train_tipico": {
+    "trades": 488,
+    "win_rate": 36.3,
+    "net_pips_per_trade": -0.82,
+    "usd_total_0.01lot": -40.07,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -55.86,
+    "avg_minutes": 47.8
+   },
+   "test_tipico": {
+    "trades": 379,
+    "win_rate": 35.1,
+    "net_pips_per_trade": -1.15,
+    "usd_total_0.01lot": -43.42,
+    "profit_factor": 0.75,
+    "max_drawdown_usd_0.01lot": -47.51,
+    "avg_minutes": 49.1
+   },
+   "train_alto": {
+    "trades": 488,
+    "win_rate": 36.1,
+    "net_pips_per_trade": -1.62,
+    "usd_total_0.01lot": -79.11,
+    "profit_factor": 0.73,
+    "max_drawdown_usd_0.01lot": -84.44,
+    "avg_minutes": 47.8
+   },
+   "test_alto": {
+    "trades": 379,
+    "win_rate": 34.3,
+    "net_pips_per_trade": -1.95,
+    "usd_total_0.01lot": -73.74,
+    "profit_factor": 0.62,
+    "max_drawdown_usd_0.01lot": -77.27,
+    "avg_minutes": 49.1
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 2.5, 1.5)",
+   "train_bajo": {
+    "trades": 438,
+    "win_rate": 41.1,
+    "net_pips_per_trade": -0.79,
+    "usd_total_0.01lot": -34.72,
+    "profit_factor": 0.89,
+    "max_drawdown_usd_0.01lot": -66.66,
+    "avg_minutes": 93.4
+   },
+   "test_bajo": {
+    "trades": 349,
+    "win_rate": 41.0,
+    "net_pips_per_trade": -0.63,
+    "usd_total_0.01lot": -21.81,
+    "profit_factor": 0.89,
+    "max_drawdown_usd_0.01lot": -34.13,
+    "avg_minutes": 95.5
+   },
+   "train_tipico": {
+    "trades": 438,
+    "win_rate": 41.1,
+    "net_pips_per_trade": -1.39,
+    "usd_total_0.01lot": -61.0,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -86.05,
+    "avg_minutes": 93.4
+   },
+   "test_tipico": {
+    "trades": 349,
+    "win_rate": 40.4,
+    "net_pips_per_trade": -1.23,
+    "usd_total_0.01lot": -42.75,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -51.43,
+    "avg_minutes": 95.5
+   },
+   "train_alto": {
+    "trades": 438,
+    "win_rate": 40.4,
+    "net_pips_per_trade": -2.19,
+    "usd_total_0.01lot": -96.04,
+    "profit_factor": 0.73,
+    "max_drawdown_usd_0.01lot": -114.69,
+    "avg_minutes": 93.4
+   },
+   "test_alto": {
+    "trades": 349,
+    "win_rate": 39.5,
+    "net_pips_per_trade": -2.03,
+    "usd_total_0.01lot": -70.67,
+    "profit_factor": 0.69,
+    "max_drawdown_usd_0.01lot": -78.31,
+    "avg_minutes": 95.5
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 2.5, 2.0)",
+   "train_bajo": {
+    "trades": 434,
+    "win_rate": 37.3,
+    "net_pips_per_trade": -0.83,
+    "usd_total_0.01lot": -36.12,
+    "profit_factor": 0.89,
+    "max_drawdown_usd_0.01lot": -75.34,
+    "avg_minutes": 110.8
+   },
+   "test_bajo": {
+    "trades": 349,
+    "win_rate": 38.7,
+    "net_pips_per_trade": -0.38,
+    "usd_total_0.01lot": -13.28,
+    "profit_factor": 0.93,
+    "max_drawdown_usd_0.01lot": -33.42,
+    "avg_minutes": 109.3
+   },
+   "train_tipico": {
+    "trades": 434,
+    "win_rate": 37.1,
+    "net_pips_per_trade": -1.43,
+    "usd_total_0.01lot": -62.16,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -94.89,
+    "avg_minutes": 110.8
+   },
+   "test_tipico": {
+    "trades": 349,
+    "win_rate": 38.1,
+    "net_pips_per_trade": -0.98,
+    "usd_total_0.01lot": -34.22,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -42.1,
+    "avg_minutes": 109.3
+   },
+   "train_alto": {
+    "trades": 434,
+    "win_rate": 36.2,
+    "net_pips_per_trade": -2.23,
+    "usd_total_0.01lot": -96.88,
+    "profit_factor": 0.74,
+    "max_drawdown_usd_0.01lot": -122.41,
+    "avg_minutes": 110.8
+   },
+   "test_alto": {
+    "trades": 349,
+    "win_rate": 36.7,
+    "net_pips_per_trade": -1.78,
+    "usd_total_0.01lot": -62.14,
+    "profit_factor": 0.73,
+    "max_drawdown_usd_0.01lot": -68.98,
+    "avg_minutes": 109.3
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(5, (1.0, 1.5))",
+   "train_bajo": {
+    "trades": 940,
+    "win_rate": 60.0,
+    "net_pips_per_trade": -0.4,
+    "usd_total_0.01lot": -37.84,
+    "profit_factor": 0.87,
+    "max_drawdown_usd_0.01lot": -60.37,
+    "avg_minutes": 23.2
+   },
+   "test_bajo": {
+    "trades": 769,
+    "win_rate": 62.4,
+    "net_pips_per_trade": -0.34,
+    "usd_total_0.01lot": -26.39,
+    "profit_factor": 0.86,
+    "max_drawdown_usd_0.01lot": -31.64,
+    "avg_minutes": 21.9
+   },
+   "train_tipico": {
+    "trades": 940,
+    "win_rate": 60.0,
+    "net_pips_per_trade": -1.0,
+    "usd_total_0.01lot": -94.24,
+    "profit_factor": 0.7,
+    "max_drawdown_usd_0.01lot": -101.58,
+    "avg_minutes": 23.2
+   },
+   "test_tipico": {
+    "trades": 769,
+    "win_rate": 62.4,
+    "net_pips_per_trade": -0.94,
+    "usd_total_0.01lot": -72.53,
+    "profit_factor": 0.64,
+    "max_drawdown_usd_0.01lot": -73.73,
+    "avg_minutes": 21.9
+   },
+   "train_alto": {
+    "trades": 940,
+    "win_rate": 59.6,
+    "net_pips_per_trade": -1.8,
+    "usd_total_0.01lot": -169.44,
+    "profit_factor": 0.51,
+    "max_drawdown_usd_0.01lot": -174.03,
+    "avg_minutes": 23.2
+   },
+   "test_alto": {
+    "trades": 769,
+    "win_rate": 59.2,
+    "net_pips_per_trade": -1.74,
+    "usd_total_0.01lot": -134.05,
+    "profit_factor": 0.4,
+    "max_drawdown_usd_0.01lot": -134.36,
+    "avg_minutes": 21.9
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(5, (1.0, 2.0))",
+   "train_bajo": {
+    "trades": 875,
+    "win_rate": 65.4,
+    "net_pips_per_trade": -0.34,
+    "usd_total_0.01lot": -29.61,
+    "profit_factor": 0.9,
+    "max_drawdown_usd_0.01lot": -53.15,
+    "avg_minutes": 30.1
+   },
+   "test_bajo": {
+    "trades": 713,
+    "win_rate": 68.7,
+    "net_pips_per_trade": -0.25,
+    "usd_total_0.01lot": -17.61,
+    "profit_factor": 0.9,
+    "max_drawdown_usd_0.01lot": -25.19,
+    "avg_minutes": 29.0
+   },
+   "train_tipico": {
+    "trades": 875,
+    "win_rate": 65.4,
+    "net_pips_per_trade": -0.94,
+    "usd_total_0.01lot": -82.11,
+    "profit_factor": 0.73,
+    "max_drawdown_usd_0.01lot": -89.6,
+    "avg_minutes": 30.1
+   },
+   "test_tipico": {
+    "trades": 713,
+    "win_rate": 68.6,
+    "net_pips_per_trade": -0.85,
+    "usd_total_0.01lot": -60.39,
+    "profit_factor": 0.68,
+    "max_drawdown_usd_0.01lot": -62.1,
+    "avg_minutes": 29.0
+   },
+   "train_alto": {
+    "trades": 875,
+    "win_rate": 65.0,
+    "net_pips_per_trade": -1.74,
+    "usd_total_0.01lot": -152.11,
+    "profit_factor": 0.54,
+    "max_drawdown_usd_0.01lot": -155.57,
+    "avg_minutes": 30.1
+   },
+   "test_alto": {
+    "trades": 713,
+    "win_rate": 64.7,
+    "net_pips_per_trade": -1.65,
+    "usd_total_0.01lot": -117.43,
+    "profit_factor": 0.43,
+    "max_drawdown_usd_0.01lot": -117.56,
+    "avg_minutes": 29.0
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(10, (1.0, 1.5))",
+   "train_bajo": {
+    "trades": 1863,
+    "win_rate": 60.7,
+    "net_pips_per_trade": -0.38,
+    "usd_total_0.01lot": -71.37,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -87.19,
+    "avg_minutes": 22.7
+   },
+   "test_bajo": {
+    "trades": 1507,
+    "win_rate": 61.7,
+    "net_pips_per_trade": -0.31,
+    "usd_total_0.01lot": -46.56,
+    "profit_factor": 0.87,
+    "max_drawdown_usd_0.01lot": -60.72,
+    "avg_minutes": 22.4
+   },
+   "train_tipico": {
+    "trades": 1863,
+    "win_rate": 60.7,
+    "net_pips_per_trade": -0.98,
+    "usd_total_0.01lot": -183.15,
+    "profit_factor": 0.71,
+    "max_drawdown_usd_0.01lot": -192.81,
+    "avg_minutes": 22.7
+   },
+   "test_tipico": {
+    "trades": 1507,
+    "win_rate": 61.6,
+    "net_pips_per_trade": -0.91,
+    "usd_total_0.01lot": -136.98,
+    "profit_factor": 0.65,
+    "max_drawdown_usd_0.01lot": -138.62,
+    "avg_minutes": 22.4
+   },
+   "train_alto": {
+    "trades": 1863,
+    "win_rate": 60.4,
+    "net_pips_per_trade": -1.78,
+    "usd_total_0.01lot": -332.19,
+    "profit_factor": 0.52,
+    "max_drawdown_usd_0.01lot": -335.68,
+    "avg_minutes": 22.7
+   },
+   "test_alto": {
+    "trades": 1507,
+    "win_rate": 58.3,
+    "net_pips_per_trade": -1.71,
+    "usd_total_0.01lot": -257.54,
+    "profit_factor": 0.41,
+    "max_drawdown_usd_0.01lot": -258.13,
+    "avg_minutes": 22.4
+   }
+  },
+  {
+   "pair": "EURUSD",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(10, (1.0, 2.0))",
+   "train_bajo": {
+    "trades": 1691,
+    "win_rate": 66.7,
+    "net_pips_per_trade": -0.25,
+    "usd_total_0.01lot": -41.44,
+    "profit_factor": 0.92,
+    "max_drawdown_usd_0.01lot": -73.35,
+    "avg_minutes": 29.6
+   },
+   "test_bajo": {
+    "trades": 1360,
+    "win_rate": 66.8,
+    "net_pips_per_trade": -0.29,
+    "usd_total_0.01lot": -39.25,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -56.8,
+    "avg_minutes": 29.4
+   },
+   "train_tipico": {
+    "trades": 1691,
+    "win_rate": 66.5,
+    "net_pips_per_trade": -0.85,
+    "usd_total_0.01lot": -142.9,
+    "profit_factor": 0.76,
+    "max_drawdown_usd_0.01lot": -151.75,
+    "avg_minutes": 29.6
+   },
+   "test_tipico": {
+    "trades": 1360,
+    "win_rate": 66.5,
+    "net_pips_per_trade": -0.89,
+    "usd_total_0.01lot": -120.85,
+    "profit_factor": 0.67,
+    "max_drawdown_usd_0.01lot": -123.38,
+    "avg_minutes": 29.4
+   },
+   "train_alto": {
+    "trades": 1691,
+    "win_rate": 66.0,
+    "net_pips_per_trade": -1.65,
+    "usd_total_0.01lot": -278.18,
+    "profit_factor": 0.56,
+    "max_drawdown_usd_0.01lot": -282.81,
+    "avg_minutes": 29.6
+   },
+   "test_alto": {
+    "trades": 1360,
+    "win_rate": 62.4,
+    "net_pips_per_trade": -1.69,
+    "usd_total_0.01lot": -229.65,
+    "profit_factor": 0.43,
+    "max_drawdown_usd_0.01lot": -230.38,
+    "avg_minutes": 29.4
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 1.0, (30, 70))",
+   "train_bajo": {
+    "trades": 440,
+    "win_rate": 29.8,
+    "net_pips_per_trade": -0.54,
+    "usd_total_0.01lot": -23.69,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -25.13,
+    "avg_minutes": 26.3
+   },
+   "test_bajo": {
+    "trades": 400,
+    "win_rate": 35.2,
+    "net_pips_per_trade": 0.02,
+    "usd_total_0.01lot": 0.81,
+    "profit_factor": 1.01,
+    "max_drawdown_usd_0.01lot": -11.82,
+    "avg_minutes": 29.1
+   },
+   "train_tipico": {
+    "trades": 440,
+    "win_rate": 28.9,
+    "net_pips_per_trade": -1.24,
+    "usd_total_0.01lot": -54.49,
+    "profit_factor": 0.65,
+    "max_drawdown_usd_0.01lot": -54.83,
+    "avg_minutes": 26.3
+   },
+   "test_tipico": {
+    "trades": 400,
+    "win_rate": 33.5,
+    "net_pips_per_trade": -0.68,
+    "usd_total_0.01lot": -27.19,
+    "profit_factor": 0.78,
+    "max_drawdown_usd_0.01lot": -31.71,
+    "avg_minutes": 29.1
+   },
+   "train_alto": {
+    "trades": 440,
+    "win_rate": 27.0,
+    "net_pips_per_trade": -2.14,
+    "usd_total_0.01lot": -94.09,
+    "profit_factor": 0.49,
+    "max_drawdown_usd_0.01lot": -94.16,
+    "avg_minutes": 26.3
+   },
+   "test_alto": {
+    "trades": 400,
+    "win_rate": 32.5,
+    "net_pips_per_trade": -1.58,
+    "usd_total_0.01lot": -63.19,
+    "profit_factor": 0.57,
+    "max_drawdown_usd_0.01lot": -65.26,
+    "avg_minutes": 29.1
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 1.0, (25, 75))",
+   "train_bajo": {
+    "trades": 191,
+    "win_rate": 29.3,
+    "net_pips_per_trade": -0.86,
+    "usd_total_0.01lot": -16.49,
+    "profit_factor": 0.75,
+    "max_drawdown_usd_0.01lot": -20.08,
+    "avg_minutes": 25.5
+   },
+   "test_bajo": {
+    "trades": 172,
+    "win_rate": 34.3,
+    "net_pips_per_trade": 0.25,
+    "usd_total_0.01lot": 4.33,
+    "profit_factor": 1.09,
+    "max_drawdown_usd_0.01lot": -6.97,
+    "avg_minutes": 29.4
+   },
+   "train_tipico": {
+    "trades": 191,
+    "win_rate": 27.7,
+    "net_pips_per_trade": -1.56,
+    "usd_total_0.01lot": -29.86,
+    "profit_factor": 0.61,
+    "max_drawdown_usd_0.01lot": -29.42,
+    "avg_minutes": 25.5
+   },
+   "test_tipico": {
+    "trades": 172,
+    "win_rate": 32.6,
+    "net_pips_per_trade": -0.45,
+    "usd_total_0.01lot": -7.71,
+    "profit_factor": 0.86,
+    "max_drawdown_usd_0.01lot": -12.79,
+    "avg_minutes": 29.4
+   },
+   "train_alto": {
+    "trades": 191,
+    "win_rate": 25.7,
+    "net_pips_per_trade": -2.46,
+    "usd_total_0.01lot": -47.05,
+    "profit_factor": 0.47,
+    "max_drawdown_usd_0.01lot": -46.52,
+    "avg_minutes": 25.5
+   },
+   "test_alto": {
+    "trades": 172,
+    "win_rate": 30.8,
+    "net_pips_per_trade": -1.35,
+    "usd_total_0.01lot": -23.19,
+    "profit_factor": 0.65,
+    "max_drawdown_usd_0.01lot": -25.98,
+    "avg_minutes": 29.4
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 2.0, (30, 70))",
+   "train_bajo": {
+    "trades": 357,
+    "win_rate": 41.7,
+    "net_pips_per_trade": -0.46,
+    "usd_total_0.01lot": -16.27,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -26.46,
+    "avg_minutes": 40.4
+   },
+   "test_bajo": {
+    "trades": 331,
+    "win_rate": 48.6,
+    "net_pips_per_trade": 0.15,
+    "usd_total_0.01lot": 4.88,
+    "profit_factor": 1.05,
+    "max_drawdown_usd_0.01lot": -14.32,
+    "avg_minutes": 41.6
+   },
+   "train_tipico": {
+    "trades": 357,
+    "win_rate": 39.5,
+    "net_pips_per_trade": -1.16,
+    "usd_total_0.01lot": -41.26,
+    "profit_factor": 0.72,
+    "max_drawdown_usd_0.01lot": -41.32,
+    "avg_minutes": 40.4
+   },
+   "test_tipico": {
+    "trades": 331,
+    "win_rate": 45.3,
+    "net_pips_per_trade": -0.55,
+    "usd_total_0.01lot": -18.29,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -24.43,
+    "avg_minutes": 41.6
+   },
+   "train_alto": {
+    "trades": 357,
+    "win_rate": 38.4,
+    "net_pips_per_trade": -2.06,
+    "usd_total_0.01lot": -73.39,
+    "profit_factor": 0.55,
+    "max_drawdown_usd_0.01lot": -73.18,
+    "avg_minutes": 40.4
+   },
+   "test_alto": {
+    "trades": 331,
+    "win_rate": 42.3,
+    "net_pips_per_trade": -1.45,
+    "usd_total_0.01lot": -48.08,
+    "profit_factor": 0.63,
+    "max_drawdown_usd_0.01lot": -52.24,
+    "avg_minutes": 41.6
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 2.0, (25, 75))",
+   "train_bajo": {
+    "trades": 151,
+    "win_rate": 40.4,
+    "net_pips_per_trade": -0.8,
+    "usd_total_0.01lot": -12.13,
+    "profit_factor": 0.81,
+    "max_drawdown_usd_0.01lot": -23.86,
+    "avg_minutes": 40.9
+   },
+   "test_bajo": {
+    "trades": 137,
+    "win_rate": 47.4,
+    "net_pips_per_trade": 0.37,
+    "usd_total_0.01lot": 5.03,
+    "profit_factor": 1.11,
+    "max_drawdown_usd_0.01lot": -6.84,
+    "avg_minutes": 42.5
+   },
+   "train_tipico": {
+    "trades": 151,
+    "win_rate": 37.1,
+    "net_pips_per_trade": -1.5,
+    "usd_total_0.01lot": -22.7,
+    "profit_factor": 0.67,
+    "max_drawdown_usd_0.01lot": -29.46,
+    "avg_minutes": 40.9
+   },
+   "test_tipico": {
+    "trades": 137,
+    "win_rate": 44.5,
+    "net_pips_per_trade": -0.33,
+    "usd_total_0.01lot": -4.56,
+    "profit_factor": 0.91,
+    "max_drawdown_usd_0.01lot": -9.36,
+    "avg_minutes": 42.5
+   },
+   "train_alto": {
+    "trades": 151,
+    "win_rate": 35.8,
+    "net_pips_per_trade": -2.4,
+    "usd_total_0.01lot": -36.29,
+    "profit_factor": 0.53,
+    "max_drawdown_usd_0.01lot": -37.28,
+    "avg_minutes": 40.9
+   },
+   "test_alto": {
+    "trades": 137,
+    "win_rate": 40.9,
+    "net_pips_per_trade": -1.23,
+    "usd_total_0.01lot": -16.89,
+    "profit_factor": 0.71,
+    "max_drawdown_usd_0.01lot": -19.85,
+    "avg_minutes": 42.5
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 1.0, (30, 70))",
+   "train_bajo": {
+    "trades": 219,
+    "win_rate": 28.8,
+    "net_pips_per_trade": -0.32,
+    "usd_total_0.01lot": -6.93,
+    "profit_factor": 0.9,
+    "max_drawdown_usd_0.01lot": -14.02,
+    "avg_minutes": 24.3
+   },
+   "test_bajo": {
+    "trades": 203,
+    "win_rate": 37.9,
+    "net_pips_per_trade": 0.31,
+    "usd_total_0.01lot": 6.36,
+    "profit_factor": 1.12,
+    "max_drawdown_usd_0.01lot": -9.7,
+    "avg_minutes": 28.6
+   },
+   "train_tipico": {
+    "trades": 219,
+    "win_rate": 27.4,
+    "net_pips_per_trade": -1.02,
+    "usd_total_0.01lot": -22.26,
+    "profit_factor": 0.73,
+    "max_drawdown_usd_0.01lot": -23.34,
+    "avg_minutes": 24.3
+   },
+   "test_tipico": {
+    "trades": 203,
+    "win_rate": 36.5,
+    "net_pips_per_trade": -0.39,
+    "usd_total_0.01lot": -7.85,
+    "profit_factor": 0.87,
+    "max_drawdown_usd_0.01lot": -14.14,
+    "avg_minutes": 28.6
+   },
+   "train_alto": {
+    "trades": 219,
+    "win_rate": 26.0,
+    "net_pips_per_trade": -1.92,
+    "usd_total_0.01lot": -41.97,
+    "profit_factor": 0.56,
+    "max_drawdown_usd_0.01lot": -42.27,
+    "avg_minutes": 24.3
+   },
+   "test_alto": {
+    "trades": 203,
+    "win_rate": 36.0,
+    "net_pips_per_trade": -1.29,
+    "usd_total_0.01lot": -26.12,
+    "profit_factor": 0.64,
+    "max_drawdown_usd_0.01lot": -27.44,
+    "avg_minutes": 28.6
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 1.0, (25, 75))",
+   "train_bajo": {
+    "trades": 108,
+    "win_rate": 28.7,
+    "net_pips_per_trade": -0.61,
+    "usd_total_0.01lot": -6.62,
+    "profit_factor": 0.83,
+    "max_drawdown_usd_0.01lot": -14.17,
+    "avg_minutes": 24.6
+   },
+   "test_bajo": {
+    "trades": 89,
+    "win_rate": 36.0,
+    "net_pips_per_trade": 0.8,
+    "usd_total_0.01lot": 7.13,
+    "profit_factor": 1.29,
+    "max_drawdown_usd_0.01lot": -6.5,
+    "avg_minutes": 31.4
+   },
+   "train_tipico": {
+    "trades": 108,
+    "win_rate": 25.9,
+    "net_pips_per_trade": -1.31,
+    "usd_total_0.01lot": -14.18,
+    "profit_factor": 0.68,
+    "max_drawdown_usd_0.01lot": -18.44,
+    "avg_minutes": 24.6
+   },
+   "test_tipico": {
+    "trades": 89,
+    "win_rate": 36.0,
+    "net_pips_per_trade": 0.1,
+    "usd_total_0.01lot": 0.9,
+    "profit_factor": 1.03,
+    "max_drawdown_usd_0.01lot": -8.6,
+    "avg_minutes": 31.4
+   },
+   "train_alto": {
+    "trades": 108,
+    "win_rate": 25.0,
+    "net_pips_per_trade": -2.21,
+    "usd_total_0.01lot": -23.9,
+    "profit_factor": 0.54,
+    "max_drawdown_usd_0.01lot": -23.93,
+    "avg_minutes": 24.6
+   },
+   "test_alto": {
+    "trades": 89,
+    "win_rate": 34.8,
+    "net_pips_per_trade": -0.8,
+    "usd_total_0.01lot": -7.11,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -12.65,
+    "avg_minutes": 31.4
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 2.0, (30, 70))",
+   "train_bajo": {
+    "trades": 193,
+    "win_rate": 44.6,
+    "net_pips_per_trade": 0.03,
+    "usd_total_0.01lot": 0.57,
+    "profit_factor": 1.01,
+    "max_drawdown_usd_0.01lot": -17.21,
+    "avg_minutes": 38.5
+   },
+   "test_bajo": {
+    "trades": 179,
+    "win_rate": 52.5,
+    "net_pips_per_trade": 0.71,
+    "usd_total_0.01lot": 12.76,
+    "profit_factor": 1.25,
+    "max_drawdown_usd_0.01lot": -11.41,
+    "avg_minutes": 41.2
+   },
+   "train_tipico": {
+    "trades": 193,
+    "win_rate": 42.0,
+    "net_pips_per_trade": -0.67,
+    "usd_total_0.01lot": -12.94,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -21.56,
+    "avg_minutes": 38.5
+   },
+   "test_tipico": {
+    "trades": 179,
+    "win_rate": 49.2,
+    "net_pips_per_trade": 0.01,
+    "usd_total_0.01lot": 0.23,
+    "profit_factor": 1.0,
+    "max_drawdown_usd_0.01lot": -15.49,
+    "avg_minutes": 41.2
+   },
+   "train_alto": {
+    "trades": 193,
+    "win_rate": 40.4,
+    "net_pips_per_trade": -1.57,
+    "usd_total_0.01lot": -30.31,
+    "profit_factor": 0.67,
+    "max_drawdown_usd_0.01lot": -30.73,
+    "avg_minutes": 38.5
+   },
+   "test_alto": {
+    "trades": 179,
+    "win_rate": 46.9,
+    "net_pips_per_trade": -0.89,
+    "usd_total_0.01lot": -15.88,
+    "profit_factor": 0.76,
+    "max_drawdown_usd_0.01lot": -22.79,
+    "avg_minutes": 41.2
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 2.0, (25, 75))",
+   "train_bajo": {
+    "trades": 92,
+    "win_rate": 41.3,
+    "net_pips_per_trade": -0.94,
+    "usd_total_0.01lot": -8.61,
+    "profit_factor": 0.8,
+    "max_drawdown_usd_0.01lot": -21.23,
+    "avg_minutes": 37.2
+   },
+   "test_bajo": {
+    "trades": 74,
+    "win_rate": 51.4,
+    "net_pips_per_trade": 1.44,
+    "usd_total_0.01lot": 10.66,
+    "profit_factor": 1.5,
+    "max_drawdown_usd_0.01lot": -4.44,
+    "avg_minutes": 45.3
+   },
+   "train_tipico": {
+    "trades": 92,
+    "win_rate": 38.0,
+    "net_pips_per_trade": -1.64,
+    "usd_total_0.01lot": -15.05,
+    "profit_factor": 0.67,
+    "max_drawdown_usd_0.01lot": -24.52,
+    "avg_minutes": 37.2
+   },
+   "test_tipico": {
+    "trades": 74,
+    "win_rate": 50.0,
+    "net_pips_per_trade": 0.74,
+    "usd_total_0.01lot": 5.48,
+    "profit_factor": 1.23,
+    "max_drawdown_usd_0.01lot": -6.58,
+    "avg_minutes": 45.3
+   },
+   "train_alto": {
+    "trades": 92,
+    "win_rate": 37.0,
+    "net_pips_per_trade": -2.54,
+    "usd_total_0.01lot": -23.33,
+    "profit_factor": 0.55,
+    "max_drawdown_usd_0.01lot": -28.8,
+    "avg_minutes": 37.2
+   },
+   "test_alto": {
+    "trades": 74,
+    "win_rate": 44.6,
+    "net_pips_per_trade": -0.16,
+    "usd_total_0.01lot": -1.18,
+    "profit_factor": 0.96,
+    "max_drawdown_usd_0.01lot": -10.22,
+    "avg_minutes": 45.3
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(0.5, 1.0)",
+   "train_bajo": {
+    "trades": 229,
+    "win_rate": 46.7,
+    "net_pips_per_trade": -1.89,
+    "usd_total_0.01lot": -43.36,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -51.26,
+    "avg_minutes": 89.5
+   },
+   "test_bajo": {
+    "trades": 190,
+    "win_rate": 48.4,
+    "net_pips_per_trade": -1.45,
+    "usd_total_0.01lot": -27.49,
+    "profit_factor": 0.81,
+    "max_drawdown_usd_0.01lot": -36.59,
+    "avg_minutes": 88.8
+   },
+   "train_tipico": {
+    "trades": 229,
+    "win_rate": 46.7,
+    "net_pips_per_trade": -2.59,
+    "usd_total_0.01lot": -59.39,
+    "profit_factor": 0.72,
+    "max_drawdown_usd_0.01lot": -66.87,
+    "avg_minutes": 89.5
+   },
+   "test_tipico": {
+    "trades": 190,
+    "win_rate": 48.4,
+    "net_pips_per_trade": -2.15,
+    "usd_total_0.01lot": -40.79,
+    "profit_factor": 0.73,
+    "max_drawdown_usd_0.01lot": -48.03,
+    "avg_minutes": 88.8
+   },
+   "train_alto": {
+    "trades": 229,
+    "win_rate": 46.7,
+    "net_pips_per_trade": -3.49,
+    "usd_total_0.01lot": -80.0,
+    "profit_factor": 0.64,
+    "max_drawdown_usd_0.01lot": -86.94,
+    "avg_minutes": 89.5
+   },
+   "test_alto": {
+    "trades": 190,
+    "win_rate": 48.4,
+    "net_pips_per_trade": -3.05,
+    "usd_total_0.01lot": -57.89,
+    "profit_factor": 0.64,
+    "max_drawdown_usd_0.01lot": -63.1,
+    "avg_minutes": 88.8
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(0.5, 1.5)",
+   "train_bajo": {
+    "trades": 229,
+    "win_rate": 36.2,
+    "net_pips_per_trade": -2.67,
+    "usd_total_0.01lot": -61.17,
+    "profit_factor": 0.75,
+    "max_drawdown_usd_0.01lot": -64.2,
+    "avg_minutes": 126.5
+   },
+   "test_bajo": {
+    "trades": 190,
+    "win_rate": 40.0,
+    "net_pips_per_trade": -1.54,
+    "usd_total_0.01lot": -29.33,
+    "profit_factor": 0.83,
+    "max_drawdown_usd_0.01lot": -39.19,
+    "avg_minutes": 130.0
+   },
+   "train_tipico": {
+    "trades": 229,
+    "win_rate": 36.2,
+    "net_pips_per_trade": -3.37,
+    "usd_total_0.01lot": -77.2,
+    "profit_factor": 0.69,
+    "max_drawdown_usd_0.01lot": -80.02,
+    "avg_minutes": 126.5
+   },
+   "test_tipico": {
+    "trades": 190,
+    "win_rate": 40.0,
+    "net_pips_per_trade": -2.24,
+    "usd_total_0.01lot": -42.63,
+    "profit_factor": 0.76,
+    "max_drawdown_usd_0.01lot": -48.21,
+    "avg_minutes": 130.0
+   },
+   "train_alto": {
+    "trades": 229,
+    "win_rate": 36.2,
+    "net_pips_per_trade": -4.27,
+    "usd_total_0.01lot": -97.81,
+    "profit_factor": 0.63,
+    "max_drawdown_usd_0.01lot": -100.36,
+    "avg_minutes": 126.5
+   },
+   "test_alto": {
+    "trades": 190,
+    "win_rate": 40.0,
+    "net_pips_per_trade": -3.14,
+    "usd_total_0.01lot": -59.73,
+    "profit_factor": 0.68,
+    "max_drawdown_usd_0.01lot": -64.2,
+    "avg_minutes": 130.0
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(0.5, 2.0)",
+   "train_bajo": {
+    "trades": 229,
+    "win_rate": 31.0,
+    "net_pips_per_trade": -2.63,
+    "usd_total_0.01lot": -60.27,
+    "profit_factor": 0.77,
+    "max_drawdown_usd_0.01lot": -64.83,
+    "avg_minutes": 150.9
+   },
+   "test_bajo": {
+    "trades": 190,
+    "win_rate": 34.2,
+    "net_pips_per_trade": -1.0,
+    "usd_total_0.01lot": -19.01,
+    "profit_factor": 0.89,
+    "max_drawdown_usd_0.01lot": -29.44,
+    "avg_minutes": 164.3
+   },
+   "train_tipico": {
+    "trades": 229,
+    "win_rate": 31.0,
+    "net_pips_per_trade": -3.33,
+    "usd_total_0.01lot": -76.3,
+    "profit_factor": 0.72,
+    "max_drawdown_usd_0.01lot": -80.65,
+    "avg_minutes": 150.9
+   },
+   "test_tipico": {
+    "trades": 190,
+    "win_rate": 34.2,
+    "net_pips_per_trade": -1.7,
+    "usd_total_0.01lot": -32.31,
+    "profit_factor": 0.83,
+    "max_drawdown_usd_0.01lot": -38.15,
+    "avg_minutes": 164.3
+   },
+   "train_alto": {
+    "trades": 229,
+    "win_rate": 31.0,
+    "net_pips_per_trade": -4.23,
+    "usd_total_0.01lot": -96.91,
+    "profit_factor": 0.66,
+    "max_drawdown_usd_0.01lot": -100.99,
+    "avg_minutes": 150.9
+   },
+   "test_alto": {
+    "trades": 190,
+    "win_rate": 34.2,
+    "net_pips_per_trade": -2.6,
+    "usd_total_0.01lot": -49.41,
+    "profit_factor": 0.75,
+    "max_drawdown_usd_0.01lot": -52.01,
+    "avg_minutes": 164.3
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(1.0, 1.0)",
+   "train_bajo": {
+    "trades": 229,
+    "win_rate": 45.4,
+    "net_pips_per_trade": -3.08,
+    "usd_total_0.01lot": -70.48,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -77.63,
+    "avg_minutes": 253.6
+   },
+   "test_bajo": {
+    "trades": 190,
+    "win_rate": 50.0,
+    "net_pips_per_trade": -0.4,
+    "usd_total_0.01lot": -7.69,
+    "profit_factor": 0.96,
+    "max_drawdown_usd_0.01lot": -31.26,
+    "avg_minutes": 262.6
+   },
+   "train_tipico": {
+    "trades": 229,
+    "win_rate": 45.4,
+    "net_pips_per_trade": -3.78,
+    "usd_total_0.01lot": -86.51,
+    "profit_factor": 0.75,
+    "max_drawdown_usd_0.01lot": -93.38,
+    "avg_minutes": 253.6
+   },
+   "test_tipico": {
+    "trades": 190,
+    "win_rate": 49.5,
+    "net_pips_per_trade": -1.1,
+    "usd_total_0.01lot": -20.99,
+    "profit_factor": 0.91,
+    "max_drawdown_usd_0.01lot": -37.0,
+    "avg_minutes": 262.6
+   },
+   "train_alto": {
+    "trades": 229,
+    "win_rate": 45.4,
+    "net_pips_per_trade": -4.68,
+    "usd_total_0.01lot": -107.12,
+    "profit_factor": 0.7,
+    "max_drawdown_usd_0.01lot": -113.63,
+    "avg_minutes": 253.6
+   },
+   "test_alto": {
+    "trades": 190,
+    "win_rate": 49.5,
+    "net_pips_per_trade": -2.0,
+    "usd_total_0.01lot": -38.09,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -44.38,
+    "avg_minutes": 262.6
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(1.0, 1.5)",
+   "train_bajo": {
+    "trades": 229,
+    "win_rate": 41.5,
+    "net_pips_per_trade": -1.27,
+    "usd_total_0.01lot": -29.17,
+    "profit_factor": 0.92,
+    "max_drawdown_usd_0.01lot": -40.15,
+    "avg_minutes": 298.0
+   },
+   "test_bajo": {
+    "trades": 190,
+    "win_rate": 45.8,
+    "net_pips_per_trade": -0.17,
+    "usd_total_0.01lot": -3.31,
+    "profit_factor": 0.99,
+    "max_drawdown_usd_0.01lot": -35.01,
+    "avg_minutes": 320.7
+   },
+   "train_tipico": {
+    "trades": 229,
+    "win_rate": 41.5,
+    "net_pips_per_trade": -1.97,
+    "usd_total_0.01lot": -45.2,
+    "profit_factor": 0.87,
+    "max_drawdown_usd_0.01lot": -55.88,
+    "avg_minutes": 298.0
+   },
+   "test_tipico": {
+    "trades": 190,
+    "win_rate": 45.3,
+    "net_pips_per_trade": -0.87,
+    "usd_total_0.01lot": -16.61,
+    "profit_factor": 0.93,
+    "max_drawdown_usd_0.01lot": -39.39,
+    "avg_minutes": 320.7
+   },
+   "train_alto": {
+    "trades": 229,
+    "win_rate": 41.5,
+    "net_pips_per_trade": -2.87,
+    "usd_total_0.01lot": -65.81,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -76.13,
+    "avg_minutes": 298.0
+   },
+   "test_alto": {
+    "trades": 190,
+    "win_rate": 44.7,
+    "net_pips_per_trade": -1.77,
+    "usd_total_0.01lot": -33.71,
+    "profit_factor": 0.86,
+    "max_drawdown_usd_0.01lot": -46.59,
+    "avg_minutes": 320.7
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(1.0, 2.0)",
+   "train_bajo": {
+    "trades": 229,
+    "win_rate": 39.7,
+    "net_pips_per_trade": -0.95,
+    "usd_total_0.01lot": -21.85,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -40.18,
+    "avg_minutes": 320.5
+   },
+   "test_bajo": {
+    "trades": 190,
+    "win_rate": 45.3,
+    "net_pips_per_trade": -0.0,
+    "usd_total_0.01lot": -0.0,
+    "profit_factor": 1.0,
+    "max_drawdown_usd_0.01lot": -30.49,
+    "avg_minutes": 346.3
+   },
+   "train_tipico": {
+    "trades": 229,
+    "win_rate": 39.7,
+    "net_pips_per_trade": -1.65,
+    "usd_total_0.01lot": -37.88,
+    "profit_factor": 0.9,
+    "max_drawdown_usd_0.01lot": -49.56,
+    "avg_minutes": 320.5
+   },
+   "test_tipico": {
+    "trades": 190,
+    "win_rate": 44.7,
+    "net_pips_per_trade": -0.7,
+    "usd_total_0.01lot": -13.3,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -34.06,
+    "avg_minutes": 346.3
+   },
+   "train_alto": {
+    "trades": 229,
+    "win_rate": 39.7,
+    "net_pips_per_trade": -2.55,
+    "usd_total_0.01lot": -58.49,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -69.9,
+    "avg_minutes": 320.5
+   },
+   "test_alto": {
+    "trades": 190,
+    "win_rate": 44.2,
+    "net_pips_per_trade": -1.6,
+    "usd_total_0.01lot": -30.4,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -39.18,
+    "avg_minutes": 346.3
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 1.5, 1.5)",
+   "train_bajo": {
+    "trades": 763,
+    "win_rate": 41.4,
+    "net_pips_per_trade": -0.56,
+    "usd_total_0.01lot": -43.1,
+    "profit_factor": 0.9,
+    "max_drawdown_usd_0.01lot": -56.68,
+    "avg_minutes": 38.6
+   },
+   "test_bajo": {
+    "trades": 645,
+    "win_rate": 42.9,
+    "net_pips_per_trade": -0.15,
+    "usd_total_0.01lot": -9.84,
+    "profit_factor": 0.97,
+    "max_drawdown_usd_0.01lot": -36.75,
+    "avg_minutes": 38.9
+   },
+   "train_tipico": {
+    "trades": 763,
+    "win_rate": 41.3,
+    "net_pips_per_trade": -1.26,
+    "usd_total_0.01lot": -96.51,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -101.83,
+    "avg_minutes": 38.6
+   },
+   "test_tipico": {
+    "trades": 645,
+    "win_rate": 42.6,
+    "net_pips_per_trade": -0.85,
+    "usd_total_0.01lot": -54.99,
+    "profit_factor": 0.83,
+    "max_drawdown_usd_0.01lot": -65.59,
+    "avg_minutes": 38.9
+   },
+   "train_alto": {
+    "trades": 763,
+    "win_rate": 41.2,
+    "net_pips_per_trade": -2.16,
+    "usd_total_0.01lot": -165.18,
+    "profit_factor": 0.66,
+    "max_drawdown_usd_0.01lot": -166.71,
+    "avg_minutes": 38.6
+   },
+   "test_alto": {
+    "trades": 645,
+    "win_rate": 42.6,
+    "net_pips_per_trade": -1.75,
+    "usd_total_0.01lot": -113.04,
+    "profit_factor": 0.69,
+    "max_drawdown_usd_0.01lot": -119.97,
+    "avg_minutes": 38.9
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 1.5, 2.0)",
+   "train_bajo": {
+    "trades": 750,
+    "win_rate": 33.7,
+    "net_pips_per_trade": -1.0,
+    "usd_total_0.01lot": -75.19,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -82.43,
+    "avg_minutes": 49.5
+   },
+   "test_bajo": {
+    "trades": 634,
+    "win_rate": 37.1,
+    "net_pips_per_trade": -0.06,
+    "usd_total_0.01lot": -3.95,
+    "profit_factor": 0.99,
+    "max_drawdown_usd_0.01lot": -32.41,
+    "avg_minutes": 50.5
+   },
+   "train_tipico": {
+    "trades": 750,
+    "win_rate": 33.6,
+    "net_pips_per_trade": -1.7,
+    "usd_total_0.01lot": -127.69,
+    "profit_factor": 0.75,
+    "max_drawdown_usd_0.01lot": -130.8,
+    "avg_minutes": 49.5
+   },
+   "test_tipico": {
+    "trades": 634,
+    "win_rate": 36.4,
+    "net_pips_per_trade": -0.76,
+    "usd_total_0.01lot": -48.33,
+    "profit_factor": 0.86,
+    "max_drawdown_usd_0.01lot": -59.2,
+    "avg_minutes": 50.5
+   },
+   "train_alto": {
+    "trades": 750,
+    "win_rate": 33.5,
+    "net_pips_per_trade": -2.6,
+    "usd_total_0.01lot": -195.19,
+    "profit_factor": 0.64,
+    "max_drawdown_usd_0.01lot": -197.71,
+    "avg_minutes": 49.5
+   },
+   "test_alto": {
+    "trades": 634,
+    "win_rate": 36.4,
+    "net_pips_per_trade": -1.66,
+    "usd_total_0.01lot": -105.39,
+    "profit_factor": 0.73,
+    "max_drawdown_usd_0.01lot": -112.03,
+    "avg_minutes": 50.5
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 2.5, 1.5)",
+   "train_bajo": {
+    "trades": 621,
+    "win_rate": 41.4,
+    "net_pips_per_trade": -1.03,
+    "usd_total_0.01lot": -63.73,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -67.6,
+    "avg_minutes": 89.9
+   },
+   "test_bajo": {
+    "trades": 515,
+    "win_rate": 44.9,
+    "net_pips_per_trade": 0.44,
+    "usd_total_0.01lot": 22.43,
+    "profit_factor": 1.06,
+    "max_drawdown_usd_0.01lot": -25.48,
+    "avg_minutes": 91.2
+   },
+   "train_tipico": {
+    "trades": 621,
+    "win_rate": 41.1,
+    "net_pips_per_trade": -1.73,
+    "usd_total_0.01lot": -107.2,
+    "profit_factor": 0.81,
+    "max_drawdown_usd_0.01lot": -110.79,
+    "avg_minutes": 89.9
+   },
+   "test_tipico": {
+    "trades": 515,
+    "win_rate": 44.1,
+    "net_pips_per_trade": -0.26,
+    "usd_total_0.01lot": -13.62,
+    "profit_factor": 0.96,
+    "max_drawdown_usd_0.01lot": -35.33,
+    "avg_minutes": 91.2
+   },
+   "train_alto": {
+    "trades": 621,
+    "win_rate": 40.4,
+    "net_pips_per_trade": -2.63,
+    "usd_total_0.01lot": -163.09,
+    "profit_factor": 0.72,
+    "max_drawdown_usd_0.01lot": -166.32,
+    "avg_minutes": 89.9
+   },
+   "test_alto": {
+    "trades": 515,
+    "win_rate": 44.1,
+    "net_pips_per_trade": -1.16,
+    "usd_total_0.01lot": -59.97,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -74.1,
+    "avg_minutes": 91.2
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 2.5, 2.0)",
+   "train_bajo": {
+    "trades": 599,
+    "win_rate": 36.7,
+    "net_pips_per_trade": -1.24,
+    "usd_total_0.01lot": -74.33,
+    "profit_factor": 0.86,
+    "max_drawdown_usd_0.01lot": -79.83,
+    "avg_minutes": 106.1
+   },
+   "test_bajo": {
+    "trades": 498,
+    "win_rate": 36.9,
+    "net_pips_per_trade": -0.56,
+    "usd_total_0.01lot": -27.99,
+    "profit_factor": 0.93,
+    "max_drawdown_usd_0.01lot": -43.67,
+    "avg_minutes": 114.0
+   },
+   "train_tipico": {
+    "trades": 599,
+    "win_rate": 36.4,
+    "net_pips_per_trade": -1.94,
+    "usd_total_0.01lot": -116.26,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -121.48,
+    "avg_minutes": 106.1
+   },
+   "test_tipico": {
+    "trades": 498,
+    "win_rate": 36.1,
+    "net_pips_per_trade": -1.26,
+    "usd_total_0.01lot": -62.85,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -74.31,
+    "avg_minutes": 114.0
+   },
+   "train_alto": {
+    "trades": 599,
+    "win_rate": 35.7,
+    "net_pips_per_trade": -2.84,
+    "usd_total_0.01lot": -170.17,
+    "profit_factor": 0.72,
+    "max_drawdown_usd_0.01lot": -175.03,
+    "avg_minutes": 106.1
+   },
+   "test_alto": {
+    "trades": 498,
+    "win_rate": 36.1,
+    "net_pips_per_trade": -2.16,
+    "usd_total_0.01lot": -107.67,
+    "profit_factor": 0.75,
+    "max_drawdown_usd_0.01lot": -117.6,
+    "avg_minutes": 114.0
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 1.5, 1.5)",
+   "train_bajo": {
+    "trades": 483,
+    "win_rate": 41.4,
+    "net_pips_per_trade": -0.6,
+    "usd_total_0.01lot": -28.76,
+    "profit_factor": 0.89,
+    "max_drawdown_usd_0.01lot": -38.93,
+    "avg_minutes": 39.9
+   },
+   "test_bajo": {
+    "trades": 404,
+    "win_rate": 38.9,
+    "net_pips_per_trade": -1.22,
+    "usd_total_0.01lot": -49.15,
+    "profit_factor": 0.77,
+    "max_drawdown_usd_0.01lot": -56.36,
+    "avg_minutes": 37.2
+   },
+   "train_tipico": {
+    "trades": 483,
+    "win_rate": 41.2,
+    "net_pips_per_trade": -1.3,
+    "usd_total_0.01lot": -62.57,
+    "profit_factor": 0.78,
+    "max_drawdown_usd_0.01lot": -64.46,
+    "avg_minutes": 39.9
+   },
+   "test_tipico": {
+    "trades": 404,
+    "win_rate": 38.9,
+    "net_pips_per_trade": -1.92,
+    "usd_total_0.01lot": -77.43,
+    "profit_factor": 0.66,
+    "max_drawdown_usd_0.01lot": -82.89,
+    "avg_minutes": 37.2
+   },
+   "train_alto": {
+    "trades": 483,
+    "win_rate": 41.0,
+    "net_pips_per_trade": -2.2,
+    "usd_total_0.01lot": -106.04,
+    "profit_factor": 0.66,
+    "max_drawdown_usd_0.01lot": -107.48,
+    "avg_minutes": 39.9
+   },
+   "test_alto": {
+    "trades": 404,
+    "win_rate": 38.9,
+    "net_pips_per_trade": -2.82,
+    "usd_total_0.01lot": -113.79,
+    "profit_factor": 0.54,
+    "max_drawdown_usd_0.01lot": -117.0,
+    "avg_minutes": 37.2
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 1.5, 2.0)",
+   "train_bajo": {
+    "trades": 482,
+    "win_rate": 32.8,
+    "net_pips_per_trade": -1.17,
+    "usd_total_0.01lot": -56.44,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -73.4,
+    "avg_minutes": 53.0
+   },
+   "test_bajo": {
+    "trades": 403,
+    "win_rate": 32.5,
+    "net_pips_per_trade": -1.32,
+    "usd_total_0.01lot": -53.13,
+    "profit_factor": 0.77,
+    "max_drawdown_usd_0.01lot": -61.62,
+    "avg_minutes": 48.2
+   },
+   "train_tipico": {
+    "trades": 482,
+    "win_rate": 32.6,
+    "net_pips_per_trade": -1.87,
+    "usd_total_0.01lot": -90.18,
+    "profit_factor": 0.73,
+    "max_drawdown_usd_0.01lot": -98.25,
+    "avg_minutes": 53.0
+   },
+   "test_tipico": {
+    "trades": 403,
+    "win_rate": 32.5,
+    "net_pips_per_trade": -2.02,
+    "usd_total_0.01lot": -81.34,
+    "profit_factor": 0.67,
+    "max_drawdown_usd_0.01lot": -87.98,
+    "avg_minutes": 48.2
+   },
+   "train_alto": {
+    "trades": 482,
+    "win_rate": 32.4,
+    "net_pips_per_trade": -2.77,
+    "usd_total_0.01lot": -133.56,
+    "profit_factor": 0.63,
+    "max_drawdown_usd_0.01lot": -136.29,
+    "avg_minutes": 53.0
+   },
+   "test_alto": {
+    "trades": 403,
+    "win_rate": 32.0,
+    "net_pips_per_trade": -2.92,
+    "usd_total_0.01lot": -117.61,
+    "profit_factor": 0.57,
+    "max_drawdown_usd_0.01lot": -122.0,
+    "avg_minutes": 48.2
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 2.5, 1.5)",
+   "train_bajo": {
+    "trades": 442,
+    "win_rate": 40.3,
+    "net_pips_per_trade": -1.12,
+    "usd_total_0.01lot": -49.69,
+    "profit_factor": 0.87,
+    "max_drawdown_usd_0.01lot": -82.23,
+    "avg_minutes": 93.7
+   },
+   "test_bajo": {
+    "trades": 373,
+    "win_rate": 42.6,
+    "net_pips_per_trade": -0.55,
+    "usd_total_0.01lot": -20.68,
+    "profit_factor": 0.93,
+    "max_drawdown_usd_0.01lot": -34.05,
+    "avg_minutes": 88.8
+   },
+   "train_tipico": {
+    "trades": 442,
+    "win_rate": 39.6,
+    "net_pips_per_trade": -1.82,
+    "usd_total_0.01lot": -80.63,
+    "profit_factor": 0.8,
+    "max_drawdown_usd_0.01lot": -104.35,
+    "avg_minutes": 93.7
+   },
+   "test_tipico": {
+    "trades": 373,
+    "win_rate": 42.1,
+    "net_pips_per_trade": -1.25,
+    "usd_total_0.01lot": -46.79,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -54.79,
+    "avg_minutes": 88.8
+   },
+   "train_alto": {
+    "trades": 442,
+    "win_rate": 38.9,
+    "net_pips_per_trade": -2.72,
+    "usd_total_0.01lot": -120.41,
+    "profit_factor": 0.71,
+    "max_drawdown_usd_0.01lot": -132.79,
+    "avg_minutes": 93.7
+   },
+   "test_alto": {
+    "trades": 373,
+    "win_rate": 41.0,
+    "net_pips_per_trade": -2.15,
+    "usd_total_0.01lot": -80.36,
+    "profit_factor": 0.74,
+    "max_drawdown_usd_0.01lot": -83.77,
+    "avg_minutes": 88.8
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 2.5, 2.0)",
+   "train_bajo": {
+    "trades": 440,
+    "win_rate": 35.9,
+    "net_pips_per_trade": -1.26,
+    "usd_total_0.01lot": -55.55,
+    "profit_factor": 0.86,
+    "max_drawdown_usd_0.01lot": -73.19,
+    "avg_minutes": 110.2
+   },
+   "test_bajo": {
+    "trades": 370,
+    "win_rate": 37.0,
+    "net_pips_per_trade": -0.88,
+    "usd_total_0.01lot": -32.49,
+    "profit_factor": 0.89,
+    "max_drawdown_usd_0.01lot": -47.22,
+    "avg_minutes": 106.7
+   },
+   "train_tipico": {
+    "trades": 440,
+    "win_rate": 35.0,
+    "net_pips_per_trade": -1.96,
+    "usd_total_0.01lot": -86.35,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -90.26,
+    "avg_minutes": 110.2
+   },
+   "test_tipico": {
+    "trades": 370,
+    "win_rate": 36.5,
+    "net_pips_per_trade": -1.58,
+    "usd_total_0.01lot": -58.39,
+    "profit_factor": 0.81,
+    "max_drawdown_usd_0.01lot": -69.62,
+    "avg_minutes": 106.7
+   },
+   "train_alto": {
+    "trades": 440,
+    "win_rate": 34.3,
+    "net_pips_per_trade": -2.86,
+    "usd_total_0.01lot": -125.95,
+    "profit_factor": 0.72,
+    "max_drawdown_usd_0.01lot": -129.5,
+    "avg_minutes": 110.2
+   },
+   "test_alto": {
+    "trades": 370,
+    "win_rate": 35.4,
+    "net_pips_per_trade": -2.48,
+    "usd_total_0.01lot": -91.69,
+    "profit_factor": 0.73,
+    "max_drawdown_usd_0.01lot": -98.42,
+    "avg_minutes": 106.7
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(5, (1.0, 1.5))",
+   "train_bajo": {
+    "trades": 915,
+    "win_rate": 60.7,
+    "net_pips_per_trade": -0.78,
+    "usd_total_0.01lot": -71.3,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -86.81,
+    "avg_minutes": 22.9
+   },
+   "test_bajo": {
+    "trades": 743,
+    "win_rate": 62.7,
+    "net_pips_per_trade": -0.59,
+    "usd_total_0.01lot": -43.72,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -47.94,
+    "avg_minutes": 21.3
+   },
+   "train_tipico": {
+    "trades": 915,
+    "win_rate": 60.5,
+    "net_pips_per_trade": -1.48,
+    "usd_total_0.01lot": -135.35,
+    "profit_factor": 0.62,
+    "max_drawdown_usd_0.01lot": -143.38,
+    "avg_minutes": 22.9
+   },
+   "test_tipico": {
+    "trades": 743,
+    "win_rate": 62.3,
+    "net_pips_per_trade": -1.29,
+    "usd_total_0.01lot": -95.73,
+    "profit_factor": 0.63,
+    "max_drawdown_usd_0.01lot": -97.15,
+    "avg_minutes": 21.3
+   },
+   "train_alto": {
+    "trades": 915,
+    "win_rate": 60.0,
+    "net_pips_per_trade": -2.38,
+    "usd_total_0.01lot": -217.7,
+    "profit_factor": 0.44,
+    "max_drawdown_usd_0.01lot": -223.03,
+    "avg_minutes": 22.9
+   },
+   "test_alto": {
+    "trades": 743,
+    "win_rate": 60.4,
+    "net_pips_per_trade": -2.19,
+    "usd_total_0.01lot": -162.6,
+    "profit_factor": 0.43,
+    "max_drawdown_usd_0.01lot": -163.23,
+    "avg_minutes": 21.3
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(5, (1.0, 2.0))",
+   "train_bajo": {
+    "trades": 858,
+    "win_rate": 65.9,
+    "net_pips_per_trade": -0.82,
+    "usd_total_0.01lot": -70.04,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -87.12,
+    "avg_minutes": 29.2
+   },
+   "test_bajo": {
+    "trades": 691,
+    "win_rate": 66.6,
+    "net_pips_per_trade": -0.76,
+    "usd_total_0.01lot": -52.51,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -56.13,
+    "avg_minutes": 26.7
+   },
+   "train_tipico": {
+    "trades": 858,
+    "win_rate": 65.7,
+    "net_pips_per_trade": -1.52,
+    "usd_total_0.01lot": -130.1,
+    "profit_factor": 0.64,
+    "max_drawdown_usd_0.01lot": -143.98,
+    "avg_minutes": 29.2
+   },
+   "test_tipico": {
+    "trades": 691,
+    "win_rate": 66.3,
+    "net_pips_per_trade": -1.46,
+    "usd_total_0.01lot": -100.88,
+    "profit_factor": 0.62,
+    "max_drawdown_usd_0.01lot": -101.96,
+    "avg_minutes": 26.7
+   },
+   "train_alto": {
+    "trades": 858,
+    "win_rate": 65.0,
+    "net_pips_per_trade": -2.42,
+    "usd_total_0.01lot": -207.32,
+    "profit_factor": 0.46,
+    "max_drawdown_usd_0.01lot": -218.06,
+    "avg_minutes": 29.2
+   },
+   "test_alto": {
+    "trades": 691,
+    "win_rate": 64.5,
+    "net_pips_per_trade": -2.36,
+    "usd_total_0.01lot": -163.07,
+    "profit_factor": 0.43,
+    "max_drawdown_usd_0.01lot": -163.7,
+    "avg_minutes": 26.7
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(10, (1.0, 1.5))",
+   "train_bajo": {
+    "trades": 1860,
+    "win_rate": 60.4,
+    "net_pips_per_trade": -0.75,
+    "usd_total_0.01lot": -139.22,
+    "profit_factor": 0.8,
+    "max_drawdown_usd_0.01lot": -157.09,
+    "avg_minutes": 22.3
+   },
+   "test_bajo": {
+    "trades": 1514,
+    "win_rate": 60.5,
+    "net_pips_per_trade": -0.84,
+    "usd_total_0.01lot": -127.01,
+    "profit_factor": 0.75,
+    "max_drawdown_usd_0.01lot": -131.44,
+    "avg_minutes": 21.8
+   },
+   "train_tipico": {
+    "trades": 1860,
+    "win_rate": 60.3,
+    "net_pips_per_trade": -1.45,
+    "usd_total_0.01lot": -269.42,
+    "profit_factor": 0.64,
+    "max_drawdown_usd_0.01lot": -274.27,
+    "avg_minutes": 22.3
+   },
+   "test_tipico": {
+    "trades": 1514,
+    "win_rate": 60.2,
+    "net_pips_per_trade": -1.54,
+    "usd_total_0.01lot": -232.99,
+    "profit_factor": 0.57,
+    "max_drawdown_usd_0.01lot": -233.58,
+    "avg_minutes": 21.8
+   },
+   "train_alto": {
+    "trades": 1860,
+    "win_rate": 59.8,
+    "net_pips_per_trade": -2.35,
+    "usd_total_0.01lot": -436.82,
+    "profit_factor": 0.46,
+    "max_drawdown_usd_0.01lot": -439.91,
+    "avg_minutes": 22.3
+   },
+   "test_alto": {
+    "trades": 1514,
+    "win_rate": 58.4,
+    "net_pips_per_trade": -2.44,
+    "usd_total_0.01lot": -369.25,
+    "profit_factor": 0.39,
+    "max_drawdown_usd_0.01lot": -369.51,
+    "avg_minutes": 21.8
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(10, (1.0, 2.0))",
+   "train_bajo": {
+    "trades": 1676,
+    "win_rate": 66.1,
+    "net_pips_per_trade": -0.73,
+    "usd_total_0.01lot": -122.02,
+    "profit_factor": 0.81,
+    "max_drawdown_usd_0.01lot": -144.03,
+    "avg_minutes": 29.5
+   },
+   "test_bajo": {
+    "trades": 1389,
+    "win_rate": 66.1,
+    "net_pips_per_trade": -0.87,
+    "usd_total_0.01lot": -121.48,
+    "profit_factor": 0.76,
+    "max_drawdown_usd_0.01lot": -126.84,
+    "avg_minutes": 27.2
+   },
+   "train_tipico": {
+    "trades": 1676,
+    "win_rate": 65.9,
+    "net_pips_per_trade": -1.43,
+    "usd_total_0.01lot": -239.34,
+    "profit_factor": 0.66,
+    "max_drawdown_usd_0.01lot": -248.38,
+    "avg_minutes": 29.5
+   },
+   "test_tipico": {
+    "trades": 1389,
+    "win_rate": 65.9,
+    "net_pips_per_trade": -1.57,
+    "usd_total_0.01lot": -218.71,
+    "profit_factor": 0.59,
+    "max_drawdown_usd_0.01lot": -219.44,
+    "avg_minutes": 27.2
+   },
+   "train_alto": {
+    "trades": 1676,
+    "win_rate": 65.4,
+    "net_pips_per_trade": -2.33,
+    "usd_total_0.01lot": -390.18,
+    "profit_factor": 0.48,
+    "max_drawdown_usd_0.01lot": -395.44,
+    "avg_minutes": 29.5
+   },
+   "test_alto": {
+    "trades": 1389,
+    "win_rate": 64.1,
+    "net_pips_per_trade": -2.47,
+    "usd_total_0.01lot": -343.72,
+    "profit_factor": 0.41,
+    "max_drawdown_usd_0.01lot": -344.09,
+    "avg_minutes": 27.2
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 1.0, (30, 70))",
+   "train_bajo": {
+    "trades": 646,
+    "win_rate": 30.5,
+    "net_pips_per_trade": 0.01,
+    "usd_total_0.01lot": 0.1,
+    "profit_factor": 1.0,
+    "max_drawdown_usd_0.01lot": -17.65,
+    "avg_minutes": 24.7
+   },
+   "test_bajo": {
+    "trades": 550,
+    "win_rate": 32.5,
+    "net_pips_per_trade": -0.08,
+    "usd_total_0.01lot": -2.9,
+    "profit_factor": 0.98,
+    "max_drawdown_usd_0.01lot": -14.91,
+    "avg_minutes": 23.8
+   },
+   "train_tipico": {
+    "trades": 646,
+    "win_rate": 30.5,
+    "net_pips_per_trade": -0.59,
+    "usd_total_0.01lot": -25.8,
+    "profit_factor": 0.89,
+    "max_drawdown_usd_0.01lot": -33.08,
+    "avg_minutes": 24.7
+   },
+   "test_tipico": {
+    "trades": 550,
+    "win_rate": 32.2,
+    "net_pips_per_trade": -0.68,
+    "usd_total_0.01lot": -23.78,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -26.46,
+    "avg_minutes": 23.8
+   },
+   "train_alto": {
+    "trades": 646,
+    "win_rate": 30.2,
+    "net_pips_per_trade": -1.39,
+    "usd_total_0.01lot": -60.34,
+    "profit_factor": 0.76,
+    "max_drawdown_usd_0.01lot": -62.02,
+    "avg_minutes": 24.7
+   },
+   "test_alto": {
+    "trades": 550,
+    "win_rate": 31.5,
+    "net_pips_per_trade": -1.48,
+    "usd_total_0.01lot": -51.61,
+    "profit_factor": 0.69,
+    "max_drawdown_usd_0.01lot": -53.88,
+    "avg_minutes": 23.8
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 1.0, (25, 75))",
+   "train_bajo": {
+    "trades": 281,
+    "win_rate": 28.5,
+    "net_pips_per_trade": 0.06,
+    "usd_total_0.01lot": 1.06,
+    "profit_factor": 1.01,
+    "max_drawdown_usd_0.01lot": -14.19,
+    "avg_minutes": 26.2
+   },
+   "test_bajo": {
+    "trades": 247,
+    "win_rate": 34.0,
+    "net_pips_per_trade": 0.7,
+    "usd_total_0.01lot": 10.98,
+    "profit_factor": 1.17,
+    "max_drawdown_usd_0.01lot": -7.98,
+    "avg_minutes": 25.9
+   },
+   "train_tipico": {
+    "trades": 281,
+    "win_rate": 28.5,
+    "net_pips_per_trade": -0.54,
+    "usd_total_0.01lot": -10.25,
+    "profit_factor": 0.9,
+    "max_drawdown_usd_0.01lot": -17.62,
+    "avg_minutes": 26.2
+   },
+   "test_tipico": {
+    "trades": 247,
+    "win_rate": 33.6,
+    "net_pips_per_trade": 0.1,
+    "usd_total_0.01lot": 1.6,
+    "profit_factor": 1.02,
+    "max_drawdown_usd_0.01lot": -9.04,
+    "avg_minutes": 25.9
+   },
+   "train_alto": {
+    "trades": 281,
+    "win_rate": 28.1,
+    "net_pips_per_trade": -1.34,
+    "usd_total_0.01lot": -25.33,
+    "profit_factor": 0.78,
+    "max_drawdown_usd_0.01lot": -28.64,
+    "avg_minutes": 26.2
+   },
+   "test_alto": {
+    "trades": 247,
+    "win_rate": 32.8,
+    "net_pips_per_trade": -0.7,
+    "usd_total_0.01lot": -10.9,
+    "profit_factor": 0.87,
+    "max_drawdown_usd_0.01lot": -12.98,
+    "avg_minutes": 25.9
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 2.0, (30, 70))",
+   "train_bajo": {
+    "trades": 520,
+    "win_rate": 45.6,
+    "net_pips_per_trade": 0.56,
+    "usd_total_0.01lot": 19.18,
+    "profit_factor": 1.09,
+    "max_drawdown_usd_0.01lot": -12.4,
+    "avg_minutes": 36.7
+   },
+   "test_bajo": {
+    "trades": 434,
+    "win_rate": 46.3,
+    "net_pips_per_trade": -0.02,
+    "usd_total_0.01lot": -0.55,
+    "profit_factor": 1.0,
+    "max_drawdown_usd_0.01lot": -18.57,
+    "avg_minutes": 35.9
+   },
+   "train_tipico": {
+    "trades": 520,
+    "win_rate": 45.4,
+    "net_pips_per_trade": -0.04,
+    "usd_total_0.01lot": -1.67,
+    "profit_factor": 0.99,
+    "max_drawdown_usd_0.01lot": -19.05,
+    "avg_minutes": 36.7
+   },
+   "test_tipico": {
+    "trades": 434,
+    "win_rate": 44.9,
+    "net_pips_per_trade": -0.62,
+    "usd_total_0.01lot": -17.02,
+    "profit_factor": 0.89,
+    "max_drawdown_usd_0.01lot": -23.72,
+    "avg_minutes": 35.9
+   },
+   "train_alto": {
+    "trades": 520,
+    "win_rate": 43.8,
+    "net_pips_per_trade": -0.84,
+    "usd_total_0.01lot": -29.47,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -39.0,
+    "avg_minutes": 36.7
+   },
+   "test_alto": {
+    "trades": 434,
+    "win_rate": 43.5,
+    "net_pips_per_trade": -1.42,
+    "usd_total_0.01lot": -38.97,
+    "profit_factor": 0.76,
+    "max_drawdown_usd_0.01lot": -42.4,
+    "avg_minutes": 35.9
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 2.0, (25, 75))",
+   "train_bajo": {
+    "trades": 233,
+    "win_rate": 45.9,
+    "net_pips_per_trade": 0.69,
+    "usd_total_0.01lot": 11.13,
+    "profit_factor": 1.11,
+    "max_drawdown_usd_0.01lot": -12.76,
+    "avg_minutes": 37.7
+   },
+   "test_bajo": {
+    "trades": 208,
+    "win_rate": 48.1,
+    "net_pips_per_trade": 1.06,
+    "usd_total_0.01lot": 14.14,
+    "profit_factor": 1.19,
+    "max_drawdown_usd_0.01lot": -9.17,
+    "avg_minutes": 37.0
+   },
+   "train_tipico": {
+    "trades": 233,
+    "win_rate": 45.9,
+    "net_pips_per_trade": 0.09,
+    "usd_total_0.01lot": 1.75,
+    "profit_factor": 1.02,
+    "max_drawdown_usd_0.01lot": -16.12,
+    "avg_minutes": 37.7
+   },
+   "test_tipico": {
+    "trades": 208,
+    "win_rate": 46.6,
+    "net_pips_per_trade": 0.46,
+    "usd_total_0.01lot": 6.24,
+    "profit_factor": 1.08,
+    "max_drawdown_usd_0.01lot": -10.45,
+    "avg_minutes": 37.0
+   },
+   "train_alto": {
+    "trades": 233,
+    "win_rate": 43.8,
+    "net_pips_per_trade": -0.71,
+    "usd_total_0.01lot": -10.75,
+    "profit_factor": 0.91,
+    "max_drawdown_usd_0.01lot": -20.82,
+    "avg_minutes": 37.7
+   },
+   "test_alto": {
+    "trades": 208,
+    "win_rate": 45.7,
+    "net_pips_per_trade": -0.34,
+    "usd_total_0.01lot": -4.29,
+    "profit_factor": 0.95,
+    "max_drawdown_usd_0.01lot": -12.49,
+    "avg_minutes": 37.0
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 1.0, (30, 70))",
+   "train_bajo": {
+    "trades": 318,
+    "win_rate": 31.8,
+    "net_pips_per_trade": 0.76,
+    "usd_total_0.01lot": 16.07,
+    "profit_factor": 1.17,
+    "max_drawdown_usd_0.01lot": -7.47,
+    "avg_minutes": 24.4
+   },
+   "test_bajo": {
+    "trades": 278,
+    "win_rate": 33.8,
+    "net_pips_per_trade": 0.47,
+    "usd_total_0.01lot": 8.42,
+    "profit_factor": 1.13,
+    "max_drawdown_usd_0.01lot": -6.99,
+    "avg_minutes": 24.3
+   },
+   "train_tipico": {
+    "trades": 318,
+    "win_rate": 31.8,
+    "net_pips_per_trade": 0.16,
+    "usd_total_0.01lot": 3.33,
+    "profit_factor": 1.03,
+    "max_drawdown_usd_0.01lot": -8.76,
+    "avg_minutes": 24.4
+   },
+   "test_tipico": {
+    "trades": 278,
+    "win_rate": 33.5,
+    "net_pips_per_trade": -0.13,
+    "usd_total_0.01lot": -2.12,
+    "profit_factor": 0.97,
+    "max_drawdown_usd_0.01lot": -8.18,
+    "avg_minutes": 24.3
+   },
+   "train_alto": {
+    "trades": 318,
+    "win_rate": 31.8,
+    "net_pips_per_trade": -0.64,
+    "usd_total_0.01lot": -13.65,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -19.92,
+    "avg_minutes": 24.4
+   },
+   "test_alto": {
+    "trades": 278,
+    "win_rate": 32.7,
+    "net_pips_per_trade": -0.93,
+    "usd_total_0.01lot": -16.17,
+    "profit_factor": 0.81,
+    "max_drawdown_usd_0.01lot": -16.54,
+    "avg_minutes": 24.3
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 1.0, (25, 75))",
+   "train_bajo": {
+    "trades": 145,
+    "win_rate": 29.0,
+    "net_pips_per_trade": 0.56,
+    "usd_total_0.01lot": 5.54,
+    "profit_factor": 1.11,
+    "max_drawdown_usd_0.01lot": -5.93,
+    "avg_minutes": 26.1
+   },
+   "test_bajo": {
+    "trades": 130,
+    "win_rate": 30.8,
+    "net_pips_per_trade": 1.1,
+    "usd_total_0.01lot": 9.22,
+    "profit_factor": 1.26,
+    "max_drawdown_usd_0.01lot": -6.28,
+    "avg_minutes": 24.7
+   },
+   "train_tipico": {
+    "trades": 145,
+    "win_rate": 29.0,
+    "net_pips_per_trade": -0.04,
+    "usd_total_0.01lot": -0.29,
+    "profit_factor": 0.99,
+    "max_drawdown_usd_0.01lot": -7.73,
+    "avg_minutes": 26.1
+   },
+   "test_tipico": {
+    "trades": 130,
+    "win_rate": 30.0,
+    "net_pips_per_trade": 0.5,
+    "usd_total_0.01lot": 4.29,
+    "profit_factor": 1.11,
+    "max_drawdown_usd_0.01lot": -7.16,
+    "avg_minutes": 24.7
+   },
+   "train_alto": {
+    "trades": 145,
+    "win_rate": 29.0,
+    "net_pips_per_trade": -0.84,
+    "usd_total_0.01lot": -8.05,
+    "profit_factor": 0.86,
+    "max_drawdown_usd_0.01lot": -10.17,
+    "avg_minutes": 26.1
+   },
+   "test_alto": {
+    "trades": 130,
+    "win_rate": 28.5,
+    "net_pips_per_trade": -0.3,
+    "usd_total_0.01lot": -2.29,
+    "profit_factor": 0.95,
+    "max_drawdown_usd_0.01lot": -8.52,
+    "avg_minutes": 24.7
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 2.0, (30, 70))",
+   "train_bajo": {
+    "trades": 289,
+    "win_rate": 45.3,
+    "net_pips_per_trade": 1.0,
+    "usd_total_0.01lot": 18.5,
+    "profit_factor": 1.16,
+    "max_drawdown_usd_0.01lot": -9.1,
+    "avg_minutes": 34.5
+   },
+   "test_bajo": {
+    "trades": 252,
+    "win_rate": 47.2,
+    "net_pips_per_trade": 0.24,
+    "usd_total_0.01lot": 3.98,
+    "profit_factor": 1.05,
+    "max_drawdown_usd_0.01lot": -11.21,
+    "avg_minutes": 35.2
+   },
+   "train_tipico": {
+    "trades": 289,
+    "win_rate": 45.3,
+    "net_pips_per_trade": 0.4,
+    "usd_total_0.01lot": 6.93,
+    "profit_factor": 1.06,
+    "max_drawdown_usd_0.01lot": -11.81,
+    "avg_minutes": 34.5
+   },
+   "test_tipico": {
+    "trades": 252,
+    "win_rate": 45.6,
+    "net_pips_per_trade": -0.36,
+    "usd_total_0.01lot": -5.57,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -13.48,
+    "avg_minutes": 35.2
+   },
+   "train_alto": {
+    "trades": 289,
+    "win_rate": 44.6,
+    "net_pips_per_trade": -0.4,
+    "usd_total_0.01lot": -8.5,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -21.86,
+    "avg_minutes": 34.5
+   },
+   "test_alto": {
+    "trades": 252,
+    "win_rate": 43.7,
+    "net_pips_per_trade": -1.16,
+    "usd_total_0.01lot": -18.31,
+    "profit_factor": 0.81,
+    "max_drawdown_usd_0.01lot": -18.53,
+    "avg_minutes": 35.2
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 2.0, (25, 75))",
+   "train_bajo": {
+    "trades": 132,
+    "win_rate": 44.7,
+    "net_pips_per_trade": 0.81,
+    "usd_total_0.01lot": 7.07,
+    "profit_factor": 1.12,
+    "max_drawdown_usd_0.01lot": -7.56,
+    "avg_minutes": 36.8
+   },
+   "test_bajo": {
+    "trades": 120,
+    "win_rate": 45.8,
+    "net_pips_per_trade": 1.32,
+    "usd_total_0.01lot": 10.19,
+    "profit_factor": 1.23,
+    "max_drawdown_usd_0.01lot": -7.97,
+    "avg_minutes": 35.2
+   },
+   "train_tipico": {
+    "trades": 132,
+    "win_rate": 44.7,
+    "net_pips_per_trade": 0.21,
+    "usd_total_0.01lot": 1.77,
+    "profit_factor": 1.03,
+    "max_drawdown_usd_0.01lot": -8.24,
+    "avg_minutes": 36.8
+   },
+   "test_tipico": {
+    "trades": 120,
+    "win_rate": 44.2,
+    "net_pips_per_trade": 0.72,
+    "usd_total_0.01lot": 5.63,
+    "profit_factor": 1.12,
+    "max_drawdown_usd_0.01lot": -9.02,
+    "avg_minutes": 35.2
+   },
+   "train_alto": {
+    "trades": 132,
+    "win_rate": 43.9,
+    "net_pips_per_trade": -0.59,
+    "usd_total_0.01lot": -5.31,
+    "profit_factor": 0.92,
+    "max_drawdown_usd_0.01lot": -10.83,
+    "avg_minutes": 36.8
+   },
+   "test_alto": {
+    "trades": 120,
+    "win_rate": 42.5,
+    "net_pips_per_trade": -0.08,
+    "usd_total_0.01lot": -0.44,
+    "profit_factor": 0.99,
+    "max_drawdown_usd_0.01lot": -10.75,
+    "avg_minutes": 35.2
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(0.5, 1.0)",
+   "train_bajo": {
+    "trades": 167,
+    "win_rate": 52.1,
+    "net_pips_per_trade": 0.24,
+    "usd_total_0.01lot": 3.19,
+    "profit_factor": 1.02,
+    "max_drawdown_usd_0.01lot": -22.32,
+    "avg_minutes": 193.2
+   },
+   "test_bajo": {
+    "trades": 148,
+    "win_rate": 50.7,
+    "net_pips_per_trade": -0.33,
+    "usd_total_0.01lot": -2.98,
+    "profit_factor": 0.97,
+    "max_drawdown_usd_0.01lot": -23.99,
+    "avg_minutes": 188.0
+   },
+   "train_tipico": {
+    "trades": 167,
+    "win_rate": 52.1,
+    "net_pips_per_trade": -0.36,
+    "usd_total_0.01lot": -3.53,
+    "profit_factor": 0.98,
+    "max_drawdown_usd_0.01lot": -23.82,
+    "avg_minutes": 193.2
+   },
+   "test_tipico": {
+    "trades": 148,
+    "win_rate": 50.0,
+    "net_pips_per_trade": -0.93,
+    "usd_total_0.01lot": -8.59,
+    "profit_factor": 0.91,
+    "max_drawdown_usd_0.01lot": -26.5,
+    "avg_minutes": 188.0
+   },
+   "train_alto": {
+    "trades": 167,
+    "win_rate": 51.5,
+    "net_pips_per_trade": -1.16,
+    "usd_total_0.01lot": -12.48,
+    "profit_factor": 0.93,
+    "max_drawdown_usd_0.01lot": -25.82,
+    "avg_minutes": 193.2
+   },
+   "test_alto": {
+    "trades": 148,
+    "win_rate": 50.0,
+    "net_pips_per_trade": -1.73,
+    "usd_total_0.01lot": -16.06,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -29.85,
+    "avg_minutes": 188.0
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(0.5, 1.5)",
+   "train_bajo": {
+    "trades": 167,
+    "win_rate": 46.7,
+    "net_pips_per_trade": 1.66,
+    "usd_total_0.01lot": 18.37,
+    "profit_factor": 1.1,
+    "max_drawdown_usd_0.01lot": -27.84,
+    "avg_minutes": 248.6
+   },
+   "test_bajo": {
+    "trades": 148,
+    "win_rate": 42.6,
+    "net_pips_per_trade": -0.36,
+    "usd_total_0.01lot": -3.2,
+    "profit_factor": 0.97,
+    "max_drawdown_usd_0.01lot": -31.07,
+    "avg_minutes": 242.4
+   },
+   "train_tipico": {
+    "trades": 167,
+    "win_rate": 46.7,
+    "net_pips_per_trade": 1.06,
+    "usd_total_0.01lot": 11.66,
+    "profit_factor": 1.06,
+    "max_drawdown_usd_0.01lot": -29.34,
+    "avg_minutes": 248.6
+   },
+   "test_tipico": {
+    "trades": 148,
+    "win_rate": 41.9,
+    "net_pips_per_trade": -0.96,
+    "usd_total_0.01lot": -8.8,
+    "profit_factor": 0.92,
+    "max_drawdown_usd_0.01lot": -33.35,
+    "avg_minutes": 242.4
+   },
+   "train_alto": {
+    "trades": 167,
+    "win_rate": 46.1,
+    "net_pips_per_trade": 0.26,
+    "usd_total_0.01lot": 2.7,
+    "profit_factor": 1.01,
+    "max_drawdown_usd_0.01lot": -31.34,
+    "avg_minutes": 248.6
+   },
+   "test_alto": {
+    "trades": 148,
+    "win_rate": 41.9,
+    "net_pips_per_trade": -1.76,
+    "usd_total_0.01lot": -16.28,
+    "profit_factor": 0.86,
+    "max_drawdown_usd_0.01lot": -36.4,
+    "avg_minutes": 242.4
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(0.5, 2.0)",
+   "train_bajo": {
+    "trades": 167,
+    "win_rate": 45.5,
+    "net_pips_per_trade": 3.72,
+    "usd_total_0.01lot": 41.27,
+    "profit_factor": 1.21,
+    "max_drawdown_usd_0.01lot": -27.91,
+    "avg_minutes": 286.3
+   },
+   "test_bajo": {
+    "trades": 148,
+    "win_rate": 39.9,
+    "net_pips_per_trade": 0.71,
+    "usd_total_0.01lot": 6.86,
+    "profit_factor": 1.06,
+    "max_drawdown_usd_0.01lot": -30.18,
+    "avg_minutes": 264.5
+   },
+   "train_tipico": {
+    "trades": 167,
+    "win_rate": 45.5,
+    "net_pips_per_trade": 3.12,
+    "usd_total_0.01lot": 34.56,
+    "profit_factor": 1.17,
+    "max_drawdown_usd_0.01lot": -29.41,
+    "avg_minutes": 286.3
+   },
+   "test_tipico": {
+    "trades": 148,
+    "win_rate": 39.2,
+    "net_pips_per_trade": 0.11,
+    "usd_total_0.01lot": 1.25,
+    "profit_factor": 1.01,
+    "max_drawdown_usd_0.01lot": -32.46,
+    "avg_minutes": 264.5
+   },
+   "train_alto": {
+    "trades": 167,
+    "win_rate": 44.9,
+    "net_pips_per_trade": 2.32,
+    "usd_total_0.01lot": 25.61,
+    "profit_factor": 1.13,
+    "max_drawdown_usd_0.01lot": -31.41,
+    "avg_minutes": 286.3
+   },
+   "test_alto": {
+    "trades": 148,
+    "win_rate": 39.2,
+    "net_pips_per_trade": -0.69,
+    "usd_total_0.01lot": -6.22,
+    "profit_factor": 0.95,
+    "max_drawdown_usd_0.01lot": -35.51,
+    "avg_minutes": 264.5
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(1.0, 1.0)",
+   "train_bajo": {
+    "trades": 167,
+    "win_rate": 56.9,
+    "net_pips_per_trade": 6.26,
+    "usd_total_0.01lot": 69.95,
+    "profit_factor": 1.33,
+    "max_drawdown_usd_0.01lot": -23.79,
+    "avg_minutes": 381.8
+   },
+   "test_bajo": {
+    "trades": 148,
+    "win_rate": 49.3,
+    "net_pips_per_trade": -1.35,
+    "usd_total_0.01lot": -12.53,
+    "profit_factor": 0.92,
+    "max_drawdown_usd_0.01lot": -50.83,
+    "avg_minutes": 359.3
+   },
+   "train_tipico": {
+    "trades": 167,
+    "win_rate": 56.9,
+    "net_pips_per_trade": 5.66,
+    "usd_total_0.01lot": 63.24,
+    "profit_factor": 1.3,
+    "max_drawdown_usd_0.01lot": -24.13,
+    "avg_minutes": 381.8
+   },
+   "test_tipico": {
+    "trades": 148,
+    "win_rate": 48.6,
+    "net_pips_per_trade": -1.95,
+    "usd_total_0.01lot": -18.14,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -54.7,
+    "avg_minutes": 359.3
+   },
+   "train_alto": {
+    "trades": 167,
+    "win_rate": 56.3,
+    "net_pips_per_trade": 4.86,
+    "usd_total_0.01lot": 54.29,
+    "profit_factor": 1.25,
+    "max_drawdown_usd_0.01lot": -24.63,
+    "avg_minutes": 381.8
+   },
+   "test_alto": {
+    "trades": 148,
+    "win_rate": 48.6,
+    "net_pips_per_trade": -2.75,
+    "usd_total_0.01lot": -25.61,
+    "profit_factor": 0.83,
+    "max_drawdown_usd_0.01lot": -59.99,
+    "avg_minutes": 359.3
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(1.0, 1.5)",
+   "train_bajo": {
+    "trades": 167,
+    "win_rate": 55.1,
+    "net_pips_per_trade": 6.06,
+    "usd_total_0.01lot": 67.81,
+    "profit_factor": 1.32,
+    "max_drawdown_usd_0.01lot": -23.79,
+    "avg_minutes": 418.2
+   },
+   "test_bajo": {
+    "trades": 148,
+    "win_rate": 47.3,
+    "net_pips_per_trade": -1.39,
+    "usd_total_0.01lot": -13.16,
+    "profit_factor": 0.91,
+    "max_drawdown_usd_0.01lot": -51.87,
+    "avg_minutes": 386.9
+   },
+   "train_tipico": {
+    "trades": 167,
+    "win_rate": 55.1,
+    "net_pips_per_trade": 5.46,
+    "usd_total_0.01lot": 61.1,
+    "profit_factor": 1.28,
+    "max_drawdown_usd_0.01lot": -24.13,
+    "avg_minutes": 418.2
+   },
+   "test_tipico": {
+    "trades": 148,
+    "win_rate": 46.6,
+    "net_pips_per_trade": -1.99,
+    "usd_total_0.01lot": -18.77,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -55.64,
+    "avg_minutes": 386.9
+   },
+   "train_alto": {
+    "trades": 167,
+    "win_rate": 54.5,
+    "net_pips_per_trade": 4.66,
+    "usd_total_0.01lot": 52.14,
+    "profit_factor": 1.24,
+    "max_drawdown_usd_0.01lot": -24.58,
+    "avg_minutes": 418.2
+   },
+   "test_alto": {
+    "trades": 148,
+    "win_rate": 46.6,
+    "net_pips_per_trade": -2.79,
+    "usd_total_0.01lot": -26.24,
+    "profit_factor": 0.83,
+    "max_drawdown_usd_0.01lot": -60.81,
+    "avg_minutes": 386.9
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(1.0, 2.0)",
+   "train_bajo": {
+    "trades": 167,
+    "win_rate": 53.9,
+    "net_pips_per_trade": 5.16,
+    "usd_total_0.01lot": 57.47,
+    "profit_factor": 1.27,
+    "max_drawdown_usd_0.01lot": -23.79,
+    "avg_minutes": 430.3
+   },
+   "test_bajo": {
+    "trades": 148,
+    "win_rate": 47.3,
+    "net_pips_per_trade": -0.16,
+    "usd_total_0.01lot": -1.72,
+    "profit_factor": 0.99,
+    "max_drawdown_usd_0.01lot": -49.03,
+    "avg_minutes": 395.8
+   },
+   "train_tipico": {
+    "trades": 167,
+    "win_rate": 53.9,
+    "net_pips_per_trade": 4.56,
+    "usd_total_0.01lot": 50.75,
+    "profit_factor": 1.23,
+    "max_drawdown_usd_0.01lot": -25.14,
+    "avg_minutes": 430.3
+   },
+   "test_tipico": {
+    "trades": 148,
+    "win_rate": 46.6,
+    "net_pips_per_trade": -0.76,
+    "usd_total_0.01lot": -7.33,
+    "profit_factor": 0.95,
+    "max_drawdown_usd_0.01lot": -52.81,
+    "avg_minutes": 395.8
+   },
+   "train_alto": {
+    "trades": 167,
+    "win_rate": 53.3,
+    "net_pips_per_trade": 3.76,
+    "usd_total_0.01lot": 41.8,
+    "profit_factor": 1.19,
+    "max_drawdown_usd_0.01lot": -27.56,
+    "avg_minutes": 430.3
+   },
+   "test_alto": {
+    "trades": 148,
+    "win_rate": 46.6,
+    "net_pips_per_trade": -1.56,
+    "usd_total_0.01lot": -14.8,
+    "profit_factor": 0.91,
+    "max_drawdown_usd_0.01lot": -57.85,
+    "avg_minutes": 395.8
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 1.5, 1.5)",
+   "train_bajo": {
+    "trades": 713,
+    "win_rate": 38.1,
+    "net_pips_per_trade": -1.69,
+    "usd_total_0.01lot": -80.47,
+    "profit_factor": 0.78,
+    "max_drawdown_usd_0.01lot": -88.36,
+    "avg_minutes": 44.4
+   },
+   "test_bajo": {
+    "trades": 585,
+    "win_rate": 43.4,
+    "net_pips_per_trade": -0.28,
+    "usd_total_0.01lot": -9.86,
+    "profit_factor": 0.95,
+    "max_drawdown_usd_0.01lot": -26.52,
+    "avg_minutes": 45.8
+   },
+   "train_tipico": {
+    "trades": 713,
+    "win_rate": 38.0,
+    "net_pips_per_trade": -2.29,
+    "usd_total_0.01lot": -109.08,
+    "profit_factor": 0.72,
+    "max_drawdown_usd_0.01lot": -115.71,
+    "avg_minutes": 44.4
+   },
+   "test_tipico": {
+    "trades": 585,
+    "win_rate": 43.2,
+    "net_pips_per_trade": -0.88,
+    "usd_total_0.01lot": -32.02,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -38.87,
+    "avg_minutes": 45.8
+   },
+   "train_alto": {
+    "trades": 713,
+    "win_rate": 38.0,
+    "net_pips_per_trade": -3.09,
+    "usd_total_0.01lot": -147.23,
+    "profit_factor": 0.64,
+    "max_drawdown_usd_0.01lot": -152.18,
+    "avg_minutes": 44.4
+   },
+   "test_alto": {
+    "trades": 585,
+    "win_rate": 42.9,
+    "net_pips_per_trade": -1.68,
+    "usd_total_0.01lot": -61.56,
+    "profit_factor": 0.72,
+    "max_drawdown_usd_0.01lot": -61.49,
+    "avg_minutes": 45.8
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 1.5, 2.0)",
+   "train_bajo": {
+    "trades": 707,
+    "win_rate": 32.2,
+    "net_pips_per_trade": -1.88,
+    "usd_total_0.01lot": -89.44,
+    "profit_factor": 0.77,
+    "max_drawdown_usd_0.01lot": -100.32,
+    "avg_minutes": 55.6
+   },
+   "test_bajo": {
+    "trades": 575,
+    "win_rate": 37.2,
+    "net_pips_per_trade": -0.2,
+    "usd_total_0.01lot": -7.15,
+    "profit_factor": 0.96,
+    "max_drawdown_usd_0.01lot": -23.79,
+    "avg_minutes": 59.1
+   },
+   "train_tipico": {
+    "trades": 707,
+    "win_rate": 32.1,
+    "net_pips_per_trade": -2.48,
+    "usd_total_0.01lot": -117.81,
+    "profit_factor": 0.72,
+    "max_drawdown_usd_0.01lot": -127.55,
+    "avg_minutes": 55.6
+   },
+   "test_tipico": {
+    "trades": 575,
+    "win_rate": 37.0,
+    "net_pips_per_trade": -0.8,
+    "usd_total_0.01lot": -28.94,
+    "profit_factor": 0.87,
+    "max_drawdown_usd_0.01lot": -33.62,
+    "avg_minutes": 59.1
+   },
+   "train_alto": {
+    "trades": 707,
+    "win_rate": 32.1,
+    "net_pips_per_trade": -3.28,
+    "usd_total_0.01lot": -155.64,
+    "profit_factor": 0.65,
+    "max_drawdown_usd_0.01lot": -163.85,
+    "avg_minutes": 55.6
+   },
+   "test_alto": {
+    "trades": 575,
+    "win_rate": 36.7,
+    "net_pips_per_trade": -1.6,
+    "usd_total_0.01lot": -57.98,
+    "profit_factor": 0.75,
+    "max_drawdown_usd_0.01lot": -57.64,
+    "avg_minutes": 59.1
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 2.5, 1.5)",
+   "train_bajo": {
+    "trades": 575,
+    "win_rate": 41.7,
+    "net_pips_per_trade": -1.47,
+    "usd_total_0.01lot": -58.08,
+    "profit_factor": 0.87,
+    "max_drawdown_usd_0.01lot": -77.66,
+    "avg_minutes": 95.6
+   },
+   "test_bajo": {
+    "trades": 481,
+    "win_rate": 42.0,
+    "net_pips_per_trade": -0.63,
+    "usd_total_0.01lot": -19.29,
+    "profit_factor": 0.92,
+    "max_drawdown_usd_0.01lot": -29.46,
+    "avg_minutes": 102.4
+   },
+   "train_tipico": {
+    "trades": 575,
+    "win_rate": 41.4,
+    "net_pips_per_trade": -2.07,
+    "usd_total_0.01lot": -81.16,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -97.66,
+    "avg_minutes": 95.6
+   },
+   "test_tipico": {
+    "trades": 481,
+    "win_rate": 41.4,
+    "net_pips_per_trade": -1.23,
+    "usd_total_0.01lot": -37.52,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -45.0,
+    "avg_minutes": 102.4
+   },
+   "train_alto": {
+    "trades": 575,
+    "win_rate": 41.0,
+    "net_pips_per_trade": -2.87,
+    "usd_total_0.01lot": -111.93,
+    "profit_factor": 0.76,
+    "max_drawdown_usd_0.01lot": -126.8,
+    "avg_minutes": 95.6
+   },
+   "test_alto": {
+    "trades": 481,
+    "win_rate": 41.4,
+    "net_pips_per_trade": -2.03,
+    "usd_total_0.01lot": -61.81,
+    "profit_factor": 0.76,
+    "max_drawdown_usd_0.01lot": -68.08,
+    "avg_minutes": 102.4
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 2.5, 2.0)",
+   "train_bajo": {
+    "trades": 559,
+    "win_rate": 37.9,
+    "net_pips_per_trade": -1.74,
+    "usd_total_0.01lot": -66.73,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -87.27,
+    "avg_minutes": 112.5
+   },
+   "test_bajo": {
+    "trades": 469,
+    "win_rate": 37.3,
+    "net_pips_per_trade": -0.96,
+    "usd_total_0.01lot": -28.65,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -40.52,
+    "avg_minutes": 118.4
+   },
+   "train_tipico": {
+    "trades": 559,
+    "win_rate": 37.6,
+    "net_pips_per_trade": -2.34,
+    "usd_total_0.01lot": -89.16,
+    "profit_factor": 0.81,
+    "max_drawdown_usd_0.01lot": -108.56,
+    "avg_minutes": 112.5
+   },
+   "test_tipico": {
+    "trades": 469,
+    "win_rate": 36.5,
+    "net_pips_per_trade": -1.56,
+    "usd_total_0.01lot": -46.42,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -54.98,
+    "avg_minutes": 118.4
+   },
+   "train_alto": {
+    "trades": 559,
+    "win_rate": 37.0,
+    "net_pips_per_trade": -3.14,
+    "usd_total_0.01lot": -119.07,
+    "profit_factor": 0.75,
+    "max_drawdown_usd_0.01lot": -137.14,
+    "avg_minutes": 112.5
+   },
+   "test_alto": {
+    "trades": 469,
+    "win_rate": 36.2,
+    "net_pips_per_trade": -2.36,
+    "usd_total_0.01lot": -70.11,
+    "profit_factor": 0.74,
+    "max_drawdown_usd_0.01lot": -77.45,
+    "avg_minutes": 118.4
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 1.5, 1.5)",
+   "train_bajo": {
+    "trades": 378,
+    "win_rate": 43.9,
+    "net_pips_per_trade": 0.03,
+    "usd_total_0.01lot": -0.13,
+    "profit_factor": 1.0,
+    "max_drawdown_usd_0.01lot": -29.44,
+    "avg_minutes": 50.0
+   },
+   "test_bajo": {
+    "trades": 359,
+    "win_rate": 36.8,
+    "net_pips_per_trade": -1.42,
+    "usd_total_0.01lot": -32.22,
+    "profit_factor": 0.75,
+    "max_drawdown_usd_0.01lot": -41.62,
+    "avg_minutes": 48.2
+   },
+   "train_tipico": {
+    "trades": 378,
+    "win_rate": 43.7,
+    "net_pips_per_trade": -0.57,
+    "usd_total_0.01lot": -15.3,
+    "profit_factor": 0.92,
+    "max_drawdown_usd_0.01lot": -36.27,
+    "avg_minutes": 50.0
+   },
+   "test_tipico": {
+    "trades": 359,
+    "win_rate": 36.5,
+    "net_pips_per_trade": -2.02,
+    "usd_total_0.01lot": -45.83,
+    "profit_factor": 0.67,
+    "max_drawdown_usd_0.01lot": -52.92,
+    "avg_minutes": 48.2
+   },
+   "train_alto": {
+    "trades": 378,
+    "win_rate": 43.7,
+    "net_pips_per_trade": -1.37,
+    "usd_total_0.01lot": -35.52,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -49.53,
+    "avg_minutes": 50.0
+   },
+   "test_alto": {
+    "trades": 359,
+    "win_rate": 36.2,
+    "net_pips_per_trade": -2.82,
+    "usd_total_0.01lot": -63.97,
+    "profit_factor": 0.57,
+    "max_drawdown_usd_0.01lot": -68.0,
+    "avg_minutes": 48.2
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 1.5, 2.0)",
+   "train_bajo": {
+    "trades": 376,
+    "win_rate": 38.3,
+    "net_pips_per_trade": 0.14,
+    "usd_total_0.01lot": 2.75,
+    "profit_factor": 1.01,
+    "max_drawdown_usd_0.01lot": -27.85,
+    "avg_minutes": 61.2
+   },
+   "test_bajo": {
+    "trades": 359,
+    "win_rate": 32.0,
+    "net_pips_per_trade": -1.26,
+    "usd_total_0.01lot": -28.59,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -38.26,
+    "avg_minutes": 60.4
+   },
+   "train_tipico": {
+    "trades": 376,
+    "win_rate": 38.0,
+    "net_pips_per_trade": -0.46,
+    "usd_total_0.01lot": -12.34,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -34.66,
+    "avg_minutes": 61.2
+   },
+   "test_tipico": {
+    "trades": 359,
+    "win_rate": 31.8,
+    "net_pips_per_trade": -1.86,
+    "usd_total_0.01lot": -42.2,
+    "profit_factor": 0.72,
+    "max_drawdown_usd_0.01lot": -49.56,
+    "avg_minutes": 60.4
+   },
+   "train_alto": {
+    "trades": 376,
+    "win_rate": 37.8,
+    "net_pips_per_trade": -1.26,
+    "usd_total_0.01lot": -32.46,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -47.12,
+    "avg_minutes": 61.2
+   },
+   "test_alto": {
+    "trades": 359,
+    "win_rate": 31.2,
+    "net_pips_per_trade": -2.66,
+    "usd_total_0.01lot": -60.34,
+    "profit_factor": 0.62,
+    "max_drawdown_usd_0.01lot": -64.63,
+    "avg_minutes": 60.4
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 2.5, 1.5)",
+   "train_bajo": {
+    "trades": 343,
+    "win_rate": 42.0,
+    "net_pips_per_trade": -0.07,
+    "usd_total_0.01lot": -1.97,
+    "profit_factor": 0.99,
+    "max_drawdown_usd_0.01lot": -30.05,
+    "avg_minutes": 102.9
+   },
+   "test_bajo": {
+    "trades": 323,
+    "win_rate": 37.8,
+    "net_pips_per_trade": -2.56,
+    "usd_total_0.01lot": -52.75,
+    "profit_factor": 0.7,
+    "max_drawdown_usd_0.01lot": -60.12,
+    "avg_minutes": 110.9
+   },
+   "train_tipico": {
+    "trades": 343,
+    "win_rate": 41.4,
+    "net_pips_per_trade": -0.67,
+    "usd_total_0.01lot": -15.74,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -36.6,
+    "avg_minutes": 102.9
+   },
+   "test_tipico": {
+    "trades": 323,
+    "win_rate": 36.2,
+    "net_pips_per_trade": -3.16,
+    "usd_total_0.01lot": -64.99,
+    "profit_factor": 0.65,
+    "max_drawdown_usd_0.01lot": -69.84,
+    "avg_minutes": 110.9
+   },
+   "train_alto": {
+    "trades": 343,
+    "win_rate": 41.1,
+    "net_pips_per_trade": -1.47,
+    "usd_total_0.01lot": -34.09,
+    "profit_factor": 0.87,
+    "max_drawdown_usd_0.01lot": -49.39,
+    "avg_minutes": 102.9
+   },
+   "test_alto": {
+    "trades": 323,
+    "win_rate": 35.0,
+    "net_pips_per_trade": -3.96,
+    "usd_total_0.01lot": -81.32,
+    "profit_factor": 0.59,
+    "max_drawdown_usd_0.01lot": -83.07,
+    "avg_minutes": 110.9
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 2.5, 2.0)",
+   "train_bajo": {
+    "trades": 343,
+    "win_rate": 40.5,
+    "net_pips_per_trade": 0.6,
+    "usd_total_0.01lot": 13.4,
+    "profit_factor": 1.05,
+    "max_drawdown_usd_0.01lot": -30.11,
+    "avg_minutes": 117.0
+   },
+   "test_bajo": {
+    "trades": 321,
+    "win_rate": 34.9,
+    "net_pips_per_trade": -3.11,
+    "usd_total_0.01lot": -63.37,
+    "profit_factor": 0.66,
+    "max_drawdown_usd_0.01lot": -75.83,
+    "avg_minutes": 124.8
+   },
+   "train_tipico": {
+    "trades": 343,
+    "win_rate": 39.9,
+    "net_pips_per_trade": -0.0,
+    "usd_total_0.01lot": -0.37,
+    "profit_factor": 1.0,
+    "max_drawdown_usd_0.01lot": -33.4,
+    "avg_minutes": 117.0
+   },
+   "test_tipico": {
+    "trades": 321,
+    "win_rate": 33.0,
+    "net_pips_per_trade": -3.71,
+    "usd_total_0.01lot": -75.54,
+    "profit_factor": 0.61,
+    "max_drawdown_usd_0.01lot": -85.51,
+    "avg_minutes": 124.8
+   },
+   "train_alto": {
+    "trades": 343,
+    "win_rate": 39.7,
+    "net_pips_per_trade": -0.8,
+    "usd_total_0.01lot": -18.73,
+    "profit_factor": 0.93,
+    "max_drawdown_usd_0.01lot": -42.45,
+    "avg_minutes": 117.0
+   },
+   "test_alto": {
+    "trades": 321,
+    "win_rate": 31.8,
+    "net_pips_per_trade": -4.51,
+    "usd_total_0.01lot": -91.76,
+    "profit_factor": 0.55,
+    "max_drawdown_usd_0.01lot": -98.42,
+    "avg_minutes": 124.8
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(5, (1.0, 1.5))",
+   "train_bajo": {
+    "trades": 998,
+    "win_rate": 61.7,
+    "net_pips_per_trade": -0.35,
+    "usd_total_0.01lot": -23.7,
+    "profit_factor": 0.92,
+    "max_drawdown_usd_0.01lot": -36.57,
+    "avg_minutes": 23.2
+   },
+   "test_bajo": {
+    "trades": 809,
+    "win_rate": 61.3,
+    "net_pips_per_trade": -0.4,
+    "usd_total_0.01lot": -20.25,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -22.33,
+    "avg_minutes": 22.1
+   },
+   "train_tipico": {
+    "trades": 998,
+    "win_rate": 61.5,
+    "net_pips_per_trade": -0.95,
+    "usd_total_0.01lot": -63.7,
+    "profit_factor": 0.8,
+    "max_drawdown_usd_0.01lot": -68.32,
+    "avg_minutes": 23.2
+   },
+   "test_tipico": {
+    "trades": 809,
+    "win_rate": 60.4,
+    "net_pips_per_trade": -1.0,
+    "usd_total_0.01lot": -50.9,
+    "profit_factor": 0.72,
+    "max_drawdown_usd_0.01lot": -51.8,
+    "avg_minutes": 22.1
+   },
+   "train_alto": {
+    "trades": 998,
+    "win_rate": 61.5,
+    "net_pips_per_trade": -1.75,
+    "usd_total_0.01lot": -117.03,
+    "profit_factor": 0.65,
+    "max_drawdown_usd_0.01lot": -118.08,
+    "avg_minutes": 23.2
+   },
+   "test_alto": {
+    "trades": 809,
+    "win_rate": 57.4,
+    "net_pips_per_trade": -1.8,
+    "usd_total_0.01lot": -91.78,
+    "profit_factor": 0.53,
+    "max_drawdown_usd_0.01lot": -92.36,
+    "avg_minutes": 22.1
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(5, (1.0, 2.0))",
+   "train_bajo": {
+    "trades": 932,
+    "win_rate": 67.2,
+    "net_pips_per_trade": -0.47,
+    "usd_total_0.01lot": -29.63,
+    "profit_factor": 0.9,
+    "max_drawdown_usd_0.01lot": -37.04,
+    "avg_minutes": 29.1
+   },
+   "test_bajo": {
+    "trades": 756,
+    "win_rate": 65.7,
+    "net_pips_per_trade": -0.53,
+    "usd_total_0.01lot": -25.24,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -26.97,
+    "avg_minutes": 28.2
+   },
+   "train_tipico": {
+    "trades": 932,
+    "win_rate": 67.0,
+    "net_pips_per_trade": -1.07,
+    "usd_total_0.01lot": -66.98,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -70.46,
+    "avg_minutes": 29.1
+   },
+   "test_tipico": {
+    "trades": 756,
+    "win_rate": 64.9,
+    "net_pips_per_trade": -1.13,
+    "usd_total_0.01lot": -53.89,
+    "profit_factor": 0.71,
+    "max_drawdown_usd_0.01lot": -54.55,
+    "avg_minutes": 28.2
+   },
+   "train_alto": {
+    "trades": 932,
+    "win_rate": 66.8,
+    "net_pips_per_trade": -1.87,
+    "usd_total_0.01lot": -116.79,
+    "profit_factor": 0.65,
+    "max_drawdown_usd_0.01lot": -117.95,
+    "avg_minutes": 29.1
+   },
+   "test_alto": {
+    "trades": 756,
+    "win_rate": 61.6,
+    "net_pips_per_trade": -1.93,
+    "usd_total_0.01lot": -92.08,
+    "profit_factor": 0.53,
+    "max_drawdown_usd_0.01lot": -92.49,
+    "avg_minutes": 28.2
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(10, (1.0, 1.5))",
+   "train_bajo": {
+    "trades": 1915,
+    "win_rate": 61.4,
+    "net_pips_per_trade": -0.4,
+    "usd_total_0.01lot": -51.39,
+    "profit_factor": 0.91,
+    "max_drawdown_usd_0.01lot": -63.41,
+    "avg_minutes": 22.8
+   },
+   "test_bajo": {
+    "trades": 1554,
+    "win_rate": 60.7,
+    "net_pips_per_trade": -0.57,
+    "usd_total_0.01lot": -55.54,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -58.24,
+    "avg_minutes": 21.8
+   },
+   "train_tipico": {
+    "trades": 1915,
+    "win_rate": 61.2,
+    "net_pips_per_trade": -1.0,
+    "usd_total_0.01lot": -128.17,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -129.15,
+    "avg_minutes": 22.8
+   },
+   "test_tipico": {
+    "trades": 1554,
+    "win_rate": 60.0,
+    "net_pips_per_trade": -1.17,
+    "usd_total_0.01lot": -114.41,
+    "profit_factor": 0.68,
+    "max_drawdown_usd_0.01lot": -114.51,
+    "avg_minutes": 21.8
+   },
+   "train_alto": {
+    "trades": 1915,
+    "win_rate": 61.1,
+    "net_pips_per_trade": -1.8,
+    "usd_total_0.01lot": -230.55,
+    "profit_factor": 0.64,
+    "max_drawdown_usd_0.01lot": -231.37,
+    "avg_minutes": 22.8
+   },
+   "test_alto": {
+    "trades": 1554,
+    "win_rate": 57.3,
+    "net_pips_per_trade": -1.97,
+    "usd_total_0.01lot": -192.91,
+    "profit_factor": 0.51,
+    "max_drawdown_usd_0.01lot": -192.96,
+    "avg_minutes": 21.8
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(10, (1.0, 2.0))",
+   "train_bajo": {
+    "trades": 1748,
+    "win_rate": 67.5,
+    "net_pips_per_trade": -0.28,
+    "usd_total_0.01lot": -32.0,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -43.96,
+    "avg_minutes": 29.2
+   },
+   "test_bajo": {
+    "trades": 1417,
+    "win_rate": 65.9,
+    "net_pips_per_trade": -0.55,
+    "usd_total_0.01lot": -48.98,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -57.46,
+    "avg_minutes": 28.2
+   },
+   "train_tipico": {
+    "trades": 1748,
+    "win_rate": 67.3,
+    "net_pips_per_trade": -0.88,
+    "usd_total_0.01lot": -102.09,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -105.98,
+    "avg_minutes": 29.2
+   },
+   "test_tipico": {
+    "trades": 1417,
+    "win_rate": 65.1,
+    "net_pips_per_trade": -1.15,
+    "usd_total_0.01lot": -102.66,
+    "profit_factor": 0.7,
+    "max_drawdown_usd_0.01lot": -103.6,
+    "avg_minutes": 28.2
+   },
+   "train_alto": {
+    "trades": 1748,
+    "win_rate": 67.2,
+    "net_pips_per_trade": -1.68,
+    "usd_total_0.01lot": -195.56,
+    "profit_factor": 0.68,
+    "max_drawdown_usd_0.01lot": -196.3,
+    "avg_minutes": 29.2
+   },
+   "test_alto": {
+    "trades": 1417,
+    "win_rate": 62.0,
+    "net_pips_per_trade": -1.95,
+    "usd_total_0.01lot": -174.23,
+    "profit_factor": 0.53,
+    "max_drawdown_usd_0.01lot": -174.28,
+    "avg_minutes": 28.2
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 1.0, (30, 70))",
+   "train_bajo": {
+    "trades": 621,
+    "win_rate": 30.4,
+    "net_pips_per_trade": -0.58,
+    "usd_total_0.01lot": -35.98,
+    "profit_factor": 0.97,
+    "max_drawdown_usd_0.01lot": -292.16,
+    "avg_minutes": 24.6
+   },
+   "test_bajo": {
+    "trades": 506,
+    "win_rate": 29.1,
+    "net_pips_per_trade": -7.7,
+    "usd_total_0.01lot": -389.75,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -575.05,
+    "avg_minutes": 25.0
+   },
+   "train_tipico": {
+    "trades": 621,
+    "win_rate": 30.1,
+    "net_pips_per_trade": -2.08,
+    "usd_total_0.01lot": -129.13,
+    "profit_factor": 0.91,
+    "max_drawdown_usd_0.01lot": -325.26,
+    "avg_minutes": 24.6
+   },
+   "test_tipico": {
+    "trades": 506,
+    "win_rate": 28.9,
+    "net_pips_per_trade": -9.2,
+    "usd_total_0.01lot": -465.65,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -614.05,
+    "avg_minutes": 25.0
+   },
+   "train_alto": {
+    "trades": 621,
+    "win_rate": 29.5,
+    "net_pips_per_trade": -4.08,
+    "usd_total_0.01lot": -253.33,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -398.97,
+    "avg_minutes": 24.6
+   },
+   "test_alto": {
+    "trades": 506,
+    "win_rate": 28.7,
+    "net_pips_per_trade": -11.2,
+    "usd_total_0.01lot": -566.85,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -668.73,
+    "avg_minutes": 25.0
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 1.0, (25, 75))",
+   "train_bajo": {
+    "trades": 303,
+    "win_rate": 29.7,
+    "net_pips_per_trade": 1.82,
+    "usd_total_0.01lot": 55.13,
+    "profit_factor": 1.08,
+    "max_drawdown_usd_0.01lot": -156.45,
+    "avg_minutes": 26.4
+   },
+   "test_bajo": {
+    "trades": 248,
+    "win_rate": 23.8,
+    "net_pips_per_trade": -21.03,
+    "usd_total_0.01lot": -521.53,
+    "profit_factor": 0.64,
+    "max_drawdown_usd_0.01lot": -532.72,
+    "avg_minutes": 25.9
+   },
+   "train_tipico": {
+    "trades": 303,
+    "win_rate": 29.4,
+    "net_pips_per_trade": 0.32,
+    "usd_total_0.01lot": 9.68,
+    "profit_factor": 1.01,
+    "max_drawdown_usd_0.01lot": -176.62,
+    "avg_minutes": 26.4
+   },
+   "test_tipico": {
+    "trades": 248,
+    "win_rate": 23.8,
+    "net_pips_per_trade": -22.53,
+    "usd_total_0.01lot": -558.73,
+    "profit_factor": 0.62,
+    "max_drawdown_usd_0.01lot": -569.02,
+    "avg_minutes": 25.9
+   },
+   "train_alto": {
+    "trades": 303,
+    "win_rate": 29.0,
+    "net_pips_per_trade": -1.68,
+    "usd_total_0.01lot": -50.92,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -207.62,
+    "avg_minutes": 26.4
+   },
+   "test_alto": {
+    "trades": 248,
+    "win_rate": 23.8,
+    "net_pips_per_trade": -24.53,
+    "usd_total_0.01lot": -608.33,
+    "profit_factor": 0.59,
+    "max_drawdown_usd_0.01lot": -617.42,
+    "avg_minutes": 25.9
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 2.0, (30, 70))",
+   "train_bajo": {
+    "trades": 490,
+    "win_rate": 46.1,
+    "net_pips_per_trade": 1.34,
+    "usd_total_0.01lot": 65.75,
+    "profit_factor": 1.05,
+    "max_drawdown_usd_0.01lot": -294.36,
+    "avg_minutes": 38.2
+   },
+   "test_bajo": {
+    "trades": 393,
+    "win_rate": 44.0,
+    "net_pips_per_trade": -7.41,
+    "usd_total_0.01lot": -291.08,
+    "profit_factor": 0.89,
+    "max_drawdown_usd_0.01lot": -543.34,
+    "avg_minutes": 38.3
+   },
+   "train_tipico": {
+    "trades": 490,
+    "win_rate": 45.3,
+    "net_pips_per_trade": -0.16,
+    "usd_total_0.01lot": -7.75,
+    "profit_factor": 0.99,
+    "max_drawdown_usd_0.01lot": -320.46,
+    "avg_minutes": 38.2
+   },
+   "test_tipico": {
+    "trades": 393,
+    "win_rate": 44.0,
+    "net_pips_per_trade": -8.91,
+    "usd_total_0.01lot": -350.03,
+    "profit_factor": 0.87,
+    "max_drawdown_usd_0.01lot": -561.56,
+    "avg_minutes": 38.3
+   },
+   "train_alto": {
+    "trades": 490,
+    "win_rate": 44.5,
+    "net_pips_per_trade": -2.16,
+    "usd_total_0.01lot": -105.75,
+    "profit_factor": 0.93,
+    "max_drawdown_usd_0.01lot": -359.39,
+    "avg_minutes": 38.2
+   },
+   "test_alto": {
+    "trades": 393,
+    "win_rate": 43.5,
+    "net_pips_per_trade": -10.91,
+    "usd_total_0.01lot": -428.63,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -586.96,
+    "avg_minutes": 38.3
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.0, 2.0, (25, 75))",
+   "train_bajo": {
+    "trades": 241,
+    "win_rate": 46.9,
+    "net_pips_per_trade": 5.64,
+    "usd_total_0.01lot": 135.86,
+    "profit_factor": 1.19,
+    "max_drawdown_usd_0.01lot": -150.03,
+    "avg_minutes": 39.7
+   },
+   "test_bajo": {
+    "trades": 200,
+    "win_rate": 37.5,
+    "net_pips_per_trade": -21.97,
+    "usd_total_0.01lot": -439.39,
+    "profit_factor": 0.71,
+    "max_drawdown_usd_0.01lot": -436.17,
+    "avg_minutes": 39.1
+   },
+   "train_tipico": {
+    "trades": 241,
+    "win_rate": 46.1,
+    "net_pips_per_trade": 4.14,
+    "usd_total_0.01lot": 99.71,
+    "profit_factor": 1.13,
+    "max_drawdown_usd_0.01lot": -158.28,
+    "avg_minutes": 39.7
+   },
+   "test_tipico": {
+    "trades": 200,
+    "win_rate": 37.5,
+    "net_pips_per_trade": -23.47,
+    "usd_total_0.01lot": -469.39,
+    "profit_factor": 0.69,
+    "max_drawdown_usd_0.01lot": -462.27,
+    "avg_minutes": 39.1
+   },
+   "train_alto": {
+    "trades": 241,
+    "win_rate": 45.6,
+    "net_pips_per_trade": 2.14,
+    "usd_total_0.01lot": 51.51,
+    "profit_factor": 1.07,
+    "max_drawdown_usd_0.01lot": -169.28,
+    "avg_minutes": 39.7
+   },
+   "test_alto": {
+    "trades": 200,
+    "win_rate": 37.5,
+    "net_pips_per_trade": -25.47,
+    "usd_total_0.01lot": -509.39,
+    "profit_factor": 0.67,
+    "max_drawdown_usd_0.01lot": -501.07,
+    "avg_minutes": 39.1
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 1.0, (30, 70))",
+   "train_bajo": {
+    "trades": 317,
+    "win_rate": 28.4,
+    "net_pips_per_trade": -4.88,
+    "usd_total_0.01lot": -154.76,
+    "profit_factor": 0.81,
+    "max_drawdown_usd_0.01lot": -228.33,
+    "avg_minutes": 23.2
+   },
+   "test_bajo": {
+    "trades": 244,
+    "win_rate": 30.3,
+    "net_pips_per_trade": -9.25,
+    "usd_total_0.01lot": -225.62,
+    "profit_factor": 0.83,
+    "max_drawdown_usd_0.01lot": -455.92,
+    "avg_minutes": 23.5
+   },
+   "train_tipico": {
+    "trades": 317,
+    "win_rate": 28.1,
+    "net_pips_per_trade": -6.38,
+    "usd_total_0.01lot": -202.31,
+    "profit_factor": 0.76,
+    "max_drawdown_usd_0.01lot": -242.82,
+    "avg_minutes": 23.2
+   },
+   "test_tipico": {
+    "trades": 244,
+    "win_rate": 30.3,
+    "net_pips_per_trade": -10.75,
+    "usd_total_0.01lot": -262.22,
+    "profit_factor": 0.8,
+    "max_drawdown_usd_0.01lot": -476.02,
+    "avg_minutes": 23.5
+   },
+   "train_alto": {
+    "trades": 317,
+    "win_rate": 27.4,
+    "net_pips_per_trade": -8.38,
+    "usd_total_0.01lot": -265.71,
+    "profit_factor": 0.7,
+    "max_drawdown_usd_0.01lot": -280.04,
+    "avg_minutes": 23.2
+   },
+   "test_alto": {
+    "trades": 244,
+    "win_rate": 30.3,
+    "net_pips_per_trade": -12.75,
+    "usd_total_0.01lot": -311.02,
+    "profit_factor": 0.77,
+    "max_drawdown_usd_0.01lot": -502.82,
+    "avg_minutes": 23.5
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 1.0, (25, 75))",
+   "train_bajo": {
+    "trades": 156,
+    "win_rate": 28.8,
+    "net_pips_per_trade": -3.23,
+    "usd_total_0.01lot": -50.39,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -150.41,
+    "avg_minutes": 25.0
+   },
+   "test_bajo": {
+    "trades": 123,
+    "win_rate": 26.0,
+    "net_pips_per_trade": -28.42,
+    "usd_total_0.01lot": -349.6,
+    "profit_factor": 0.55,
+    "max_drawdown_usd_0.01lot": -404.85,
+    "avg_minutes": 24.1
+   },
+   "train_tipico": {
+    "trades": 156,
+    "win_rate": 28.8,
+    "net_pips_per_trade": -4.73,
+    "usd_total_0.01lot": -73.79,
+    "profit_factor": 0.83,
+    "max_drawdown_usd_0.01lot": -157.46,
+    "avg_minutes": 25.0
+   },
+   "test_tipico": {
+    "trades": 123,
+    "win_rate": 26.0,
+    "net_pips_per_trade": -29.92,
+    "usd_total_0.01lot": -368.05,
+    "profit_factor": 0.54,
+    "max_drawdown_usd_0.01lot": -415.35,
+    "avg_minutes": 24.1
+   },
+   "train_alto": {
+    "trades": 156,
+    "win_rate": 28.8,
+    "net_pips_per_trade": -6.73,
+    "usd_total_0.01lot": -104.99,
+    "profit_factor": 0.77,
+    "max_drawdown_usd_0.01lot": -166.86,
+    "avg_minutes": 25.0
+   },
+   "test_alto": {
+    "trades": 123,
+    "win_rate": 26.0,
+    "net_pips_per_trade": -31.92,
+    "usd_total_0.01lot": -392.65,
+    "profit_factor": 0.52,
+    "max_drawdown_usd_0.01lot": -429.35,
+    "avg_minutes": 24.1
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 2.0, (30, 70))",
+   "train_bajo": {
+    "trades": 271,
+    "win_rate": 45.4,
+    "net_pips_per_trade": -2.73,
+    "usd_total_0.01lot": -73.95,
+    "profit_factor": 0.92,
+    "max_drawdown_usd_0.01lot": -197.98,
+    "avg_minutes": 36.2
+   },
+   "test_bajo": {
+    "trades": 203,
+    "win_rate": 46.8,
+    "net_pips_per_trade": 2.64,
+    "usd_total_0.01lot": 53.6,
+    "profit_factor": 1.04,
+    "max_drawdown_usd_0.01lot": -247.77,
+    "avg_minutes": 36.8
+   },
+   "train_tipico": {
+    "trades": 271,
+    "win_rate": 44.3,
+    "net_pips_per_trade": -4.23,
+    "usd_total_0.01lot": -114.6,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -211.34,
+    "avg_minutes": 36.2
+   },
+   "test_tipico": {
+    "trades": 203,
+    "win_rate": 46.8,
+    "net_pips_per_trade": 1.14,
+    "usd_total_0.01lot": 23.15,
+    "profit_factor": 1.02,
+    "max_drawdown_usd_0.01lot": -254.52,
+    "avg_minutes": 36.8
+   },
+   "train_alto": {
+    "trades": 271,
+    "win_rate": 43.5,
+    "net_pips_per_trade": -6.23,
+    "usd_total_0.01lot": -168.8,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -238.31,
+    "avg_minutes": 36.2
+   },
+   "test_alto": {
+    "trades": 203,
+    "win_rate": 46.8,
+    "net_pips_per_trade": -0.86,
+    "usd_total_0.01lot": -17.45,
+    "profit_factor": 0.99,
+    "max_drawdown_usd_0.01lot": -263.52,
+    "avg_minutes": 36.8
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Reversión Bollinger (Asia)",
+   "params": "(2.5, 2.0, (25, 75))",
+   "train_bajo": {
+    "trades": 139,
+    "win_rate": 46.0,
+    "net_pips_per_trade": -0.92,
+    "usd_total_0.01lot": -12.79,
+    "profit_factor": 0.97,
+    "max_drawdown_usd_0.01lot": -128.53,
+    "avg_minutes": 38.6
+   },
+   "test_bajo": {
+    "trades": 104,
+    "win_rate": 40.4,
+    "net_pips_per_trade": -23.21,
+    "usd_total_0.01lot": -241.43,
+    "profit_factor": 0.73,
+    "max_drawdown_usd_0.01lot": -310.94,
+    "avg_minutes": 37.8
+   },
+   "train_tipico": {
+    "trades": 139,
+    "win_rate": 45.3,
+    "net_pips_per_trade": -2.42,
+    "usd_total_0.01lot": -33.64,
+    "profit_factor": 0.93,
+    "max_drawdown_usd_0.01lot": -133.93,
+    "avg_minutes": 38.6
+   },
+   "test_tipico": {
+    "trades": 104,
+    "win_rate": 40.4,
+    "net_pips_per_trade": -24.71,
+    "usd_total_0.01lot": -257.03,
+    "profit_factor": 0.72,
+    "max_drawdown_usd_0.01lot": -317.24,
+    "avg_minutes": 37.8
+   },
+   "train_alto": {
+    "trades": 139,
+    "win_rate": 45.3,
+    "net_pips_per_trade": -4.42,
+    "usd_total_0.01lot": -61.44,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -147.96,
+    "avg_minutes": 38.6
+   },
+   "test_alto": {
+    "trades": 104,
+    "win_rate": 40.4,
+    "net_pips_per_trade": -26.71,
+    "usd_total_0.01lot": -277.83,
+    "profit_factor": 0.7,
+    "max_drawdown_usd_0.01lot": -325.64,
+    "avg_minutes": 37.8
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(0.5, 1.0)",
+   "train_bajo": {
+    "trades": 169,
+    "win_rate": 52.7,
+    "net_pips_per_trade": 1.45,
+    "usd_total_0.01lot": 24.52,
+    "profit_factor": 1.02,
+    "max_drawdown_usd_0.01lot": -173.55,
+    "avg_minutes": 185.9
+   },
+   "test_bajo": {
+    "trades": 111,
+    "win_rate": 57.7,
+    "net_pips_per_trade": 16.97,
+    "usd_total_0.01lot": 188.37,
+    "profit_factor": 1.16,
+    "max_drawdown_usd_0.01lot": -353.18,
+    "avg_minutes": 278.3
+   },
+   "train_tipico": {
+    "trades": 169,
+    "win_rate": 52.7,
+    "net_pips_per_trade": -0.05,
+    "usd_total_0.01lot": -0.83,
+    "profit_factor": 1.0,
+    "max_drawdown_usd_0.01lot": -187.05,
+    "avg_minutes": 185.9
+   },
+   "test_tipico": {
+    "trades": 111,
+    "win_rate": 57.7,
+    "net_pips_per_trade": 15.47,
+    "usd_total_0.01lot": 171.72,
+    "profit_factor": 1.14,
+    "max_drawdown_usd_0.01lot": -356.48,
+    "avg_minutes": 278.3
+   },
+   "train_alto": {
+    "trades": 169,
+    "win_rate": 52.7,
+    "net_pips_per_trade": -2.05,
+    "usd_total_0.01lot": -34.63,
+    "profit_factor": 0.97,
+    "max_drawdown_usd_0.01lot": -205.05,
+    "avg_minutes": 185.9
+   },
+   "test_alto": {
+    "trades": 111,
+    "win_rate": 57.7,
+    "net_pips_per_trade": 13.47,
+    "usd_total_0.01lot": 149.52,
+    "profit_factor": 1.12,
+    "max_drawdown_usd_0.01lot": -360.88,
+    "avg_minutes": 278.3
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(0.5, 1.5)",
+   "train_bajo": {
+    "trades": 169,
+    "win_rate": 44.4,
+    "net_pips_per_trade": -1.26,
+    "usd_total_0.01lot": -21.28,
+    "profit_factor": 0.98,
+    "max_drawdown_usd_0.01lot": -263.47,
+    "avg_minutes": 234.8
+   },
+   "test_bajo": {
+    "trades": 111,
+    "win_rate": 53.2,
+    "net_pips_per_trade": 34.84,
+    "usd_total_0.01lot": 386.75,
+    "profit_factor": 1.31,
+    "max_drawdown_usd_0.01lot": -343.29,
+    "avg_minutes": 320.5
+   },
+   "train_tipico": {
+    "trades": 169,
+    "win_rate": 44.4,
+    "net_pips_per_trade": -2.76,
+    "usd_total_0.01lot": -46.63,
+    "profit_factor": 0.96,
+    "max_drawdown_usd_0.01lot": -275.92,
+    "avg_minutes": 234.8
+   },
+   "test_tipico": {
+    "trades": 111,
+    "win_rate": 53.2,
+    "net_pips_per_trade": 33.34,
+    "usd_total_0.01lot": 370.1,
+    "profit_factor": 1.29,
+    "max_drawdown_usd_0.01lot": -346.59,
+    "avg_minutes": 320.5
+   },
+   "train_alto": {
+    "trades": 169,
+    "win_rate": 44.4,
+    "net_pips_per_trade": -4.76,
+    "usd_total_0.01lot": -80.43,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -292.52,
+    "avg_minutes": 234.8
+   },
+   "test_alto": {
+    "trades": 111,
+    "win_rate": 53.2,
+    "net_pips_per_trade": 31.34,
+    "usd_total_0.01lot": 347.9,
+    "profit_factor": 1.27,
+    "max_drawdown_usd_0.01lot": -350.99,
+    "avg_minutes": 320.5
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(0.5, 2.0)",
+   "train_bajo": {
+    "trades": 169,
+    "win_rate": 39.1,
+    "net_pips_per_trade": -1.91,
+    "usd_total_0.01lot": -32.29,
+    "profit_factor": 0.97,
+    "max_drawdown_usd_0.01lot": -273.87,
+    "avg_minutes": 256.6
+   },
+   "test_bajo": {
+    "trades": 111,
+    "win_rate": 52.3,
+    "net_pips_per_trade": 51.92,
+    "usd_total_0.01lot": 576.33,
+    "profit_factor": 1.46,
+    "max_drawdown_usd_0.01lot": -292.29,
+    "avg_minutes": 338.0
+   },
+   "train_tipico": {
+    "trades": 169,
+    "win_rate": 39.1,
+    "net_pips_per_trade": -3.41,
+    "usd_total_0.01lot": -57.64,
+    "profit_factor": 0.96,
+    "max_drawdown_usd_0.01lot": -286.32,
+    "avg_minutes": 256.6
+   },
+   "test_tipico": {
+    "trades": 111,
+    "win_rate": 52.3,
+    "net_pips_per_trade": 50.42,
+    "usd_total_0.01lot": 559.68,
+    "profit_factor": 1.44,
+    "max_drawdown_usd_0.01lot": -293.79,
+    "avg_minutes": 338.0
+   },
+   "train_alto": {
+    "trades": 169,
+    "win_rate": 38.5,
+    "net_pips_per_trade": -5.41,
+    "usd_total_0.01lot": -91.44,
+    "profit_factor": 0.93,
+    "max_drawdown_usd_0.01lot": -302.92,
+    "avg_minutes": 256.6
+   },
+   "test_alto": {
+    "trades": 111,
+    "win_rate": 52.3,
+    "net_pips_per_trade": 48.42,
+    "usd_total_0.01lot": 537.48,
+    "profit_factor": 1.42,
+    "max_drawdown_usd_0.01lot": -295.79,
+    "avg_minutes": 338.0
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(1.0, 1.0)",
+   "train_bajo": {
+    "trades": 169,
+    "win_rate": 52.1,
+    "net_pips_per_trade": 4.73,
+    "usd_total_0.01lot": 79.9,
+    "profit_factor": 1.05,
+    "max_drawdown_usd_0.01lot": -265.13,
+    "avg_minutes": 367.4
+   },
+   "test_bajo": {
+    "trades": 111,
+    "win_rate": 59.5,
+    "net_pips_per_trade": 39.53,
+    "usd_total_0.01lot": 438.76,
+    "profit_factor": 1.28,
+    "max_drawdown_usd_0.01lot": -520.47,
+    "avg_minutes": 396.8
+   },
+   "train_tipico": {
+    "trades": 169,
+    "win_rate": 51.5,
+    "net_pips_per_trade": 3.23,
+    "usd_total_0.01lot": 54.55,
+    "profit_factor": 1.04,
+    "max_drawdown_usd_0.01lot": -273.22,
+    "avg_minutes": 367.4
+   },
+   "test_tipico": {
+    "trades": 111,
+    "win_rate": 59.5,
+    "net_pips_per_trade": 38.03,
+    "usd_total_0.01lot": 422.11,
+    "profit_factor": 1.27,
+    "max_drawdown_usd_0.01lot": -522.97,
+    "avg_minutes": 396.8
+   },
+   "train_alto": {
+    "trades": 169,
+    "win_rate": 50.9,
+    "net_pips_per_trade": 1.23,
+    "usd_total_0.01lot": 20.75,
+    "profit_factor": 1.01,
+    "max_drawdown_usd_0.01lot": -285.01,
+    "avg_minutes": 367.4
+   },
+   "test_alto": {
+    "trades": 111,
+    "win_rate": 59.5,
+    "net_pips_per_trade": 36.03,
+    "usd_total_0.01lot": 399.91,
+    "profit_factor": 1.25,
+    "max_drawdown_usd_0.01lot": -527.77,
+    "avg_minutes": 396.8
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(1.0, 1.5)",
+   "train_bajo": {
+    "trades": 169,
+    "win_rate": 49.1,
+    "net_pips_per_trade": 3.51,
+    "usd_total_0.01lot": 59.24,
+    "profit_factor": 1.04,
+    "max_drawdown_usd_0.01lot": -360.88,
+    "avg_minutes": 402.4
+   },
+   "test_bajo": {
+    "trades": 111,
+    "win_rate": 56.8,
+    "net_pips_per_trade": 49.22,
+    "usd_total_0.01lot": 546.32,
+    "profit_factor": 1.33,
+    "max_drawdown_usd_0.01lot": -498.27,
+    "avg_minutes": 418.9
+   },
+   "train_tipico": {
+    "trades": 169,
+    "win_rate": 48.5,
+    "net_pips_per_trade": 2.01,
+    "usd_total_0.01lot": 33.89,
+    "profit_factor": 1.02,
+    "max_drawdown_usd_0.01lot": -373.63,
+    "avg_minutes": 402.4
+   },
+   "test_tipico": {
+    "trades": 111,
+    "win_rate": 56.8,
+    "net_pips_per_trade": 47.72,
+    "usd_total_0.01lot": 529.67,
+    "profit_factor": 1.32,
+    "max_drawdown_usd_0.01lot": -501.87,
+    "avg_minutes": 418.9
+   },
+   "train_alto": {
+    "trades": 169,
+    "win_rate": 47.9,
+    "net_pips_per_trade": 0.01,
+    "usd_total_0.01lot": 0.09,
+    "profit_factor": 1.0,
+    "max_drawdown_usd_0.01lot": -390.64,
+    "avg_minutes": 402.4
+   },
+   "test_alto": {
+    "trades": 111,
+    "win_rate": 56.8,
+    "net_pips_per_trade": 45.72,
+    "usd_total_0.01lot": 507.47,
+    "profit_factor": 1.3,
+    "max_drawdown_usd_0.01lot": -506.67,
+    "avg_minutes": 418.9
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Ruptura rango asiático (Londres)",
+   "params": "(1.0, 2.0)",
+   "train_bajo": {
+    "trades": 169,
+    "win_rate": 47.9,
+    "net_pips_per_trade": 0.94,
+    "usd_total_0.01lot": 15.95,
+    "profit_factor": 1.01,
+    "max_drawdown_usd_0.01lot": -326.08,
+    "avg_minutes": 416.5
+   },
+   "test_bajo": {
+    "trades": 111,
+    "win_rate": 56.8,
+    "net_pips_per_trade": 54.98,
+    "usd_total_0.01lot": 610.3,
+    "profit_factor": 1.37,
+    "max_drawdown_usd_0.01lot": -496.76,
+    "avg_minutes": 430.8
+   },
+   "train_tipico": {
+    "trades": 169,
+    "win_rate": 47.3,
+    "net_pips_per_trade": -0.56,
+    "usd_total_0.01lot": -9.4,
+    "profit_factor": 0.99,
+    "max_drawdown_usd_0.01lot": -338.83,
+    "avg_minutes": 416.5
+   },
+   "test_tipico": {
+    "trades": 111,
+    "win_rate": 56.8,
+    "net_pips_per_trade": 53.48,
+    "usd_total_0.01lot": 593.65,
+    "profit_factor": 1.36,
+    "max_drawdown_usd_0.01lot": -498.86,
+    "avg_minutes": 430.8
+   },
+   "train_alto": {
+    "trades": 169,
+    "win_rate": 46.7,
+    "net_pips_per_trade": -2.56,
+    "usd_total_0.01lot": -43.2,
+    "profit_factor": 0.97,
+    "max_drawdown_usd_0.01lot": -355.84,
+    "avg_minutes": 416.5
+   },
+   "test_alto": {
+    "trades": 111,
+    "win_rate": 56.8,
+    "net_pips_per_trade": 51.48,
+    "usd_total_0.01lot": 571.45,
+    "profit_factor": 1.34,
+    "max_drawdown_usd_0.01lot": -501.66,
+    "avg_minutes": 430.8
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 1.5, 1.5)",
+   "train_bajo": {
+    "trades": 764,
+    "win_rate": 42.0,
+    "net_pips_per_trade": 1.84,
+    "usd_total_0.01lot": 140.54,
+    "profit_factor": 1.06,
+    "max_drawdown_usd_0.01lot": -218.47,
+    "avg_minutes": 43.0
+   },
+   "test_bajo": {
+    "trades": 636,
+    "win_rate": 40.7,
+    "net_pips_per_trade": 3.57,
+    "usd_total_0.01lot": 227.36,
+    "profit_factor": 1.07,
+    "max_drawdown_usd_0.01lot": -307.32,
+    "avg_minutes": 41.7
+   },
+   "train_tipico": {
+    "trades": 764,
+    "win_rate": 42.0,
+    "net_pips_per_trade": 0.34,
+    "usd_total_0.01lot": 25.94,
+    "profit_factor": 1.01,
+    "max_drawdown_usd_0.01lot": -274.87,
+    "avg_minutes": 43.0
+   },
+   "test_tipico": {
+    "trades": 636,
+    "win_rate": 40.7,
+    "net_pips_per_trade": 2.07,
+    "usd_total_0.01lot": 131.96,
+    "profit_factor": 1.04,
+    "max_drawdown_usd_0.01lot": -328.12,
+    "avg_minutes": 41.7
+   },
+   "train_alto": {
+    "trades": 764,
+    "win_rate": 42.0,
+    "net_pips_per_trade": -1.66,
+    "usd_total_0.01lot": -126.86,
+    "profit_factor": 0.95,
+    "max_drawdown_usd_0.01lot": -350.07,
+    "avg_minutes": 43.0
+   },
+   "test_alto": {
+    "trades": 636,
+    "win_rate": 40.7,
+    "net_pips_per_trade": 0.07,
+    "usd_total_0.01lot": 4.76,
+    "profit_factor": 1.0,
+    "max_drawdown_usd_0.01lot": -363.92,
+    "avg_minutes": 41.7
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 1.5, 2.0)",
+   "train_bajo": {
+    "trades": 747,
+    "win_rate": 36.7,
+    "net_pips_per_trade": 3.54,
+    "usd_total_0.01lot": 264.38,
+    "profit_factor": 1.11,
+    "max_drawdown_usd_0.01lot": -217.31,
+    "avg_minutes": 55.9
+   },
+   "test_bajo": {
+    "trades": 632,
+    "win_rate": 35.3,
+    "net_pips_per_trade": 5.83,
+    "usd_total_0.01lot": 368.56,
+    "profit_factor": 1.1,
+    "max_drawdown_usd_0.01lot": -286.69,
+    "avg_minutes": 50.6
+   },
+   "train_tipico": {
+    "trades": 747,
+    "win_rate": 36.7,
+    "net_pips_per_trade": 2.04,
+    "usd_total_0.01lot": 152.33,
+    "profit_factor": 1.06,
+    "max_drawdown_usd_0.01lot": -264.75,
+    "avg_minutes": 55.9
+   },
+   "test_tipico": {
+    "trades": 632,
+    "win_rate": 35.3,
+    "net_pips_per_trade": 4.33,
+    "usd_total_0.01lot": 273.76,
+    "profit_factor": 1.07,
+    "max_drawdown_usd_0.01lot": -301.84,
+    "avg_minutes": 50.6
+   },
+   "train_alto": {
+    "trades": 747,
+    "win_rate": 36.4,
+    "net_pips_per_trade": 0.04,
+    "usd_total_0.01lot": 2.93,
+    "profit_factor": 1.0,
+    "max_drawdown_usd_0.01lot": -336.95,
+    "avg_minutes": 55.9
+   },
+   "test_alto": {
+    "trades": 632,
+    "win_rate": 35.3,
+    "net_pips_per_trade": 2.33,
+    "usd_total_0.01lot": 147.36,
+    "profit_factor": 1.04,
+    "max_drawdown_usd_0.01lot": -336.53,
+    "avg_minutes": 50.6
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 2.5, 1.5)",
+   "train_bajo": {
+    "trades": 592,
+    "win_rate": 44.6,
+    "net_pips_per_trade": 3.11,
+    "usd_total_0.01lot": 183.93,
+    "profit_factor": 1.07,
+    "max_drawdown_usd_0.01lot": -181.22,
+    "avg_minutes": 99.8
+   },
+   "test_bajo": {
+    "trades": 490,
+    "win_rate": 41.6,
+    "net_pips_per_trade": 3.32,
+    "usd_total_0.01lot": 162.85,
+    "profit_factor": 1.04,
+    "max_drawdown_usd_0.01lot": -446.71,
+    "avg_minutes": 94.1
+   },
+   "train_tipico": {
+    "trades": 592,
+    "win_rate": 44.6,
+    "net_pips_per_trade": 1.61,
+    "usd_total_0.01lot": 95.13,
+    "profit_factor": 1.04,
+    "max_drawdown_usd_0.01lot": -222.27,
+    "avg_minutes": 99.8
+   },
+   "test_tipico": {
+    "trades": 490,
+    "win_rate": 41.6,
+    "net_pips_per_trade": 1.82,
+    "usd_total_0.01lot": 89.35,
+    "profit_factor": 1.02,
+    "max_drawdown_usd_0.01lot": -461.11,
+    "avg_minutes": 94.1
+   },
+   "train_alto": {
+    "trades": 592,
+    "win_rate": 43.9,
+    "net_pips_per_trade": -0.39,
+    "usd_total_0.01lot": -23.27,
+    "profit_factor": 0.99,
+    "max_drawdown_usd_0.01lot": -289.47,
+    "avg_minutes": 99.8
+   },
+   "test_alto": {
+    "trades": 490,
+    "win_rate": 41.6,
+    "net_pips_per_trade": -0.18,
+    "usd_total_0.01lot": -8.65,
+    "profit_factor": 1.0,
+    "max_drawdown_usd_0.01lot": -480.31,
+    "avg_minutes": 94.1
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((9, 21), 2.5, 2.0)",
+   "train_bajo": {
+    "trades": 579,
+    "win_rate": 41.3,
+    "net_pips_per_trade": 5.84,
+    "usd_total_0.01lot": 338.42,
+    "profit_factor": 1.13,
+    "max_drawdown_usd_0.01lot": -143.77,
+    "avg_minutes": 112.6
+   },
+   "test_bajo": {
+    "trades": 480,
+    "win_rate": 37.7,
+    "net_pips_per_trade": 4.88,
+    "usd_total_0.01lot": 234.11,
+    "profit_factor": 1.06,
+    "max_drawdown_usd_0.01lot": -439.93,
+    "avg_minutes": 111.4
+   },
+   "train_tipico": {
+    "trades": 579,
+    "win_rate": 41.3,
+    "net_pips_per_trade": 4.34,
+    "usd_total_0.01lot": 251.57,
+    "profit_factor": 1.1,
+    "max_drawdown_usd_0.01lot": -163.16,
+    "avg_minutes": 112.6
+   },
+   "test_tipico": {
+    "trades": 480,
+    "win_rate": 37.7,
+    "net_pips_per_trade": 3.38,
+    "usd_total_0.01lot": 162.11,
+    "profit_factor": 1.04,
+    "max_drawdown_usd_0.01lot": -454.03,
+    "avg_minutes": 111.4
+   },
+   "train_alto": {
+    "trades": 579,
+    "win_rate": 40.4,
+    "net_pips_per_trade": 2.34,
+    "usd_total_0.01lot": 135.77,
+    "profit_factor": 1.05,
+    "max_drawdown_usd_0.01lot": -196.56,
+    "avg_minutes": 112.6
+   },
+   "test_alto": {
+    "trades": 480,
+    "win_rate": 37.5,
+    "net_pips_per_trade": 1.38,
+    "usd_total_0.01lot": 66.11,
+    "profit_factor": 1.02,
+    "max_drawdown_usd_0.01lot": -479.25,
+    "avg_minutes": 111.4
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 1.5, 1.5)",
+   "train_bajo": {
+    "trades": 463,
+    "win_rate": 38.7,
+    "net_pips_per_trade": -3.73,
+    "usd_total_0.01lot": -172.86,
+    "profit_factor": 0.88,
+    "max_drawdown_usd_0.01lot": -299.82,
+    "avg_minutes": 42.2
+   },
+   "test_bajo": {
+    "trades": 374,
+    "win_rate": 43.0,
+    "net_pips_per_trade": 4.61,
+    "usd_total_0.01lot": 172.27,
+    "profit_factor": 1.09,
+    "max_drawdown_usd_0.01lot": -282.34,
+    "avg_minutes": 42.2
+   },
+   "train_tipico": {
+    "trades": 463,
+    "win_rate": 38.7,
+    "net_pips_per_trade": -5.23,
+    "usd_total_0.01lot": -242.31,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -350.97,
+    "avg_minutes": 42.2
+   },
+   "test_tipico": {
+    "trades": 374,
+    "win_rate": 43.0,
+    "net_pips_per_trade": 3.11,
+    "usd_total_0.01lot": 116.17,
+    "profit_factor": 1.06,
+    "max_drawdown_usd_0.01lot": -304.54,
+    "avg_minutes": 42.2
+   },
+   "train_alto": {
+    "trades": 463,
+    "win_rate": 38.7,
+    "net_pips_per_trade": -7.23,
+    "usd_total_0.01lot": -334.91,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -419.38,
+    "avg_minutes": 42.2
+   },
+   "test_alto": {
+    "trades": 374,
+    "win_rate": 43.0,
+    "net_pips_per_trade": 1.11,
+    "usd_total_0.01lot": 41.37,
+    "profit_factor": 1.02,
+    "max_drawdown_usd_0.01lot": -334.14,
+    "avg_minutes": 42.2
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 1.5, 2.0)",
+   "train_bajo": {
+    "trades": 461,
+    "win_rate": 33.8,
+    "net_pips_per_trade": -4.72,
+    "usd_total_0.01lot": -217.79,
+    "profit_factor": 0.86,
+    "max_drawdown_usd_0.01lot": -363.27,
+    "avg_minutes": 54.0
+   },
+   "test_bajo": {
+    "trades": 373,
+    "win_rate": 37.5,
+    "net_pips_per_trade": 7.72,
+    "usd_total_0.01lot": 287.95,
+    "profit_factor": 1.13,
+    "max_drawdown_usd_0.01lot": -312.06,
+    "avg_minutes": 52.5
+   },
+   "train_tipico": {
+    "trades": 461,
+    "win_rate": 33.8,
+    "net_pips_per_trade": -6.22,
+    "usd_total_0.01lot": -286.94,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -405.5,
+    "avg_minutes": 54.0
+   },
+   "test_tipico": {
+    "trades": 373,
+    "win_rate": 37.5,
+    "net_pips_per_trade": 6.22,
+    "usd_total_0.01lot": 232.0,
+    "profit_factor": 1.11,
+    "max_drawdown_usd_0.01lot": -334.26,
+    "avg_minutes": 52.5
+   },
+   "train_alto": {
+    "trades": 461,
+    "win_rate": 33.8,
+    "net_pips_per_trade": -8.22,
+    "usd_total_0.01lot": -379.14,
+    "profit_factor": 0.78,
+    "max_drawdown_usd_0.01lot": -474.5,
+    "avg_minutes": 54.0
+   },
+   "test_alto": {
+    "trades": 373,
+    "win_rate": 37.3,
+    "net_pips_per_trade": 4.22,
+    "usd_total_0.01lot": 157.4,
+    "profit_factor": 1.07,
+    "max_drawdown_usd_0.01lot": -363.86,
+    "avg_minutes": 52.5
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 2.5, 1.5)",
+   "train_bajo": {
+    "trades": 410,
+    "win_rate": 40.0,
+    "net_pips_per_trade": -5.92,
+    "usd_total_0.01lot": -242.7,
+    "profit_factor": 0.87,
+    "max_drawdown_usd_0.01lot": -399.22,
+    "avg_minutes": 98.5
+   },
+   "test_bajo": {
+    "trades": 341,
+    "win_rate": 45.5,
+    "net_pips_per_trade": 9.87,
+    "usd_total_0.01lot": 336.55,
+    "profit_factor": 1.12,
+    "max_drawdown_usd_0.01lot": -343.07,
+    "avg_minutes": 96.1
+   },
+   "train_tipico": {
+    "trades": 410,
+    "win_rate": 39.8,
+    "net_pips_per_trade": -7.42,
+    "usd_total_0.01lot": -304.2,
+    "profit_factor": 0.84,
+    "max_drawdown_usd_0.01lot": -428.62,
+    "avg_minutes": 98.5
+   },
+   "test_tipico": {
+    "trades": 341,
+    "win_rate": 45.5,
+    "net_pips_per_trade": 8.37,
+    "usd_total_0.01lot": 285.4,
+    "profit_factor": 1.1,
+    "max_drawdown_usd_0.01lot": -364.22,
+    "avg_minutes": 96.1
+   },
+   "train_alto": {
+    "trades": 410,
+    "win_rate": 39.8,
+    "net_pips_per_trade": -9.42,
+    "usd_total_0.01lot": -386.2,
+    "profit_factor": 0.81,
+    "max_drawdown_usd_0.01lot": -467.82,
+    "avg_minutes": 98.5
+   },
+   "test_alto": {
+    "trades": 341,
+    "win_rate": 45.2,
+    "net_pips_per_trade": 6.37,
+    "usd_total_0.01lot": 217.2,
+    "profit_factor": 1.08,
+    "max_drawdown_usd_0.01lot": -392.42,
+    "avg_minutes": 96.1
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "Momentum EMA + tendencia",
+   "params": "((20, 50), 2.5, 2.0)",
+   "train_bajo": {
+    "trades": 408,
+    "win_rate": 37.5,
+    "net_pips_per_trade": -4.11,
+    "usd_total_0.01lot": -167.7,
+    "profit_factor": 0.91,
+    "max_drawdown_usd_0.01lot": -337.04,
+    "avg_minutes": 110.7
+   },
+   "test_bajo": {
+    "trades": 337,
+    "win_rate": 41.2,
+    "net_pips_per_trade": 7.5,
+    "usd_total_0.01lot": 252.72,
+    "profit_factor": 1.09,
+    "max_drawdown_usd_0.01lot": -471.9,
+    "avg_minutes": 113.6
+   },
+   "train_tipico": {
+    "trades": 408,
+    "win_rate": 37.3,
+    "net_pips_per_trade": -5.61,
+    "usd_total_0.01lot": -228.9,
+    "profit_factor": 0.89,
+    "max_drawdown_usd_0.01lot": -349.64,
+    "avg_minutes": 110.7
+   },
+   "test_tipico": {
+    "trades": 337,
+    "win_rate": 41.2,
+    "net_pips_per_trade": 6.0,
+    "usd_total_0.01lot": 202.17,
+    "profit_factor": 1.07,
+    "max_drawdown_usd_0.01lot": -485.4,
+    "avg_minutes": 113.6
+   },
+   "train_alto": {
+    "trades": 408,
+    "win_rate": 37.3,
+    "net_pips_per_trade": -7.61,
+    "usd_total_0.01lot": -310.5,
+    "profit_factor": 0.85,
+    "max_drawdown_usd_0.01lot": -380.03,
+    "avg_minutes": 110.7
+   },
+   "test_alto": {
+    "trades": 337,
+    "win_rate": 40.7,
+    "net_pips_per_trade": 4.0,
+    "usd_total_0.01lot": 134.77,
+    "profit_factor": 1.05,
+    "max_drawdown_usd_0.01lot": -503.4,
+    "avg_minutes": 113.6
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(5, (1.0, 1.5))",
+   "train_bajo": {
+    "trades": 936,
+    "win_rate": 59.4,
+    "net_pips_per_trade": -1.12,
+    "usd_total_0.01lot": -105.21,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -185.53,
+    "avg_minutes": 23.2
+   },
+   "test_bajo": {
+    "trades": 798,
+    "win_rate": 63.9,
+    "net_pips_per_trade": 7.93,
+    "usd_total_0.01lot": 632.45,
+    "profit_factor": 1.23,
+    "max_drawdown_usd_0.01lot": -103.4,
+    "avg_minutes": 22.7
+   },
+   "train_tipico": {
+    "trades": 936,
+    "win_rate": 59.3,
+    "net_pips_per_trade": -2.62,
+    "usd_total_0.01lot": -245.61,
+    "profit_factor": 0.87,
+    "max_drawdown_usd_0.01lot": -284.19,
+    "avg_minutes": 23.2
+   },
+   "test_tipico": {
+    "trades": 798,
+    "win_rate": 63.9,
+    "net_pips_per_trade": 6.43,
+    "usd_total_0.01lot": 512.75,
+    "profit_factor": 1.19,
+    "max_drawdown_usd_0.01lot": -138.02,
+    "avg_minutes": 22.7
+   },
+   "train_alto": {
+    "trades": 936,
+    "win_rate": 59.3,
+    "net_pips_per_trade": -4.62,
+    "usd_total_0.01lot": -432.81,
+    "profit_factor": 0.79,
+    "max_drawdown_usd_0.01lot": -465.46,
+    "avg_minutes": 23.2
+   },
+   "test_alto": {
+    "trades": 798,
+    "win_rate": 63.9,
+    "net_pips_per_trade": 4.43,
+    "usd_total_0.01lot": 353.15,
+    "profit_factor": 1.13,
+    "max_drawdown_usd_0.01lot": -184.42,
+    "avg_minutes": 22.7
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(5, (1.0, 2.0))",
+   "train_bajo": {
+    "trades": 862,
+    "win_rate": 64.8,
+    "net_pips_per_trade": -0.72,
+    "usd_total_0.01lot": -62.04,
+    "profit_factor": 0.97,
+    "max_drawdown_usd_0.01lot": -199.57,
+    "avg_minutes": 29.1
+   },
+   "test_bajo": {
+    "trades": 749,
+    "win_rate": 69.2,
+    "net_pips_per_trade": 7.62,
+    "usd_total_0.01lot": 570.57,
+    "profit_factor": 1.2,
+    "max_drawdown_usd_0.01lot": -187.28,
+    "avg_minutes": 29.5
+   },
+   "train_tipico": {
+    "trades": 862,
+    "win_rate": 64.7,
+    "net_pips_per_trade": -2.22,
+    "usd_total_0.01lot": -191.34,
+    "profit_factor": 0.9,
+    "max_drawdown_usd_0.01lot": -270.07,
+    "avg_minutes": 29.1
+   },
+   "test_tipico": {
+    "trades": 749,
+    "win_rate": 69.0,
+    "net_pips_per_trade": 6.12,
+    "usd_total_0.01lot": 458.22,
+    "profit_factor": 1.16,
+    "max_drawdown_usd_0.01lot": -216.5,
+    "avg_minutes": 29.5
+   },
+   "train_alto": {
+    "trades": 862,
+    "win_rate": 64.6,
+    "net_pips_per_trade": -4.22,
+    "usd_total_0.01lot": -363.74,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -413.57,
+    "avg_minutes": 29.1
+   },
+   "test_alto": {
+    "trades": 749,
+    "win_rate": 69.0,
+    "net_pips_per_trade": 4.12,
+    "usd_total_0.01lot": 308.42,
+    "profit_factor": 1.11,
+    "max_drawdown_usd_0.01lot": -292.61,
+    "avg_minutes": 29.5
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(10, (1.0, 1.5))",
+   "train_bajo": {
+    "trades": 1812,
+    "win_rate": 59.1,
+    "net_pips_per_trade": -0.57,
+    "usd_total_0.01lot": -103.63,
+    "profit_factor": 0.97,
+    "max_drawdown_usd_0.01lot": -317.59,
+    "avg_minutes": 23.1
+   },
+   "test_bajo": {
+    "trades": 1544,
+    "win_rate": 60.4,
+    "net_pips_per_trade": 0.35,
+    "usd_total_0.01lot": 54.36,
+    "profit_factor": 1.01,
+    "max_drawdown_usd_0.01lot": -283.08,
+    "avg_minutes": 23.3
+   },
+   "train_tipico": {
+    "trades": 1812,
+    "win_rate": 59.1,
+    "net_pips_per_trade": -2.07,
+    "usd_total_0.01lot": -375.43,
+    "profit_factor": 0.9,
+    "max_drawdown_usd_0.01lot": -418.47,
+    "avg_minutes": 23.1
+   },
+   "test_tipico": {
+    "trades": 1544,
+    "win_rate": 60.3,
+    "net_pips_per_trade": -1.15,
+    "usd_total_0.01lot": -177.24,
+    "profit_factor": 0.97,
+    "max_drawdown_usd_0.01lot": -327.03,
+    "avg_minutes": 23.3
+   },
+   "train_alto": {
+    "trades": 1812,
+    "win_rate": 59.0,
+    "net_pips_per_trade": -4.07,
+    "usd_total_0.01lot": -737.83,
+    "profit_factor": 0.82,
+    "max_drawdown_usd_0.01lot": -775.84,
+    "avg_minutes": 23.1
+   },
+   "test_alto": {
+    "trades": 1544,
+    "win_rate": 60.3,
+    "net_pips_per_trade": -3.15,
+    "usd_total_0.01lot": -486.04,
+    "profit_factor": 0.92,
+    "max_drawdown_usd_0.01lot": -546.15,
+    "avg_minutes": 23.3
+   }
+  },
+  {
+   "pair": "XAUUSD",
+   "strategy": "RSI(2) extremo + tendencia",
+   "params": "(10, (1.0, 2.0))",
+   "train_bajo": {
+    "trades": 1639,
+    "win_rate": 64.7,
+    "net_pips_per_trade": -0.54,
+    "usd_total_0.01lot": -88.67,
+    "profit_factor": 0.98,
+    "max_drawdown_usd_0.01lot": -307.82,
+    "avg_minutes": 29.1
+   },
+   "test_bajo": {
+    "trades": 1387,
+    "win_rate": 66.1,
+    "net_pips_per_trade": 0.74,
+    "usd_total_0.01lot": 102.67,
+    "profit_factor": 1.02,
+    "max_drawdown_usd_0.01lot": -186.72,
+    "avg_minutes": 30.5
+   },
+   "train_tipico": {
+    "trades": 1639,
+    "win_rate": 64.6,
+    "net_pips_per_trade": -2.04,
+    "usd_total_0.01lot": -334.52,
+    "profit_factor": 0.91,
+    "max_drawdown_usd_0.01lot": -369.62,
+    "avg_minutes": 29.1
+   },
+   "test_tipico": {
+    "trades": 1387,
+    "win_rate": 66.1,
+    "net_pips_per_trade": -0.76,
+    "usd_total_0.01lot": -105.38,
+    "profit_factor": 0.98,
+    "max_drawdown_usd_0.01lot": -216.31,
+    "avg_minutes": 30.5
+   },
+   "train_alto": {
+    "trades": 1639,
+    "win_rate": 64.4,
+    "net_pips_per_trade": -4.04,
+    "usd_total_0.01lot": -662.32,
+    "profit_factor": 0.83,
+    "max_drawdown_usd_0.01lot": -685.61,
+    "avg_minutes": 29.1
+   },
+   "test_alto": {
+    "trades": 1387,
+    "win_rate": 66.1,
+    "net_pips_per_trade": -2.76,
+    "usd_total_0.01lot": -382.78,
+    "profit_factor": 0.94,
+    "max_drawdown_usd_0.01lot": -436.91,
+    "avg_minutes": 30.5
+   }
+  }
+ ]
+}
