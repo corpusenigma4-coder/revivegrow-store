@@ -1,0 +1,196 @@
+---
+import { getImage } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import "../styles/shop.css";
+import { STORE, formatGBP } from "../config/store";
+import { PRODUCT } from "../config/product";
+import { path } from "../lib/path";
+import giftSet from "../assets/img/gift-set.jpg";
+
+const thumb = await getImage({ src: giftSet, width: 176, height: 176, format: "webp", quality: 75 });
+const delivery = STORE.delivery.costPence === null ? "To be confirmed" : STORE.delivery.costPence === 0 ? "Free" : formatGBP(STORE.delivery.costPence);
+const live = STORE.payments.enabled;
+---
+<Base title="Checkout | REVIVE GROW UK" description="Delivery details and payment." noindex>
+  <section class="shop">
+    <div class="container">
+      <h1>Checkout</h1>
+      <ol class="steps" aria-label="Checkout progress">
+        <li>Basket</li><li aria-current="step">Details</li><li>Payment</li><li>Confirmation</li>
+      </ol>
+
+      <div class="card empty" data-when-empty hidden>
+        <h2>Your basket is empty</h2>
+        <p>Add the gift set to your basket to check out.</p>
+        <a class="btn btn--primary" href={path("/")}>View the gift set</a>
+      </div>
+
+      <div class="shop__grid" data-when-full hidden>
+        <div>
+          <form class="card form" id="details" novalidate aria-labelledby="details-title">
+            <h2 id="details-title">Delivery details</h2>
+            <p class="small muted" style="margin-top:-8px">No account needed. We deliver to UK addresses only.</p>
+            <div class="field">
+              <label for="f-name">Full name</label>
+              <input id="f-name" name="fullName" autocomplete="name" required maxlength="80" />
+              <span class="error" id="e-name" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="f-email">Email address <span class="hint">— for your order confirmation</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" />
+              <span class="error" id="e-email" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="f-address1">Delivery address</label>
+              <input id="f-address1" name="address1" autocomplete="address-line1" required maxlength="120" placeholder="House number and street" />
+              <span class="error" id="e-address1" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="f-address2" class="visually-hidden">Address line 2 (optional)</label>
+              <input id="f-address2" name="address2" autocomplete="address-line2" maxlength="120" placeholder="Flat, building (optional)" />
+            </div>
+            <div class="form__row">
+              <div class="field">
+                <label for="f-town">Town or city</label>
+                <input id="f-town" name="town" autocomplete="address-level2" required maxlength="60" />
+                <span class="error" id="e-town" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="f-postcode">Postcode</label>
+                <input id="f-postcode" name="postcode" autocomplete="postal-code" required maxlength="10" autocapitalize="characters" />
+                <span class="error" id="e-postcode" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-country">Country</label>
+              <select id="f-country" name="country" autocomplete="country">
+                <option value="GB" selected>United Kingdom</option>
+              </select>
+            </div>
+          </form>
+
+          <section class="card" aria-labelledby="pay-title" id="payment">
+            <h2 id="pay-title">Payment</h2>
+            {live ? (
+              <>
+                <p class="small muted" style="margin-bottom:14px">Pay securely with PayPal, or by card through PayPal. We never see or store your card details.</p>
+                <div class="pay-buttons" id="paypal-button"></div>
+                <div class="pay-buttons" id="card-button" style="margin-top:10px"></div>
+                <div class="pay-status" data-pay-unavailable hidden><strong>Payment is temporarily unavailable.</strong><p>Please try again shortly or email {STORE.email}.</p></div>
+              </>
+            ) : (
+              <>
+                <div class="pay-status" role="status">
+                  <strong>Checkout is not yet available.</strong>
+                  <p>We're putting the finishing touches to secure payment. Your basket is saved on this device — please check back soon.</p>
+                </div>
+                <!-- Payment containers (PayPal and card) are rendered here by src/scripts/payments.ts once payments are enabled. -->
+                <div class="pay-buttons" id="paypal-button" hidden></div>
+                <div class="pay-buttons" id="card-button" hidden></div>
+                <button class="btn btn--block" type="button" disabled style="margin-top:14px">Checkout is not yet available</button>
+              </>
+            )}
+            <p class="alert" role="alert" data-alert hidden></p>
+          </section>
+        </div>
+
+        <aside class="shop__aside card" aria-labelledby="summary-title">
+          <h2 id="summary-title">Order summary</h2>
+          <div class="line" style="margin-bottom:16px">
+            <img src={thumb.src} alt="" width="88" height="88" />
+            <div>
+              <p class="line__name">{PRODUCT.name}</p>
+              <p class="line__meta">Qty <span data-qty>1</span> × {formatGBP(PRODUCT.pricePence)}</p>
+              <a class="small" href={path("/basket/")}>Edit basket</a>
+            </div>
+          </div>
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd data-subtotal></dd></div>
+            <div><dt>UK delivery ({STORE.delivery.time})</dt><dd>{delivery}</dd></div>
+            <div class="totals__grand"><dt>Total</dt><dd data-total></dd></div>
+          </dl>
+          <p class="small muted" style="margin-top:14px">By placing an order you agree to our <a href={path("/terms/")}>Terms</a>. You can cancel within 14 days of delivery — see <a href={path("/returns/")}>Returns</a>.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { getQty, subtotalPence, eventParams } from "../scripts/cart";
+  import { track } from "../scripts/tracking";
+  import { mountPayments, totals, type Customer } from "../scripts/payments";
+  import { STORE, formatGBP } from "../config/store";
+  import { path } from "../lib/path";
+
+  const q = getQty();
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  $<HTMLElement>("[data-when-empty]").hidden = q > 0;
+  $<HTMLElement>("[data-when-full]").hidden = q === 0;
+
+  if (q > 0) {
+    $<HTMLElement>("[data-qty]").textContent = String(q);
+    $<HTMLElement>("[data-subtotal]").textContent = formatGBP(subtotalPence(q));
+    const t = totals(q);
+    $<HTMLElement>("[data-total]").textContent = STORE.delivery.costPence === null ? `${formatGBP(t.items)} + delivery` : formatGBP(t.total);
+    track("InitiateCheckout", eventParams(q));
+  }
+
+  // UK postcode (general format check; PayPal and the carrier validate the address itself).
+  const POSTCODE = /^([A-Z]{1,2}\d[A-Z\d]?)\s*(\d[A-Z]{2})$/i;
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const rules: Record<string, [string, (v: string) => boolean, string]> = {
+    "f-name": ["e-name", (v) => v.trim().length >= 2, "Please enter your full name."],
+    "f-email": ["e-email", (v) => EMAIL.test(v.trim()), "Please enter a valid email address."],
+    "f-address1": ["e-address1", (v) => v.trim().length >= 3, "Please enter your delivery address."],
+    "f-town": ["e-town", (v) => v.trim().length >= 2, "Please enter your town or city."],
+    "f-postcode": ["e-postcode", (v) => POSTCODE.test(v.trim()), "Please enter a valid UK postcode."],
+  };
+  const val = (id: string) => (document.getElementById(id) as HTMLInputElement).value;
+  function check(id: string, show = true): boolean {
+    const [errId, ok, msg] = rules[id];
+    const input = document.getElementById(id) as HTMLInputElement;
+    const valid = ok(input.value);
+    if (show) {
+      input.setAttribute("aria-invalid", String(!valid));
+      input.setAttribute("aria-describedby", errId);
+      document.getElementById(errId)!.textContent = valid ? "" : msg;
+    }
+    return valid;
+  }
+  Object.keys(rules).forEach((id) => document.getElementById(id)?.addEventListener("blur", () => check(id)));
+  $<HTMLInputElement>("#f-postcode").addEventListener("blur", (e) => {
+    const i = e.target as HTMLInputElement; const m = i.value.trim().match(POSTCODE);
+    if (m) i.value = `${m[1]} ${m[2]}`.toUpperCase();
+  });
+
+  function getOrder(): { qty: number; customer: Customer } | null {
+    const all = Object.keys(rules).map((id) => check(id)).every(Boolean);
+    if (!all) { document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(); return null; }
+    return {
+      qty: getQty(),
+      customer: { fullName: val("f-name").trim(), email: val("f-email").trim(), address1: val("f-address1").trim(), address2: val("f-address2").trim(),
+        town: val("f-town").trim(), postcode: val("f-postcode").trim().toUpperCase(), countryCode: "GB" },
+    };
+  }
+
+  const alertBox = $<HTMLElement>("[data-alert]");
+  if (q > 0) {
+    mountPayments({
+      paypalEl: $<HTMLElement>("#paypal-button"),
+      cardEl: $<HTMLElement>("#card-button"),
+      getOrder,
+      onError: (m) => { alertBox.textContent = m; alertBox.hidden = false; },
+      onPaid: (o) => {
+        // The only place a Purchase is reported: after PayPal confirms the captured payment.
+        track("Purchase", { ...eventParams(o.qty), value: Number((o.totalPence / 100).toFixed(2)), currency: "GBP", order_id: o.orderId });
+        try { sessionStorage.setItem("rg-order", JSON.stringify(o)); } catch { /* confirmation page shows a generic message */ }
+        setTimeout(() => { location.href = path("/order-confirmed/"); }, 300);
+      },
+    }).catch(() => {
+      const u = document.querySelector<HTMLElement>("[data-pay-unavailable]");
+      if (u) u.hidden = false;
+    });
+  }
+</script>

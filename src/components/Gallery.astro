@@ -1,0 +1,133 @@
+---
+/**
+ * Square product gallery: swipeable on touch (CSS scroll-snap), dots + thumbnails,
+ * and a full-screen viewer for a closer look.
+ */
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Icon from "./Icon.astro";
+
+interface Slide { src: ImageMetadata; alt: string }
+interface Props { slides: Slide[] }
+const { slides } = Astro.props;
+const large = await Promise.all(slides.map((s) => getImage({ src: s.src, width: 1254, format: "webp", quality: 82 })));
+---
+<div class="gallery" data-gallery>
+  <div class="gallery__frame">
+    <div class="gallery__track" data-track tabindex="0" role="region" aria-roledescription="carousel" aria-label="Product photos">
+      {slides.map((s, i) => (
+        <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
+          <Image src={s.src} alt={s.alt} widths={[420, 640, 860, 1200]} sizes="(min-width: 960px) 620px, 100vw"
+            loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "auto"} quality={80} />
+        </figure>
+      ))}
+    </div>
+    <button class="gallery__zoom" type="button" data-zoom aria-label="View photo full screen"><Icon name="zoom" size={20} /></button>
+    <button class="gallery__arrow gallery__arrow--prev" type="button" data-prev aria-label="Previous photo"><Icon name="back" size={20} /></button>
+    <button class="gallery__arrow gallery__arrow--next" type="button" data-next aria-label="Next photo"><Icon name="arrow" size={20} /></button>
+  </div>
+  <div class="gallery__dots" role="tablist" aria-label="Choose photo">
+    {slides.map((_, i) => <button type="button" role="tab" data-dot={i} aria-label={`Photo ${i + 1}`} aria-selected={i === 0 ? "true" : "false"} />)}
+  </div>
+  <div class="gallery__thumbs">
+    {slides.map((s, i) => (
+      <button type="button" data-thumb={i} aria-label={`Show photo ${i + 1}`} aria-current={i === 0 ? "true" : undefined}>
+        <Image src={s.src} alt="" widths={[120, 200]} sizes="96px" loading="lazy" quality={70} />
+      </button>
+    ))}
+  </div>
+
+  <dialog class="viewer" data-viewer aria-label="Product photos, full screen">
+    <button class="viewer__close" type="button" data-close aria-label="Close"><Icon name="close" size={24} /></button>
+    <div class="viewer__track" data-vtrack>
+      {large.map((img, i) => (
+        <div class="viewer__slide"><img data-src={img.src} alt={slides[i].alt} width="1254" height="1254" decoding="async" /></div>
+      ))}
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .gallery { position: relative; }
+  .gallery__frame { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--white); box-shadow: var(--shadow); }
+  .gallery__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .gallery__track::-webkit-scrollbar { display: none; }
+  .gallery__slide { flex: 0 0 100%; margin: 0; scroll-snap-align: center; aspect-ratio: 1 / 1; }
+  .gallery__slide :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .gallery__zoom, .gallery__arrow { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0;
+    background: rgb(255 255 255 / 90%); color: var(--charcoal); box-shadow: 0 2px 10px rgb(0 0 0 / 12%); cursor: pointer; }
+  .gallery__zoom { right: 12px; bottom: 12px; }
+  .gallery__arrow { top: 50%; transform: translateY(-50%); display: none; }
+  .gallery__arrow--prev { left: 12px; } .gallery__arrow--next { right: 12px; }
+  .gallery__dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; }
+  .gallery__dots button { width: 28px; height: 28px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+  .gallery__dots button::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: var(--blush); transition: width .25s ease, background-color .25s ease; }
+  .gallery__dots button[aria-selected="true"]::before { width: 22px; background: var(--burgundy); }
+  .gallery__thumbs { display: none; }
+  @media (hover: hover) and (min-width: 960px) {
+    .gallery__arrow { display: grid; opacity: 0; transition: opacity .2s ease; }
+    .gallery__frame:hover .gallery__arrow, .gallery__arrow:focus-visible { opacity: 1; }
+  }
+  @media (min-width: 960px) {
+    .gallery__dots { display: none; }
+    .gallery__thumbs { display: grid; grid-template-columns: repeat(auto-fill, 84px); gap: 10px; margin-top: 14px; }
+    .gallery__thumbs button { padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden; cursor: pointer; background: var(--white); aspect-ratio: 1; }
+    .gallery__thumbs button[aria-current="true"] { border-color: var(--burgundy); }
+    .gallery__thumbs :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  }
+  .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #1d1819; color: var(--white); }
+  .viewer::backdrop { background: rgb(0 0 0 / 85%); }
+  .viewer__track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .viewer__slide { flex: 0 0 100%; scroll-snap-align: center; display: grid; place-items: center; padding: 56px 8px 24px; }
+  .viewer__slide img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px; }
+  .viewer__close { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 10px; z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgb(255 255 255 / 14%); color: var(--white); display: grid; place-items: center; cursor: pointer; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-gallery]").forEach((g) => {
+    const track = g.querySelector<HTMLElement>("[data-track]")!;
+    const slides = Array.from(track.children) as HTMLElement[];
+    const dots = Array.from(g.querySelectorAll<HTMLElement>("[data-dot]"));
+    const thumbs = Array.from(g.querySelectorAll<HTMLElement>("[data-thumb]"));
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let current = 0;
+
+    const go = (i: number, el = track) => {
+      const n = (i + slides.length) % slides.length;
+      el.scrollTo({ left: n * el.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    };
+    const mark = (i: number) => {
+      current = i;
+      dots.forEach((d, k) => d.setAttribute("aria-selected", String(k === i)));
+      thumbs.forEach((t, k) => (k === i ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current")));
+    };
+    let raf = 0;
+    track.addEventListener("scroll", () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => mark(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+    }, { passive: true });
+    dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+    thumbs.forEach((t, i) => t.addEventListener("click", () => go(i)));
+    g.querySelector("[data-prev]")?.addEventListener("click", () => go(current - 1));
+    g.querySelector("[data-next]")?.addEventListener("click", () => go(current + 1));
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
+    });
+
+    const viewer = g.querySelector<HTMLDialogElement>("[data-viewer]")!;
+    const vtrack = viewer.querySelector<HTMLElement>("[data-vtrack]")!;
+    const open = () => {
+      viewer.querySelectorAll<HTMLImageElement>("img[data-src]").forEach((img) => { img.src = img.dataset.src!; img.removeAttribute("data-src"); });
+      if (typeof viewer.showModal === "function") viewer.showModal(); else viewer.setAttribute("open", "");
+      document.documentElement.style.overflow = "hidden";
+      requestAnimationFrame(() => vtrack.scrollTo({ left: current * vtrack.clientWidth }));
+    };
+    const close = () => { viewer.close?.(); viewer.removeAttribute("open"); };
+    viewer.addEventListener("close", () => { document.documentElement.style.overflow = ""; });
+    g.querySelector("[data-zoom]")?.addEventListener("click", open);
+    slides.forEach((s) => s.addEventListener("click", open));
+    viewer.querySelector("[data-close]")?.addEventListener("click", close);
+    viewer.addEventListener("click", (e) => { if ((e.target as HTMLElement).classList.contains("viewer__slide")) close(); });
+  });
+</script>

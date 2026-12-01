@@ -1,11 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
-import { ruta } from "../lib/ruta";
+import { path } from "../lib/path";
 ---
-<Base title="Página no encontrada · REVIVE GROW" description="La página que buscas no existe." secundaria>
-  <section class="container narrow legal" style="text-align:center">
-    <h1>Página no encontrada</h1>
-    <p>El enlace que seguiste no existe o cambió de dirección.</p>
-    <p><a class="btn btn--cta" href={ruta("/")}>Ver TESTO-GH</a></p>
+<Base title="Page not found | REVIVE GROW UK" description="This page doesn't exist." noindex>
+  <section class="container narrow" style="text-align:center;padding:72px 20px">
+    <h1>Page not found</h1>
+    <p class="muted" style="margin:12px 0 24px">The link you followed may have changed or no longer exists.</p>
+    <a class="btn btn--primary" href={path("/")}>View the Christmas Wellness Gift Set</a>
   </section>
 </Base>

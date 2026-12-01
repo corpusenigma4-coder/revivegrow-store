@@ -1,59 +1,57 @@
-# REVIVE GROW Ecuador — landing de venta contra entrega
+# REVIVE GROW UK — Christmas Wellness Gift Set
 
-Landing de **TESTO-GH Multi Vitamin For Men** (GENETICS Nutrition & Business, 60 cápsulas) para Ecuador: español, USD, pago contra entrega,
-pedidos por WhatsApp. Publicada en **https://revivegrow.store** (GitHub Pages).
+Single-product shop for the UK, in British English and GBP, published at **https://revivegrow.store** (GitHub Pages).
 
-> **Estado: operativa.** Las dos landings están abiertas a la venta e indexables. `npm run check:launch` lista
-> (solo para el dueño, nunca en la web) los datos administrativos que aún pueden completarse.
+> **Status: product showcase.** Basket works; **payments are switched off** (checkout shows
+> "Checkout is not yet available."). Run `npm run pending` to see the data still needed before sales open.
 
-## Landings
-| Ruta | Producto | Precios |
-|---|---|---|
-| `/` | TESTO-GH (GENETICS) | 1 frasco $27,40 · 2 frascos $37,40 |
-| `/cinturon-termico/` | Cinturón térmico con masaje REVIVEGROW JY-2678 | 1 cinturón $26,60 · 2 cinturones $35,00 · envío gratis · Black Friday |
+The previous Ecuador landings (TESTO-GH, thermal belt) were replaced. They are preserved in the
+git tag `archive/ecuador-stores-2026-12-01`.
 
-Catálogo y precios: `src/config/catalogo.ts`. Ficha del cinturón: `src/config/producto-cinturon.ts`.
-
-## Oferta TESTO-GH
-| Paquete | Precio | Detalle |
-|---|---|---|
-| 2 frascos (destacado, preseleccionado) | **$37,40** | 120 cápsulas · $18,70 c/u · ahorro real $17,40 (31,8 %) frente a 2 × $27,40 = $54,80 |
-| 1 frasco | $27,40 | 60 cápsulas |
-
-> Composición, dosis y advertencias de TESTO-GH aún no están disponibles (falta la etiqueta posterior): se completan en `src/config/producto.ts`. La versión anterior para Maca Negra + L-Arginina está en el commit `b55c634`.
-
-## Uso
+## Run it
 ```bash
 npm ci
-npm run dev           # http://localhost:4321
-npm test              # unitarias (cálculos, validación, servidor con SQLite) + build + navegador
-npm run check:launch  # pendientes antes del lanzamiento
+npm run dev        # http://localhost:4321
+npm test           # unit tests + production build + browser tests (Playwright)
+npm run pending    # what's missing before sales open
 ```
 
-## Dónde se edita
-- `src/config/tienda.ts` — precios, envío, pago, datos del vendedor, estado, píxel de Meta.
-- `src/config/inventario.ts` — unidades reales disponibles (nunca bajan solas).
-- `src/config/producto.ts` — ficha del producto (solo datos visibles en el envase) y verificaciones pendientes.
-- `src/data/faq.ts`, `src/data/legal.ts` — preguntas y páginas legales (`{{P:…}}` = dato pendiente).
-
-## Arquitectura
-| Capa | Elección |
+## Where to edit
+| What | File |
 |---|---|
-| Sitio | Astro 7 estático, CSS propio, ~1 script pequeño; Archivo Variable autoalojada; imágenes AVIF/WebP |
-| Pedidos (A, activo) | WhatsApp con mensaje prellenado; el cliente pulsa «Enviar» (se le indica claramente) |
-| Pedidos (B, preparado) | `functions/api/pedido.ts` (Cloudflare Pages Functions) → D1 + aviso por WhatsApp Cloud API oficial |
-| Seguridad | Cabeceras CSP/HSTS (`public/_headers`), trampa anti-bots, límite por IP, anti-duplicados, Turnstile opcional |
-| Pruebas | `tests/unit` (node:test) y `tests/e2e/run.mjs` (Playwright, iPhone 13 y escritorio) |
+| Price, email, delivery, legal identity, **payments switch**, Meta Pixel | `src/config/store.ts` |
+| Product name, copy, contents, belt features, patches, chocolate ingredients/allergens | `src/config/product.ts` |
+| FAQ | `src/data/faq.ts` |
+| Shipping, Returns, Privacy, Terms, Cookies (drafts) | `src/data/legal.ts` |
+| Payment integration (PayPal + cards) | `src/scripts/payments.ts` |
 
-Configuración de Cloudflare, D1, WhatsApp y Turnstile: [docs/CONFIGURACION.md](docs/CONFIGURACION.md).
+Unconfirmed values are `null`: the site never invents them — legal pages show a highlighted “To be confirmed”.
 
-## Publicación
-Cada cambio en `main` se publica solo en **GitHub Pages** (`.github/workflows/pages.yml`).
-Los pedidos usan WhatsApp con mensaje prellenado (GitHub Pages no ejecuta la función de servidor;
-para la modalidad con base de datos y aviso automático, ver Cloudflare en docs/CONFIGURACION.md).
+## Pages
+`/` product · `/basket/` · `/checkout/` · `/order-confirmed/` · `/shipping/` · `/returns/` · `/privacy/` · `/terms/` · `/cookies/` · `/contact/`
 
-## Historial
-Este repositorio contenía la tienda francesa anterior de REVIVE GROW (almohada cervical, PayPal, GitHub Pages).
-Se conserva en el historial (commit `9c5e974`); sus imágenes y documentos se conservan en
-`assets-sources/archivo-tienda-fr/` y `docs/archivo-tienda-fr/`. Los flujos de publicación en GitHub Pages y el
-diagnóstico de PayPal se retiraron de esta rama para no publicar la nueva landing en el dominio anterior.
+## Media
+- Originals: `assets-sources/uk-gift-set/` (kept untouched). Files marked `NOT-USED` are not published (see below).
+- Site images (WebP/AVIF generated at build): `src/assets/img/`
+- Compressed 9:16 videos (H.264, no audio) and posters: `public/media/`
+
+Not published, and why:
+- `03-controller-feature-callouts` — claims (3 massage intensities, auto shutdown, USB-C charging) not yet confirmed.
+- `06-patches-in-heart-box` — shows the patches in the chocolate box packaging (contradicts the real patch box).
+- `07-patches-on-skin` — shows a patch applied directly on skin; usage must follow the pack instructions.
+- Hero image `01` is published cropped, without its bottom icon bar (“24h Long-Lasting Relief” contradicts “up to 8 hours”; “Trusted Quality” is an unverified badge).
+
+## Tracking (Meta Pixel 963086536619387)
+Loaded **only after the visitor clicks Accept** on the cookie bar (UK PECR). Events: `PageView`, `ViewContent`,
+`AddToCart`, `InitiateCheckout` (GBP, value of the quantity). `Purchase` is sent only from `payments.ts` after
+PayPal confirms a captured payment.
+
+## Turning payments on
+1. PayPal Business account → developer dashboard → REST app → copy the **Client ID** (public).
+2. `src/config/store.ts`: set `payments.paypalClientId`, `delivery.costPence` and `payments.enabled: true`.
+3. Test with a **sandbox** Client ID first, then switch to the live one.
+4. The site is static, so the PayPal order is created in the browser: check each payment's amount in PayPal before dispatching.
+
+## Publishing
+Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/pages.yml`); the custom domain
+`revivegrow.store` and HTTPS are set in the repository's Pages settings.

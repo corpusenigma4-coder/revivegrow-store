@@ -1,10 +1,10 @@
-import { TIENDA } from "../config/tienda";
+import type { APIRoute } from "astro";
 
-/** En vista previa se bloquea la indexación; en "operativa" se permite automáticamente. */
-export function GET() {
-  const cuerpo =
-    TIENDA.estado === "operativa"
-      ? `User-agent: *\nAllow: /\nDisallow: /api/\n`
-      : `# Vista previa: indexación desactivada hasta el lanzamiento.\nUser-agent: *\nDisallow: /\n`;
-  return new Response(cuerpo, { headers: { "content-type": "text/plain; charset=utf-8" } });
-}
+export const GET: APIRoute = ({ site }) => {
+  const base = (import.meta.env.BASE_URL ?? "/").replace(/\/$/, "");
+  const origin = site?.origin ?? "https://revivegrow.store";
+  return new Response(
+    ["User-agent: *", "Allow: /", `Disallow: ${base}/basket/`, `Disallow: ${base}/checkout/`, `Disallow: ${base}/order-confirmed/`, `Sitemap: ${origin}${base}/sitemap.xml`, ""].join("\n"),
+    { headers: { "Content-Type": "text/plain; charset=utf-8" } },
+  );
+};

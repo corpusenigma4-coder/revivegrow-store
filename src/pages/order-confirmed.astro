@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import "../styles/shop.css";
+import { STORE } from "../config/store";
+import { path } from "../lib/path";
+---
+<Base title="Order confirmed | REVIVE GROW UK" description="Thank you for your order." noindex>
+  <section class="shop">
+    <div class="container narrow">
+      <div class="card empty" data-paid hidden>
+        <Icon name="gift" size={36} />
+        <h1>Thank you — your order is confirmed</h1>
+        <p>Order reference <strong data-ref></strong>. A receipt from PayPal is on its way to <strong data-email></strong>.</p>
+        <p>Your gift set will be delivered in {STORE.delivery.time}. Questions? Email <a href={`mailto:${STORE.email}`}>{STORE.email}</a>.</p>
+        <a class="btn btn--ghost" href={path("/")}>Back to the shop</a>
+      </div>
+      <div class="card empty" data-none>
+        <h1>No recent order found</h1>
+        <p>If you've just paid and don't see a confirmation, please check your email or contact <a href={`mailto:${STORE.email}`}>{STORE.email}</a>.</p>
+        <a class="btn btn--primary" href={path("/")}>Back to the shop</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { setQty } from "../scripts/cart";
+  let order: { orderId: string; email: string } | null = null;
+  try { order = JSON.parse(sessionStorage.getItem("rg-order") ?? "null"); } catch { order = null; }
+  if (order?.orderId) {
+    document.querySelector<HTMLElement>("[data-paid]")!.hidden = false;
+    document.querySelector<HTMLElement>("[data-none]")!.hidden = true;
+    document.querySelector("[data-ref]")!.textContent = order.orderId;
+    document.querySelector("[data-email]")!.textContent = order.email;
+    setQty(0);
+  }
+</script>

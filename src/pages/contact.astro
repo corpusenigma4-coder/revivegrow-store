@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { STORE } from "../config/store";
+import { path } from "../lib/path";
+---
+<Base title="Contact us | REVIVE GROW UK" description={`Questions about the Christmas Wellness Gift Set? Email ${STORE.email}.`}>
+  <div class="container narrow">
+    <header class="page-hero">
+      <h1>Contact us</h1>
+      <p>Questions about the gift set, your order or a return? We're happy to help.</p>
+    </header>
+    <div class="prose">
+      <p class="contact-card">
+        <Icon name="mail" size={26} />
+        <span><strong>Email</strong><br /><a href={`mailto:${STORE.email}`}>{STORE.email}</a></span>
+      </p>
+      <p>Please include your order reference if you have one. Useful pages: <a href={path("/shipping/")}>Shipping</a>, <a href={path("/returns/")}>Returns &amp; Refunds</a>, <a href={path("/privacy/")}>Privacy</a>.</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .contact-card { display: flex; gap: 14px; align-items: flex-start; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 18px; overflow-wrap: anywhere; }
+  .contact-card :global(svg) { color: var(--burgundy); flex: none; }
+</style>

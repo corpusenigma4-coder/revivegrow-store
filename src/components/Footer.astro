@@ -1,68 +1,35 @@
 ---
-import { Image } from "astro:assets";
-import logo from "../assets/img/logo.webp";
-import { TIENDA, enlaceWhatsApp, MENSAJE_CONSULTA } from "../config/tienda";
-import { CATALOGO, type ProductoVenta } from "../config/catalogo";
-import { ruta } from "../lib/ruta";
-interface Props { producto?: ProductoVenta }
-const { producto } = Astro.props;
-const fichas = producto ? [producto.ficha] : Object.values(CATALOGO).map((p) => p.ficha);
-const mensaje = producto?.mensajeConsulta ?? MENSAJE_CONSULTA;
-const e = TIENDA.empresa;
-const anio = new Date().getFullYear();
+import Logo from "./Logo.astro";
+import { STORE } from "../config/store";
+import { path } from "../lib/path";
+const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
-      <div class="stack">
-        <span class="footer__logo"><Image src={logo} alt="REVIVE GROW" height={30} widths={[125, 250]} sizes="125px" /></span>
-        <p>Tienda en línea en Ecuador. Pedidos con pago contra entrega y atención por WhatsApp.</p>
-        <p>
-          <a href={enlaceWhatsApp(mensaje)} target="_blank" rel="noopener">WhatsApp {TIENDA.whatsapp.visible}</a>
-          {e.horarioAtencion && <><br />{e.horarioAtencion}</>}
-        </p>
+      <div class="footer__brand">
+        <Logo />
+        <p>The Christmas Wellness Gift Set — warmth, comfort and something sweet, in one thoughtful gift.</p>
       </div>
-      <nav aria-labelledby="pie-info">
-        <h2 id="pie-info">Información</h2>
+      <nav aria-label="Customer care">
+        <h2>Customer care</h2>
         <ul>
-          <li><a href={ruta("/envios/")}>Envíos y entregas</a></li>
-          <li><a href={ruta("/devoluciones/")}>Cambios y devoluciones</a></li>
-          <li><a href={ruta("/terminos/")}>Términos y condiciones</a></li>
-          <li><a href={ruta("/privacidad/")}>Política de privacidad</a></li>
-          <li><a href={ruta("/contacto/")}>Contacto</a></li>
+          <li><a href={path("/contact/")}>Contact us</a></li>
+          <li><a href={`mailto:${STORE.email}`}>{STORE.email}</a></li>
+          <li><a href={path("/shipping/")}>Shipping Policy</a></li>
+          <li><a href={path("/returns/")}>Returns &amp; Refunds</a></li>
         </ul>
       </nav>
-      <div>
-        <h2>Vendedor</h2>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
         <ul>
-          <li>{e.razonSocial ?? <span>REVIVE GROW</span>}</li>
-          {e.ruc && <li>RUC {e.ruc}</li>}
-          {e.domicilio && <li>{e.domicilio}</li>}
-          {fichas.map((f) => <li>{fichas.length > 1 ? `${f.nombre} — marca` : "Marca del producto"}: {f.marca}{f.fabricante && ` · Fabricante: ${f.fabricante}`}</li>)}
-          {TIENDA.sanitario.notificacionSanitaria && <li>Notificación Sanitaria: {TIENDA.sanitario.notificacionSanitaria}</li>}
+          <li><a href={path("/terms/")}>Terms &amp; Conditions</a></li>
+          <li><a href={path("/privacy/")}>Privacy Policy</a></li>
+          <li><a href={path("/cookies/")}>Cookie Policy</a></li>
+          <li><button type="button" data-cookie-settings>Cookie settings</button></li>
         </ul>
-      </div>
+      </nav>
     </div>
-    <div class="footer__legal">
-      {(!producto || producto.id === "testo-gh") && (
-        <p>
-          {producto ? `${producto.ficha.nombre} es un suplemento alimenticio para adultos. No es un medicamento y no está destinado` : "TESTO-GH es un suplemento alimenticio para adultos. No es un medicamento y no está destinado"} a diagnosticar, tratar, curar ni prevenir
-          enfermedades. No reemplaza una alimentación variada y equilibrada ni un estilo de vida saludable. Consulta a tu médico si tomas
-          medicamentos o tienes alguna condición de salud.
-        </p>
-      )}
-      {(!producto || producto.id === "cinturon") && (
-        <p>
-          El cinturón térmico con masaje es un accesorio de confort de uso personal. No es un dispositivo médico y no está destinado a
-          diagnosticar, tratar, curar ni prevenir enfermedades. Úsalo según su manual y sus precauciones.
-        </p>
-      )}
-      {producto?.id === "cinturon" ? (
-        <p>REVIVE GROW vende este producto bajo su marca REVIVEGROW; no es su fabricante.</p>
-      ) : (
-        <p>REVIVE GROW comercializa {producto ? "este producto" : "estos productos"}; no es su fabricante ni el titular de la marca. Las marcas y etiquetas del producto pertenecen a sus titulares.</p>
-      )}
-      <p>© {anio} REVIVE GROW · Ecuador</p>
-    </div>
+    <p class="footer__bottom">© {year} {STORE.brand}. Delivering to the {STORE.delivery.area}.</p>
   </div>
 </footer>

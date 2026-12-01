@@ -1,0 +1,92 @@
+---
+import { getImage } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import "../styles/shop.css";
+import { STORE, formatGBP } from "../config/store";
+import { PRODUCT } from "../config/product";
+import { path } from "../lib/path";
+import giftSet from "../assets/img/gift-set.jpg";
+
+const thumb = await getImage({ src: giftSet, width: 176, height: 176, format: "webp", quality: 75 });
+const delivery = STORE.delivery.costPence === null ? "To be confirmed" : STORE.delivery.costPence === 0 ? "Free" : formatGBP(STORE.delivery.costPence);
+---
+<Base title="Your basket | REVIVE GROW UK" description="Review your basket." noindex>
+  <section class="shop">
+    <div class="container">
+      <h1>Your basket</h1>
+      <ol class="steps" aria-label="Checkout progress">
+        <li aria-current="step">Basket</li><li>Details</li><li>Payment</li><li>Confirmation</li>
+      </ol>
+
+      <div class="card empty" data-when-empty hidden>
+        <Icon name="basket" size={34} />
+        <h2>Your basket is empty</h2>
+        <p>The Christmas Wellness Gift Set is waiting for you.</p>
+        <a class="btn btn--primary" href={path("/")}>View the gift set</a>
+      </div>
+
+      <div class="shop__grid" data-when-full hidden>
+        <div>
+          <div class="card">
+            <div class="line">
+              <img src={thumb.src} alt="" width="88" height="88" />
+              <div>
+                <p class="line__name">{PRODUCT.name}</p>
+                <p class="line__meta">Belt &amp; controller · {PRODUCT.patches.count} heating patches · chocolate box</p>
+                <p class="line__meta">{formatGBP(PRODUCT.pricePence)} each</p>
+                <div class="line__controls">
+                  <div class="qty" role="group" aria-label="Quantity">
+                    <button type="button" data-step="-1" aria-label="Decrease quantity"><Icon name="minus" size={18} /></button>
+                    <output data-qty aria-live="polite">1</output>
+                    <button type="button" data-step="1" aria-label="Increase quantity"><Icon name="plus" size={18} /></button>
+                  </div>
+                  <span class="line__price" data-line-total></span>
+                </div>
+                <button class="remove" type="button" data-remove><Icon name="trash" size={16} /> Remove</button>
+              </div>
+            </div>
+          </div>
+          <a class="back-link" href={path("/")}><Icon name="back" size={18} /> Continue shopping</a>
+        </div>
+
+        <aside class="shop__aside card" aria-labelledby="summary-title">
+          <h2 id="summary-title">Order summary</h2>
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd data-subtotal></dd></div>
+            <div><dt>UK delivery ({STORE.delivery.time})</dt><dd>{delivery}</dd></div>
+          </dl>
+          <div class="aside-actions">
+            <a class="btn btn--primary btn--block" href={path("/checkout/")}>Continue to checkout <Icon name="arrow" size={18} /></a>
+          </div>
+          {!STORE.payments.enabled && <p class="small muted" style="margin-top:12px">Online checkout isn't open just yet — your basket is saved on this device.</p>}
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { getQty, setQty, subtotalPence } from "../scripts/cart";
+  import { STORE, formatGBP } from "../config/store";
+
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  function render() {
+    const q = getQty();
+    $<HTMLElement>("[data-when-empty]").hidden = q > 0;
+    $<HTMLElement>("[data-when-full]").hidden = q === 0;
+    if (!q) return;
+    $<HTMLOutputElement>("[data-qty]").textContent = String(q);
+    $<HTMLElement>("[data-line-total]").textContent = formatGBP(subtotalPence(q));
+    $<HTMLElement>("[data-subtotal]").textContent = formatGBP(subtotalPence(q));
+    document.querySelector<HTMLButtonElement>('[data-step="-1"]')!.disabled = q <= 1;
+    document.querySelector<HTMLButtonElement>('[data-step="1"]')!.disabled = q >= STORE.maxQuantity;
+  }
+  document.querySelectorAll<HTMLButtonElement>("[data-step]").forEach((b) =>
+    b.addEventListener("click", () => setQty(Math.max(1, getQty() + Number(b.dataset.step)))),
+  );
+  $<HTMLButtonElement>("[data-remove]").addEventListener("click", () => setQty(0));
+  document.addEventListener("basket:change", render);
+  window.addEventListener("pageshow", render);
+  render();
+</script>

@@ -1,261 +1,159 @@
 /**
- * Páginas legales (Ecuador). Los datos que faltan se marcan con {{P:descripción}}:
- * se muestran resaltados en la página y `npm run check:launch` los lista como pendientes.
- * Marco de referencia: Ley Orgánica de Defensa del Consumidor (LODC), Ley Orgánica de Protección
- * de Datos Personales (LOPDP, 2021), Ley de Comercio Electrónico, Firmas y Mensajes de Datos,
- * normativa ARCSA de suplementos alimenticios. Revisión por un abogado recomendada antes del lanzamiento.
+ * LEGAL PAGES — professional DRAFTS for review before sales open.
+ * Structure follows GOV.UK guidance on the Consumer Contracts Regulations 2013 and the
+ * Consumer Rights Act 2015, and ICO guidance on UK GDPR and PECR (cookies).
+ * Anything not yet confirmed is rendered as a highlighted "To be confirmed" marker — never invented.
  */
-import { TIENDA } from "../config/tienda.ts";
-import { PRODUCTO, PIXEL_TESTO } from "../config/producto.ts";
-import { FICHA_CINTURON, ESPECIFICACIONES_CINTURON, PIXEL_CINTURON } from "../config/producto-cinturon.ts";
-import { formatoUSD } from "../lib/pedido.ts";
+import { STORE, formatGBP } from "../config/store";
+import { path } from "../lib/path";
 
-/** Dato pendiente: no se muestra al cliente (se ve `alt`, texto neutro); `npm run check:launch` lo lista. */
-const P = (txt: string, alt = "") => `{{P:${txt}|${alt}}}`;
-const v = (valor: string | null | undefined, falta: string, alt = "") => (valor ? valor : P(falta, alt));
+const P = (what: string) => `<span class="pending">To be confirmed: ${what}</span>`;
+const v = (val: string | null | undefined, what: string) => (val ? val : P(what));
+const email = `<a href="mailto:${STORE.email}">${STORE.email}</a>`;
+const L = STORE.legal;
+const trader = v(L.traderName, "seller's full legal name");
+const address = v(L.address, "seller's geographic address");
+const deliveryCost =
+  STORE.delivery.costPence === null ? P("delivery charge") : STORE.delivery.costPence === 0 ? "free" : formatGBP(STORE.delivery.costPence);
+const returnAddress = v(STORE.returns.address, "returns address");
+const returnCost =
+  STORE.returns.returnCostPaidBy === null
+    ? P("who pays the cost of returning goods after a change-of-mind cancellation")
+    : STORE.returns.returnCostPaidBy === "customer"
+      ? "you will need to pay the cost of returning the goods to us"
+      : "we will pay the cost of returning the goods";
+const vat =
+  L.pricesIncludeVat === null ? P("whether prices include VAT") : L.pricesIncludeVat ? "Prices include VAT." : "We are not VAT-registered, so no VAT is charged.";
 
-const e = TIENDA.empresa;
-const vendedor = `${v(e.razonSocial, "nombre o razón social del vendedor según el RUC", "REVIVE GROW")}${e.ruc ? `, con RUC ${e.ruc}` : P("número de RUC")}${e.domicilio ? ` y domicilio en ${e.domicilio}` : P("domicilio")}`;
-const contacto = `WhatsApp ${TIENDA.whatsapp.visible}${e.correo ? ` o correo ${e.correo}` : ""}`;
+export interface LegalPage { slug: string; title: string; intro: string; html: string }
 
-const envio = TIENDA.envio;
-const textoCostoEnvio =
-  envio.costoCentavos === null
-    ? `El costo de envío${P("definir tarifa de envío (src/config/tienda.ts → envio.costoCentavos)")} se informa por WhatsApp antes del despacho, y el pedido solo se despacha cuando el cliente acepta el total final.`
-    : envio.costoCentavos === 0
-      ? "El envío no tiene costo para el cliente."
-      : `El costo de envío es de ${formatoUSD(envio.costoCentavos)}${Object.keys(envio.porProvincia).length ? ", salvo en las provincias con tarifa especial que se indican al hacer el pedido" : ""}. Se muestra en el resumen antes de confirmar.`;
-
-const formasPago = TIENDA.pago.formasAlRecibir?.length
-  ? `Formas de pago aceptadas al recibir: ${TIENDA.pago.formasAlRecibir.join(", ")}.`
-  : `Formas de pago aceptadas al recibir: ${P("confirmar con la empresa de mensajería (efectivo, transferencia, etc.)", "las que te confirmamos por WhatsApp al coordinar la entrega")}.`;
-
-const iva =
-  TIENDA.pago.preciosIncluyenIva === null
-    ? P("confirmar con el contador si los precios incluyen IVA y el tipo de comprobante de venta que se emite")
-    : TIENDA.pago.preciosIncluyenIva
-      ? "Los precios incluyen IVA."
-      : "Los precios no incluyen IVA; el valor del impuesto se detalla en el comprobante.";
-
-export interface Seccion { titulo: string; parrafos: string[]; lista?: string[] }
-export interface PaginaLegal { slug: string; titulo: string; descripcion: string; secciones: Seccion[] }
-
-export const LEGAL: PaginaLegal[] = [
+export const LEGAL: LegalPage[] = [
   {
-    slug: "privacidad",
-    titulo: "Política de privacidad",
-    descripcion: "Cómo REVIVE GROW trata los datos personales de quienes hacen pedidos en revivegrow.store.",
-    secciones: [
-      {
-        titulo: "Responsable del tratamiento",
-        parrafos: [
-          `El responsable del tratamiento de tus datos es ${vendedor}. Puedes contactarnos por ${contacto}.`,
-          "Esta política se rige por la Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP) y su reglamento.",
-        ],
-      },
-      {
-        titulo: "Qué datos recogemos",
-        parrafos: ["Solo los necesarios para gestionar y entregar tu pedido:"],
-        lista: [
-          "Nombre y apellido.",
-          "Número de celular.",
-          "Provincia, ciudad o cantón, dirección y referencia de entrega.",
-          "Paquete elegido, número y fecha del pedido.",
-          "Datos técnicos mínimos para evitar abusos (por ejemplo, un identificador anónimo derivado de la dirección IP, que no permite conocer la IP original).",
-        ],
-      },
-      {
-        titulo: "Para qué los usamos",
-        parrafos: [
-          "Para registrar tu pedido, confirmarlo contigo por WhatsApp o llamada, coordinar la entrega con la empresa de mensajería, cobrar contra entrega y atender cambios, devoluciones o reclamos.",
-          "La base para tratarlos es la ejecución del contrato de compraventa que solicitas y tu consentimiento, que otorgas al marcar la casilla de aceptación. No usamos tus datos para publicidad ni los vendemos.",
-        ],
-      },
-      {
-        titulo: "Con quién los compartimos",
-        parrafos: [
-          `Con la empresa de mensajería que realiza la entrega${envio.courier ? ` (${envio.courier})` : P("nombre de la empresa de mensajería")}, solo con los datos de entrega.`,
-          TIENDA.privacidad.proveedorRecibeDatos === null
-            ? `Con el proveedor del producto, si realiza el despacho por cuenta de la tienda, solo con los datos de entrega.${P("confirmar si NOVA SHOP recibe los datos del cliente para despachar")}`
-            : TIENDA.privacidad.proveedorRecibeDatos
-              ? "Con el proveedor del producto, que realiza el despacho por cuenta de la tienda, solo con los datos de entrega."
-              : "El proveedor del producto no recibe tus datos personales.",
-          "Con proveedores tecnológicos que alojan el sitio y procesan los mensajes: Cloudflare (alojamiento y base de datos de pedidos) y Meta Platforms (WhatsApp). Estos servicios pueden almacenar datos fuera del Ecuador, con las garantías previstas en sus condiciones de servicio.",
-          "Con autoridades, cuando una ley lo exija.",
-        ],
-      },
-      {
-        titulo: "Cuánto tiempo los conservamos",
-        parrafos: [
-          `Conservamos los datos del pedido durante ${v(TIENDA.privacidad.plazoConservacion, "plazo de conservación (por ejemplo, el exigido por la normativa tributaria)", "el tiempo necesario para gestionar el pedido y cumplir las obligaciones legales y tributarias")}. Después se eliminan o anonimizan.`,
-        ],
-      },
-      {
-        titulo: "Tus derechos",
-        parrafos: [
-          `Puedes ejercer tus derechos de acceso, rectificación y actualización, eliminación, oposición, portabilidad y suspensión del tratamiento escribiéndonos por ${contacto}. Responderemos en los plazos que establece la LOPDP. También puedes acudir a la Superintendencia de Protección de Datos Personales.`,
-        ],
-      },
-      {
-        titulo: "Seguridad",
-        parrafos: [
-          "El sitio usa conexión cifrada (HTTPS). Los pedidos se guardan en una base de datos privada a la que no se accede desde la web pública. No solicitamos datos de tarjetas ni bancarios.",
-        ],
-      },
-      {
-        titulo: "Cookies y medición publicitaria",
-        parrafos: [
-          TIENDA.metaPixelId
-            ? "Usamos el píxel de Meta para medir la eficacia de nuestros anuncios (visitas, inicio de pedido y pedidos realizados). No enviamos a Meta tu nombre, celular ni dirección."
-            : PIXEL_CINTURON || PIXEL_TESTO
-            ? "Usamos el píxel de Meta solo en las páginas de nuestros productos, para medir la eficacia de nuestros anuncios (visitas, inicio de pedido y pedidos realizados). No enviamos a Meta tu nombre, celular ni dirección. El resto del sitio no usa cookies publicitarias."
-            : "Actualmente el sitio no usa cookies publicitarias ni herramientas de seguimiento de terceros. Si en el futuro activamos el píxel de Meta para medir nuestros anuncios, lo indicaremos en esta sección.",
-        ],
-      },
-      {
-        titulo: "Menores de edad",
-        parrafos: ["Este sitio y el producto están dirigidos a adultos. No recogemos a sabiendas datos de menores de edad."],
-      },
-    ],
+    slug: "shipping",
+    title: "Shipping Policy",
+    intro: "How and when your Christmas Wellness Gift Set reaches you.",
+    html: `
+<h2>Where we deliver</h2>
+<p>We deliver to addresses in the ${STORE.delivery.area}.</p>
+<h2>Delivery time</h2>
+<p>Orders are delivered in <strong>${STORE.delivery.time}</strong>. Working days are Monday to Friday, excluding bank holidays.</p>
+<p>Carrier: ${v(STORE.delivery.carrier, "delivery carrier")}. Tracking: ${v(STORE.delivery.tracking, "whether tracking is provided and how")}.</p>
+<h2>Delivery charge</h2>
+<p>Delivery charge: ${deliveryCost}. The total price, including any delivery charge, is always shown clearly before you pay.</p>
+<h2>If your order is late or doesn't arrive</h2>
+<p>If your order hasn't arrived within the time above, please email ${email}. Under the Consumer Rights Act 2015 the goods remain our responsibility until they are delivered to you, or to someone you've nominated to receive them.</p>
+<h2>Damaged or incorrect items</h2>
+<p>If anything arrives damaged, faulty or not as described, please contact us at ${email} with your order reference and, if possible, a photo. See our <a href="${path("/returns/")}">Returns &amp; Refunds Policy</a> for your rights.</p>`,
   },
   {
-    slug: "terminos",
-    titulo: "Términos y condiciones",
-    descripcion: "Condiciones de venta de REVIVE GROW en Ecuador con pago contra entrega.",
-    secciones: [
-      {
-        titulo: "Quién vende",
-        parrafos: [
-          `La tienda ${TIENDA.dominio} es operada por ${vendedor}. REVIVE GROW comercializa los productos ${PRODUCTO.nombreCompleto}, de la marca ${PRODUCTO.marca} ${PRODUCTO.fabricante ? ` (fabricante: ${PRODUCTO.fabricante})` : P("fabricante o titular según la etiqueta posterior y la Notificación Sanitaria")}, y el ${FICHA_CINTURON.nombre} modelo ${FICHA_CINTURON.modelo}, que vende bajo su marca REVIVEGROW${P("razón social del proveedor del cinturón")}. REVIVE GROW no es el fabricante de estos productos.`,
-        ],
-      },
-      {
-        titulo: "Productos",
-        parrafos: [
-          `${PRODUCTO.tipo} (Multi Vitamin For Men, según el envase). Frasco de ${PRODUCTO.capsulasPorFrasco} cápsulas. Composición por porción de 2 cápsulas: ${PRODUCTO.activos.map((a) => `${a.nombre} ${a.cantidad}`).join(", ")}. ${TIENDA.sanitario.notificacionSanitaria ? `Notificación Sanitaria: ${TIENDA.sanitario.notificacionSanitaria}.` : P("número de Notificación Sanitaria ARCSA verificado")}`,
-          `${FICHA_CINTURON.nombreCompleto}: ${ESPECIFICACIONES_CINTURON.filter(([k]) => ["Tipo", "Zona de colocación", "Alimentación", "Largo", "Alto"].includes(k)).map(([k, x]) => `${k.toLowerCase()}: ${x}`).join("; ")}. Es un accesorio de confort; no es un dispositivo médico. Úsalo según su manual y las precauciones publicadas.`,
-          "TESTO-GH es un suplemento alimenticio: no es un medicamento y no sustituye una alimentación variada ni un tratamiento médico. Lee la etiqueta, las advertencias y el modo de uso antes de consumirlo.",
-        ],
-      },
-      {
-        titulo: "Precios",
-        parrafos: [
-          "Los precios están expresados en dólares de los Estados Unidos (USD) y son los publicados en el sitio al momento del pedido. El ahorro de los paquetes de 2 unidades se calcula frente a la compra de 2 unidades individuales al precio publicado.",
-          iva,
-          `${PRODUCTO.nombre}: ${textoCostoEnvio}`,
-          `${FICHA_CINTURON.nombre}: el envío es gratis.`,
-        ],
-      },
-      {
-        titulo: "Cómo se forma el pedido",
-        parrafos: [
-          "1) Eliges el paquete y completas tus datos de entrega. 2) Revisas el resumen y envías el pedido. 3) Te contactamos por WhatsApp o llamada para confirmar el pedido, el costo de envío y el total. 4) La compra se perfecciona cuando confirmas el total final. Puedes cancelar sin costo antes del despacho.",
-          "Podemos rechazar o cancelar pedidos con datos incompletos o falsos, sin cobertura de entrega o cuando no haya unidades disponibles; en ese caso te avisaremos.",
-        ],
-      },
-      {
-        titulo: "Pago contra entrega",
-        parrafos: [
-          "No se realizan pagos anticipados ni se solicitan datos de tarjeta o bancarios en el sitio. Pagas el total confirmado al recibir el producto.",
-          formasPago,
-          "Antes de pagar puedes verificar que el paquete corresponde a tu pedido y que el sello de seguridad del frasco está intacto.",
-        ],
-      },
-      {
-        titulo: "Disponibilidad",
-        parrafos: [
-          "Las unidades son limitadas y las ofertas están sujetas a disponibilidad. Si un producto se agota después de tu pedido, te lo informaremos y no se realizará ningún cobro.",
-        ],
-      },
-      {
-        titulo: "Cambios, devoluciones y reclamos",
-        parrafos: ["Consulta la página de cambios y devoluciones. Los reclamos se atienden por WhatsApp y conforme a la Ley Orgánica de Defensa del Consumidor."],
-      },
-      {
-        titulo: "Uso del producto",
-        parrafos: [
-          `Modo de uso: ${v(PRODUCTO.modoDeUso, "modo de uso literal de la etiqueta")} No superar la dosis recomendada. No apto para mujeres embarazadas o en período de lactancia ni para niños. Si tomas algún medicamento, consulta a tu médico antes de consumirlo.`,
-          "No garantizamos resultados específicos: la respuesta a un suplemento varía de una persona a otra.",
-        ],
-      },
-      {
-        titulo: "Ley aplicable",
-        parrafos: [
-          "Estos términos se rigen por las leyes de la República del Ecuador, en particular la Ley Orgánica de Defensa del Consumidor y la Ley de Comercio Electrónico, Firmas Electrónicas y Mensajes de Datos.",
-        ],
-      },
-    ],
+    slug: "returns",
+    title: "Returns & Refunds Policy",
+    intro: "Your right to change your mind, and what happens if something isn't right.",
+    html: `
+<h2>Changing your mind — 14-day right to cancel</h2>
+<p>Because you buy from us online, you have the right to cancel your order within <strong>14 days</strong> without giving a reason, under the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013. The cancellation period ends 14 days after the day you (or someone you nominate) receive the goods.</p>
+<h3>How to cancel</h3>
+<p>Tell us clearly that you wish to cancel — for example by email to ${email} — including your name, order reference and delivery address. You may use the <a href="#cancellation-form">model cancellation form</a> below, but you don't have to.</p>
+<h3>Sending the goods back</h3>
+<p>Please send the goods back without undue delay and no later than 14 days after telling us you're cancelling, to: ${returnAddress}. If you cancel because you've changed your mind, ${returnCost}.</p>
+<h3>Your refund</h3>
+<p>We will refund the price you paid, including the standard delivery charge, within 14 days of receiving the goods back or of you providing evidence that you've sent them back, whichever is earlier. We'll refund using the same payment method you used.</p>
+<p>You may handle the goods as you would in a shop to check them. If they have been handled beyond what's necessary to establish their nature, characteristics and functioning, we may reduce the refund to reflect any loss in value.</p>
+<p>${P("whether any statutory exception applies to individual items (for example, sealed items that are unsealed after delivery and cannot be returned for health protection or hygiene reasons). No exception is applied until confirmed, and any that applies will be clearly stated before you buy.")}</p>
+
+<h2>Faulty or not as described</h2>
+<p>Under the Consumer Rights Act 2015, goods must be of satisfactory quality, fit for purpose and as described. If they aren't:</p>
+<ul>
+<li>within 30 days of delivery you can reject the goods and get a full refund;</li>
+<li>after 30 days, you can ask for a repair or replacement, and if that doesn't work, a refund or price reduction;</li>
+<li>we cover the cost of returning faulty goods.</li>
+</ul>
+<p>These rights are in addition to, and don't affect, your right to cancel above. To report a problem, email ${email}.</p>
+
+<h2 id="cancellation-form">Model cancellation form</h2>
+<p>Complete and return this form only if you wish to cancel. You can copy it into an email to ${email}.</p>
+<div class="notice">
+To: ${trader}, ${address}, ${STORE.email}<br/>
+I/We hereby give notice that I/We cancel my/our contract of sale of the following goods: ______<br/>
+Ordered on / received on: ______<br/>
+Name of consumer(s): ______<br/>
+Address of consumer(s): ______<br/>
+Signature of consumer(s) (only if this form is notified on paper): ______<br/>
+Date: ______
+</div>`,
   },
   {
-    slug: "envios",
-    titulo: "Envíos y entregas",
-    descripcion: "Cobertura, costos y plazos de entrega de REVIVE GROW con pago contra entrega en Ecuador.",
-    secciones: [
-      {
-        titulo: "Cobertura",
-        parrafos: [
-          envio.sinCobertura.length
-            ? `Entregamos con pago contra entrega en el Ecuador continental, excepto en: ${envio.sinCobertura.join(", ")}. ${P("confirmar cobertura exacta con la empresa de mensajería")}`
-            : `Entregamos con pago contra entrega en las ciudades atendidas por nuestra empresa de mensajería.${P("confirmar provincias y ciudades atendidas por la empresa de mensajería")} Si tu localidad no tiene cobertura, te avisaremos por WhatsApp antes de despachar.`,
-        ],
-      },
-      { titulo: "Costo de envío", parrafos: [`${PRODUCTO.nombre}: ${textoCostoEnvio}`, `${FICHA_CINTURON.nombre}: envío totalmente gratis.`] },
-      {
-        titulo: "Plazos",
-        parrafos: [
-          envio.plazo
-            ? `Plazo estimado de entrega: ${envio.plazo}, contados desde la confirmación del pedido. Es un plazo estimado y puede variar por causas ajenas a la tienda.`
-            : `El plazo estimado de entrega te lo confirmamos por WhatsApp según tu ciudad.${P("plazo según la empresa de mensajería")}`,
-        ],
-      },
-      {
-        titulo: "Empresa de mensajería",
-        parrafos: [`Las entregas las realiza ${v(envio.courier, "nombre de la empresa de mensajería", "nuestra empresa de mensajería")}.`],
-      },
-      {
-        titulo: "Al recibir",
-        parrafos: [
-          "Verifica que el paquete esté cerrado y que el sello de seguridad del frasco esté intacto. Si el sello está roto o falta, no lo consumas y escríbenos por WhatsApp.",
-          `Si no se logra la entrega, te contactamos por WhatsApp para coordinar un nuevo intento.${P("número de intentos de entrega y qué ocurre si el cliente no está")}`,
-        ],
-      },
-    ],
+    slug: "privacy",
+    title: "Privacy Policy",
+    intro: "What personal information we collect, why, and your rights under UK data protection law.",
+    html: `
+<h2>Who we are</h2>
+<p>The controller of your personal data is ${trader}, ${address}, trading as ${STORE.brand}. Contact: ${email}.</p>
+<h2>What we collect and why</h2>
+<ul>
+<li><strong>Order details</strong> — your name, email address and delivery address, to take payment, deliver your order and send you order updates. Lawful basis: performance of a contract.</li>
+<li><strong>Payment</strong> — payments are handled by PayPal. We receive confirmation of payment and the details needed to fulfil your order; we never see or store your card details. PayPal processes your data under its own privacy statement.</li>
+<li><strong>Customer service</strong> — what you send us by email, to answer you. Lawful basis: our legitimate interest in helping customers.</li>
+<li><strong>Advertising measurement</strong> — only if you accept optional cookies, the Meta Pixel records visits and actions on this site (such as viewing the product or adding it to the basket) to measure and improve our ads on Facebook and Instagram. Lawful basis: your consent, which you can withdraw at any time via “Cookie settings” in the footer.</li>
+<li><strong>Your basket</strong> is saved in your own browser so it's still there when you come back. It isn't sent to us.</li>
+</ul>
+<h2>Who we share it with</h2>
+<p>Only with those who help us run the shop: PayPal (payments), our delivery partner ${v(STORE.delivery.carrier, "carrier name")}, our fulfilment partner ${P("fulfilment partner")}, our email provider, and — only with your consent — Meta Platforms. We don't sell your personal data.</p>
+<h2>International transfers</h2>
+<p>Some providers (such as Meta and PayPal) may process data outside the UK. Where they do, they rely on safeguards recognised under UK data protection law. ${P("list of transfers and safeguards")}</p>
+<h2>How long we keep it</h2>
+<p>We keep order records for as long as needed for accounting and legal purposes (normally six years), then delete them. Customer-service emails are kept for ${P("retention period for emails")}.</p>
+<h2>Your rights</h2>
+<p>You have the right to access your personal data, to have it corrected or erased, to restrict or object to its use, to data portability, and to withdraw consent at any time. To use any of these rights, email ${email}. We'll respond within one month.</p>
+<h2>Complaints</h2>
+<p>If you're unhappy with how we've handled your data, please contact us first so we can put it right. You also have the right to complain to the Information Commissioner's Office (ICO): <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk/make-a-complaint</a>.</p>`,
   },
   {
-    slug: "devoluciones",
-    titulo: "Cambios y devoluciones",
-    descripcion: "Derecho de devolución y cambios de REVIVE GROW conforme a la Ley Orgánica de Defensa del Consumidor.",
-    secciones: [
-      {
-        titulo: "Derecho de devolución",
-        parrafos: [
-          `Por tratarse de una venta a distancia (internet, WhatsApp o teléfono), tienes derecho a devolver el producto dentro del plazo que establece el artículo 45 de la Ley Orgánica de Defensa del Consumidor, contado desde que lo recibes, siempre que el producto no haya sido utilizado ni deteriorado. ${P("verificar con un abogado el plazo vigente del art. 45 LODC (el texto consultado indica tres días)")}`,
-          "Por tratarse de un producto de consumo, para devolverlo el frasco debe estar cerrado y con el sello de seguridad intacto.",
-        ],
-      },
-      {
-        titulo: "Producto defectuoso, equivocado o con sello roto",
-        parrafos: [
-          "Si recibes un producto distinto al pedido, dañado, con el sello de seguridad roto o vencido, escríbenos por WhatsApp con una foto del producto y del lote. Lo cambiaremos o te devolveremos el dinero, sin costo para ti.",
-        ],
-      },
-      {
-        titulo: "Cómo solicitarlo",
-        parrafos: [
-          `Escríbenos por WhatsApp al ${TIENDA.whatsapp.visible} indicando tu número de pedido. Te indicaremos cómo hacernos llegar el producto.`,
-          `Costo del envío de la devolución por arrepentimiento: ${v(TIENDA.devoluciones.costoEnvioDevolucion, "quién asume el costo del envío de la devolución", "te lo indicamos por WhatsApp al gestionar tu solicitud")}.`,
-          `Reembolso: ${v(TIENDA.devoluciones.formaReembolso, "forma y plazo del reembolso", "por el medio que acordemos contigo por WhatsApp")}.`,
-        ],
-      },
-    ],
+    slug: "terms",
+    title: "Terms & Conditions",
+    intro: "The terms on which we sell the Christmas Wellness Gift Set to consumers in the UK.",
+    html: `
+<h2>About us</h2>
+<p>This website is operated by ${trader}, trading as ${STORE.brand}. Address: ${address}. Email: ${email}.${L.companyNumber ? ` Company number: ${L.companyNumber}.` : ""}${L.vatNumber ? ` VAT number: ${L.vatNumber}.` : ""}</p>
+<h2>The product</h2>
+<p>The Christmas Wellness Gift Set contains one heating &amp; massage belt, one controller, one box of 5 single-use heating patches and one heart-shaped chocolate gift box. Product images are for illustration; the packaging may vary slightly. Please read the instructions supplied with each item before use.</p>
+<h2>Price and payment</h2>
+<p>The price is shown in pounds sterling (£). ${vat} Any delivery charge is shown before you pay. Payment is taken through PayPal (including card payments through PayPal where available) when you place your order.</p>
+<h2>How the contract is formed</h2>
+<p>When you place an order and payment is confirmed, we'll send you an order confirmation by email. The contract between us is formed when we send that confirmation. If we can't accept your order (for example because the item is out of stock), we'll tell you and you won't be charged, or you'll be refunded in full.</p>
+<h2>Delivery</h2>
+<p>We deliver within the ${STORE.delivery.area} in ${STORE.delivery.time}. See our <a href="${path("/shipping/")}">Shipping Policy</a>.</p>
+<h2>Your right to cancel</h2>
+<p>You can cancel within 14 days of receiving your goods. See our <a href="${path("/returns/")}">Returns &amp; Refunds Policy</a>, which forms part of these terms.</p>
+<h2>Faulty goods</h2>
+<p>We're under a legal duty to supply goods that are of satisfactory quality, fit for purpose and as described. Your legal rights under the Consumer Rights Act 2015 are not affected by these terms. For advice about your rights, contact Citizens Advice.</p>
+<h2>Our responsibility to you</h2>
+<p>If we fail to comply with these terms, we're responsible for loss or damage you suffer that is a foreseeable result of our breach. We don't exclude or limit our liability where it would be unlawful to do so, including for death or personal injury caused by our negligence, or for fraud.</p>
+<h2>Complaints</h2>
+<p>If you have a problem, please email ${email}. We aim to reply within ${P("response time")}.</p>
+<h2>Law</h2>
+<p>These terms are governed by the law of England and Wales. If you live in Scotland or Northern Ireland, you can also bring proceedings in your local courts.</p>`,
+  },
+  {
+    slug: "cookies",
+    title: "Cookie Policy",
+    intro: "Which cookies and similar technologies we use, and how you choose.",
+    html: `
+<h2>Your choice</h2>
+<p>When you first visit, we ask whether you accept optional advertising cookies. They stay switched off unless you choose “Accept”. You can change your mind at any time using “Cookie settings” in the footer.</p>
+<h2>Strictly necessary storage (always on)</h2>
+<ul>
+<li><strong>rg-basket-v1</strong> (your browser's local storage) — remembers what's in your basket. Kept until you empty your basket or clear your browser data.</li>
+<li><strong>rg-consent-v1</strong> (local storage) — remembers your cookie choice so we don't ask on every page.</li>
+</ul>
+<p>These don't track you and aren't shared with anyone.</p>
+<h2>Optional advertising cookies (only with your consent)</h2>
+<ul>
+<li><strong>Meta Pixel</strong> (Meta Platforms Ireland Ltd) — cookies such as <code>_fbp</code> help us measure how our Facebook and Instagram ads perform, for example whether a visit led to someone adding the gift set to their basket. See Meta's privacy policy for how Meta uses this information.</li>
+</ul>
+<h2>Payments</h2>
+<p>When checkout opens, PayPal may set its own cookies inside its payment window, which are needed to process your payment securely and are governed by PayPal's cookie statement.</p>
+<h2>More information</h2>
+<p>Questions? Email ${email}. See also our <a href="${path("/privacy/")}">Privacy Policy</a>.</p>`,
   },
 ];
-
-/** Todas las marcas de dato pendiente presentes en las páginas legales. */
-export function pendientesLegales(): { pagina: string; texto: string }[] {
-  const out: { pagina: string; texto: string }[] = [];
-  for (const pg of LEGAL)
-    for (const s of pg.secciones)
-      for (const t of [...s.parrafos, ...(s.lista ?? [])]) for (const m of t.matchAll(/\{\{P:(.+?)\|(.*?)\}\}/g)) out.push({ pagina: pg.slug, texto: m[1] });
-  return out;
-}

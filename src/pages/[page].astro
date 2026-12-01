@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { LEGAL, type LegalPage } from "../data/legal";
+
+export function getStaticPaths() {
+  return LEGAL.map((page) => ({ params: { page: page.slug }, props: { page } }));
+}
+const { page } = Astro.props as { page: LegalPage };
+const hasPending = page.html.includes('class="pending"');
+---
+<Base title={`${page.title} | REVIVE GROW UK`} description={page.intro}>
+  <div class="container narrow">
+    <header class="page-hero">
+      <h1>{page.title}</h1>
+      <p>{page.intro}</p>
+      {hasPending && <p class="notice">This policy is being finalised. Details highlighted as “To be confirmed” will be completed before online orders open.</p>}
+    </header>
+    <article class="prose" set:html={page.html} />
+  </div>
+</Base>
