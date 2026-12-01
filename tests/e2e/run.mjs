@@ -92,6 +92,27 @@ try {
     await ctx.close();
   });
 
+  await t("before/after slider follows the finger", async () => {
+    const { ctx, page } = await open();
+    await page.goto(BASE + "/");
+    const ba = page.locator("[data-ba]");
+    await ba.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    const box = await ba.boundingBox();
+    await page.mouse.move(box.x + box.width * 0.5, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.2, box.y + box.height / 2, { steps: 5 });
+    await page.mouse.up();
+    const pos = await ba.evaluate((e) => parseFloat(e.style.getPropertyValue("--pos")));
+    assert.ok(pos > 15 && pos < 25, `pos ${pos}`);
+    await ba.locator("input").focus();
+    await page.keyboard.press("ArrowRight");
+    assert.ok(await ba.evaluate((e) => parseFloat(e.style.getPropertyValue("--pos"))) > pos);
+    assert.equal(await page.locator(".rating").count(), 0, "no stars without real reviews");
+    assert.equal(await page.locator("#reviews").count(), 0);
+    await ctx.close();
+  });
+
   await t("FAQ opens", async () => {
     const { ctx, page } = await open();
     await page.goto(BASE + "/");

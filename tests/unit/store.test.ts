@@ -31,3 +31,14 @@ test("payments stay disabled until configured", () => {
   assert.equal(paymentsReady(), false);
   assert.equal(totals(1).items, 4260);
 });
+
+import { REVIEWS, ratingSummary } from "../../src/data/reviews.ts";
+test("rating is computed from real reviews only (none = no stars)", () => {
+  assert.equal(ratingSummary([]), null);
+  assert.equal(ratingSummary(REVIEWS) === null, REVIEWS.length === 0);
+  const r = ratingSummary([
+    { name: "A", rating: 5, text: "x", date: "2026-12-10", orderRef: "1" },
+    { name: "B", rating: 4, text: "y", date: "2026-12-11", orderRef: "2" },
+  ]);
+  assert.deepEqual(r, { average: 4.5, count: 2 });
+});

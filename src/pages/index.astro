@@ -13,6 +13,12 @@ import giftSet from "../assets/img/gift-set.jpg";
 import belt from "../assets/img/belt-controller.jpg";
 import patches from "../assets/img/patches.jpg";
 import chocolates from "../assets/img/chocolates.jpg";
+import beforeImg from "../assets/img/before.jpg";
+import afterImg from "../assets/img/after.jpg";
+import BeforeAfter from "../components/BeforeAfter.astro";
+import Reviews from "../components/Reviews.astro";
+import { ratingSummary } from "../data/reviews";
+const rating = ratingSummary();
 
 const price = formatGBP(PRODUCT.pricePence);
 const slides = [
@@ -53,6 +59,13 @@ const jsonLd = [{
       <div class="hero__info">
         <p class="eyebrow">REVIVE GROW · Christmas edition</p>
         <h1 id="product-title">{PRODUCT.name}</h1>
+        {rating && (
+          <a class="rating" href="#reviews" aria-label={`Rated ${rating.average.toFixed(1)} out of 5 from ${rating.count} reviews — read reviews`}>
+            <span class="rating__stars" aria-hidden="true">★★★★★</span>
+            <strong>{rating.average.toFixed(1)}</strong>
+            <span class="rating__count">({rating.count} {rating.count === 1 ? "review" : "reviews"})</span>
+          </a>
+        )}
         <p class="hero__tagline">{PRODUCT.tagline}</p>
         <p class="hero__desc">{PRODUCT.description}</p>
         <BuyBox id="buy" />
@@ -78,6 +91,23 @@ const jsonLd = [{
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <!-- Before / after (illustrative) -->
+  <section class="section section--blush" aria-labelledby="ba-title">
+    <div class="container split__grid">
+      <div class="split__media" data-reveal>
+        <BeforeAfter before={beforeImg} after={afterImg}
+          beforeAlt="Illustration: a woman sitting on a cosy chair, holding her tummy and looking uncomfortable"
+          afterAlt="Illustration: the same woman relaxed and smiling, wearing the heating belt, with the patches and chocolate box beside her" />
+      </div>
+      <div class="split__text" data-reveal>
+        <span class="eyebrow">Slide to compare</span>
+        <h2 id="ba-title">From a tough evening to a cosier one.</h2>
+        <p class="lead">Swap the hot-water bottle for soothing warmth and a gentle massage you can wear — with something sweet within reach.</p>
+        <p class="small muted note">Illustrative images. The gift set is designed for warmth and comfort; it is not a medical treatment and experiences vary.</p>
+      </div>
     </div>
   </section>
 
@@ -191,6 +221,8 @@ const jsonLd = [{
     </div>
   </section>
 
+  <Reviews />
+
   <!-- K. FAQ -->
   <section class="section" aria-labelledby="faq-title">
     <div class="container narrow">
@@ -235,6 +267,9 @@ const jsonLd = [{
   .hero { padding: 18px 0 56px; }
   .hero__grid { display: grid; gap: 26px; }
   .hero__info h1 { margin-top: 8px; }
+  .rating { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; min-height: 36px; text-decoration: none; color: var(--charcoal); font-size: 15px; }
+  .rating__stars { color: var(--gold); letter-spacing: 1px; font-size: 17px; }
+  .rating__count { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
   .hero__tagline { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--burgundy); margin-top: 10px; }
   .hero__desc { margin-top: 10px; color: var(--muted); max-width: 46ch; }
   @media (min-width: 960px) {

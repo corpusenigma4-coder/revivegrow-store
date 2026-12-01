@@ -86,8 +86,17 @@ p { margin: 0; }
 /* Top bar + header */
 .topbar { background: var(--charcoal); color: var(--ivory); font-size: 13px; text-align: center; padding: 8px var(--gutter); letter-spacing: 0.02em; }
 .topbar svg { vertical-align: -3px; margin-right: 6px; }
-.header { background: rgb(250 247 242 / 92%); backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
-.header__in { display: flex; align-items: center; justify-content: space-between; min-height: 62px; gap: 12px; }
+.header { background: linear-gradient(100deg, rgb(252 249 243 / 95%), rgb(246 238 228 / 95%)); backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
+.header__in { display: flex; align-items: center; justify-content: space-between; min-height: 66px; gap: 12px; position: relative; }
+.brand { display: inline-flex; align-items: center; min-height: 48px; flex: 0 1 auto; min-width: 0; }
+.brand__logo { height: 40px; width: auto; max-width: 100%; }
+.header__holly { display: none; }
+@media (max-width: 400px) { .brand__logo { height: 34px; } .basket-link__text { display: none; } }
+@media (min-width: 768px) {
+  .header__in { min-height: 78px; }
+  .brand__logo { height: 48px; }
+  .header__holly { display: block; height: 60px; width: auto; margin-left: auto; margin-right: 8px; pointer-events: none; }
+}
 .logo { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--charcoal); }
 .logo__mark { color: var(--burgundy); flex: none; }
 .logo__word { font-family: var(--serif); font-size: 21px; letter-spacing: 0.08em; font-weight: 500; white-space: nowrap; }

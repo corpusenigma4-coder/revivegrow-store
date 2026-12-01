@@ -1,0 +1,56 @@
+---
+/**
+ * Before / after comparison. Drag (finger or mouse) anywhere on the image, or use the keyboard:
+ * a native range input drives the divider, so it is accessible and works on iOS Safari.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Icon from "./Icon.astro";
+interface Props { before: ImageMetadata; after: ImageMetadata; beforeAlt: string; afterAlt: string }
+const { before, after, beforeAlt, afterAlt } = Astro.props;
+---
+<div class="ba" data-ba style="--pos: 50%">
+  <Image src={after} alt={afterAlt} widths={[420, 640, 900]} sizes="(min-width: 900px) 460px, 92vw" loading="lazy" quality={80} class="ba__img" />
+  <div class="ba__before" aria-hidden="false">
+    <Image src={before} alt={beforeAlt} widths={[420, 640, 900]} sizes="(min-width: 900px) 460px, 92vw" loading="lazy" quality={80} class="ba__img" />
+  </div>
+  <span class="ba__tag ba__tag--before">Before</span>
+  <span class="ba__tag ba__tag--after">After</span>
+  <div class="ba__line" aria-hidden="true"><span class="ba__knob"><Icon name="back" size={16} /><Icon name="arrow" size={16} /></span></div>
+  <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-label="Slide to compare before and after" />
+</div>
+
+<style>
+  .ba { position: relative; aspect-ratio: 3 / 4; width: 100%; max-width: 460px; margin-inline: auto; border-radius: var(--radius-lg); overflow: hidden;
+    box-shadow: var(--shadow); background: var(--ivory-deep); user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+  .ba :global(.ba__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .ba__before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .ba__line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--white); box-shadow: 0 0 10px rgb(0 0 0 / 25%); pointer-events: none; }
+  .ba__knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%;
+    background: var(--white); color: var(--burgundy); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgb(0 0 0 / 22%); }
+  .ba__knob :global(svg) { margin: 0 -3px; }
+  .ba__tag { position: absolute; top: 14px; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: .02em; pointer-events: none;
+    background: rgb(57 48 50 / 72%); color: var(--white); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .ba__tag--before { left: 14px; } .ba__tag--after { right: 14px; background: rgb(121 62 77 / 85%); }
+  /* Invisible range covering the image: drag anywhere. */
+  .ba__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
+  .ba__range::-webkit-slider-thumb { -webkit-appearance: none; width: 48px; height: 100%; }
+  .ba__range::-moz-range-thumb { width: 48px; height: 100%; border: 0; }
+  .ba:has(.ba__range:focus-visible) .ba__knob { outline: 3px solid var(--burgundy); outline-offset: 2px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-ba]").forEach((el) => {
+    const range = el.querySelector<HTMLInputElement>(".ba__range")!;
+    const set = (v: number) => { const c = Math.min(100, Math.max(0, v)); el.style.setProperty("--pos", `${c}%`); range.value = String(c); };
+    // Follow the finger/mouse exactly (a range input otherwise maps positions relative to its thumb).
+    let dragging = false;
+    range.addEventListener("input", () => { if (!dragging) set(Number(range.value)); else fromLast(); });
+    let lastX = 0;
+    const fromEvent = (x: number) => { lastX = x; const r = el.getBoundingClientRect(); set(((x - r.left) / r.width) * 100); };
+    const fromLast = () => fromEvent(lastX);
+    el.addEventListener("pointerdown", (e) => { dragging = true; fromEvent(e.clientX); });
+    el.addEventListener("pointermove", (e) => { if (dragging) fromEvent(e.clientX); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach((t) => el.addEventListener(t, () => { dragging = false; }));
+  });
+</script>
