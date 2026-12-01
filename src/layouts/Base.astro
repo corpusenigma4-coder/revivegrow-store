@@ -73,7 +73,7 @@ const ogImage = new URL(og.src, origin).href;
     <slot name="after" />
 
     <div class="consent" id="consent" role="region" aria-label="Cookie choices" hidden>
-      <p><strong>Cookies.</strong> We'd like to use optional advertising cookies (Meta Pixel) to measure our ads. They stay off unless you accept. <a href={path("/cookies/")}>Cookie policy</a></p>
+      <p>Optional ad cookies (Meta Pixel) only if you accept. <a href={path("/cookies/")}>Cookie policy</a></p>
       <div class="consent__actions">
         <button class="btn btn--ghost" id="consent-reject" type="button">Reject</button>
         <button class="btn btn--primary" id="consent-accept" type="button">Accept</button>
