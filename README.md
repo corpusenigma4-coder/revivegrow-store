@@ -5,8 +5,8 @@ Single-product shop for the UK, in British English and GBP, published at **https
 > **Status: product showcase.** Basket works; **payments are switched off** (checkout shows
 > "Checkout is not yet available."). Run `npm run pending` to see the data still needed before sales open.
 
-The previous Ecuador landings (TESTO-GH, thermal belt) were replaced. They are preserved in the
-git tag `archive/ecuador-stores-2026-12-01`.
+The previous Ecuador landings (TESTO-GH, thermal belt) were replaced. They remain in the git history:
+restore them with `git checkout 0c9f47b` (last commit before the UK store).
 
 ## Run it
 ```bash
