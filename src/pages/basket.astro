@@ -55,10 +55,12 @@ const delivery = deliveryCostLabel();
           <dl class="totals">
             <div><dt>Subtotal</dt><dd data-subtotal></dd></div>
             <div><dt>UK delivery ({STORE.delivery.time})</dt><dd data-free={deliveryIsFree() ? "" : undefined}>{delivery}</dd></div>
+            <div class="totals__grand"><dt>Total</dt><dd data-total></dd></div>
           </dl>
           <div class="aside-actions">
             <a class="btn btn--primary btn--block" href={path("/checkout/")}>Continue to checkout <Icon name="arrow" size={18} /></a>
           </div>
+          <p class="pay-secure pay-secure--compact"><Icon name="lock" size={16} /> Secure payment by PayPal or card. No card details ever reach this site.</p>
           {!STORE.payments.enabled && <p class="small muted" style="margin-top:12px">Online checkout isn't open just yet — your basket is saved on this device.</p>}
         </aside>
       </div>
@@ -79,6 +81,9 @@ const delivery = deliveryCostLabel();
     $<HTMLOutputElement>("[data-qty]").textContent = String(q);
     $<HTMLElement>("[data-line-total]").textContent = formatGBP(subtotalPence(q));
     $<HTMLElement>("[data-subtotal]").textContent = formatGBP(subtotalPence(q));
+    // Delivery is free, so the grand total is the subtotal. Kept explicit so it stays correct
+    // if a delivery charge is ever introduced.
+    $<HTMLElement>("[data-total]").textContent = formatGBP(subtotalPence(q) + (STORE.delivery.costPence ?? 0));
     document.querySelector<HTMLButtonElement>('[data-step="-1"]')!.disabled = q <= 1;
     document.querySelector<HTMLButtonElement>('[data-step="1"]')!.disabled = q >= STORE.maxQuantity;
   }
