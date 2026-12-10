@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { STORE, formatGBP } from "../../src/config/store.ts";
 import { PRODUCT } from "../../src/config/product.ts";
 import { clampQty, eventParams, subtotalPence } from "../../src/scripts/cart.ts";
-import { paymentsReady, totals } from "../../src/scripts/payments.ts";
+import { paymentsReady, totals, captureOutcome, capturedPence } from "../../src/scripts/payments.ts";
 
 test("price is £42.60 in GBP", () => {
   assert.equal(PRODUCT.pricePence, 4260);
@@ -42,6 +42,37 @@ test("the client secret is never part of the shipped config", () => {
 test("free delivery means the customer pays only for the goods", () => {
   assert.deepEqual(totals(1), { items: 4260, delivery: 0, total: 4260 });
   assert.deepEqual(totals(3), { items: 12780, delivery: 0, total: 12780 });
+});
+
+test("a completed capture is treated as paid", () => {
+  assert.deepEqual(captureOutcome("COMPLETED"), { kind: "paid" });
+});
+
+test("we never tell a buyer they were not charged unless PayPal says the payment failed", () => {
+  // Statuses where money may have moved: the buyer must be warned off paying twice.
+  for (const status of ["PENDING", "APPROVED", "SAVED"]) {
+    const out = captureOutcome(status);
+    assert.equal(out.kind, "unresolved", `${status} must not be reported as a clean failure`);
+    assert.ok(!/have not been charged/i.test(out.message), `${status} must not claim the buyer was not charged`);
+    assert.match(out.message, /do not pay twice/i);
+  }
+  // Statuses where PayPal is clear that nothing was taken.
+  for (const status of ["DECLINED", "VOIDED", undefined, null, ""]) {
+    const out = captureOutcome(status);
+    assert.equal(out.kind, "failed");
+    assert.match(out.message, /have not been charged/i);
+  }
+});
+
+test("the amount recorded is the amount PayPal actually captured", () => {
+  const paypalSays = (value: string) => ({ purchase_units: [{ payments: { captures: [{ amount: { value } }] } }] });
+  assert.equal(capturedPence(paypalSays("42.60")), 4260);
+  assert.equal(capturedPence(paypalSays("127.80")), 12780);
+  // Anything unusable falls back to our own total rather than recording a wrong figure.
+  assert.equal(capturedPence(paypalSays("nonsense")), null);
+  assert.equal(capturedPence(paypalSays("0")), null);
+  assert.equal(capturedPence({}), null);
+  assert.equal(capturedPence(null), null);
 });
 
 import { REVIEWS, ratingSummary } from "../../src/data/reviews.ts";

@@ -29,6 +29,33 @@ export interface Customer {
 
 export interface PaidOrder { orderId: string; qty: number; totalPence: number; email: string }
 
+/**
+ * What to do after PayPal reports back on a capture.
+ *
+ * The rule that matters: we only ever tell a customer they have not been charged when PayPal
+ * actually says the payment did not go through. Telling a buyer "you have not been charged"
+ * after a successful capture is the worst possible bug here — they pay twice.
+ */
+export type CaptureOutcome =
+  | { kind: "paid" }
+  | { kind: "unresolved"; message: string }
+  | { kind: "failed"; message: string };
+
+export function captureOutcome(status: string | undefined | null): CaptureOutcome {
+  if (status === "COMPLETED") return { kind: "paid" };
+  // PayPal accepted the payment but has not settled it. Money may well have left the buyer,
+  // so we must not claim otherwise.
+  if (status === "PENDING" || status === "APPROVED" || status === "SAVED") {
+    return {
+      kind: "unresolved",
+      message:
+        "PayPal is still processing your payment. Please check your email for a PayPal receipt before paying again — do not pay twice. If nothing arrives, contact us and we will check it for you.",
+    };
+  }
+  // VOIDED / DECLINED / anything unexpected: no payment was taken.
+  return { kind: "failed", message: "The payment did not go through, so you have not been charged. Please try again." };
+}
+
 export interface MountOptions {
   paypalEl: HTMLElement;
   cardEl: HTMLElement;
@@ -56,6 +83,22 @@ type PayPalNS = {
   Buttons: (o: Record<string, unknown>) => { isEligible: () => boolean; render: (el: HTMLElement) => Promise<void> };
 };
 
+/** The parts of PayPal's capture response we read. Everything is optional: never trust the shape. */
+type CaptureResponse = {
+  id?: string;
+  status?: string;
+  payer?: { email_address?: string };
+  purchase_units?: { payments?: { captures?: { amount?: { value?: string } }[] } }[];
+};
+
+/** Amount actually captured, in pence, or null when PayPal did not report one. */
+export function capturedPence(result: CaptureResponse | null | undefined): number | null {
+  const raw = result?.purchase_units?.[0]?.payments?.captures?.[0]?.amount?.value;
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value <= 0) return null;
+  return Math.round(value * 100);
+}
+
 function loadSdk(): Promise<PayPalNS> {
   const w = window as unknown as { paypal?: PayPalNS };
   if (w.paypal) return Promise.resolve(w.paypal);
@@ -82,6 +125,13 @@ export async function mountPayments(opts: MountOptions): Promise<boolean> {
   if (!paymentsReady()) return false;
   const paypal = await loadSdk();
 
+  /**
+   * Snapshot of what the buyer agreed to pay, taken when the PayPal order is created.
+   * `onApprove` reads this instead of the live form, so a stray edit in another tab (or a form
+   * that somehow becomes invalid mid-payment) can never turn a captured payment into a lost order.
+   */
+  let agreed: { qty: number; customer: Customer } | null = null;
+
   const common = {
     style: { shape: "pill", height: 50, label: "pay" },
     onClick: (_: unknown, actions: { reject: () => void; resolve: () => void }) => {
@@ -89,7 +139,13 @@ export async function mountPayments(opts: MountOptions): Promise<boolean> {
       return actions.resolve();
     },
     createOrder: (_: unknown, actions: { order: { create: (o: unknown) => Promise<string> } }) => {
-      const o = opts.getOrder()!;
+      const o = opts.getOrder();
+      if (!o) {
+        // Reject before PayPal opens, rather than throwing inside its flow and showing its generic error.
+        opts.onError("Please complete your delivery details first.");
+        return Promise.reject(new Error("Delivery details are incomplete"));
+      }
+      agreed = o;
       const t = totals(o.qty);
       const c = o.customer;
       return actions.order.create({
@@ -116,13 +172,33 @@ export async function mountPayments(opts: MountOptions): Promise<boolean> {
         application_context: { shipping_preference: "SET_PROVIDED_ADDRESS", brand_name: STORE.brand, user_action: "PAY_NOW" },
       });
     },
-    onApprove: async (data: { orderID: string }, actions: { order: { capture: () => Promise<{ status: string; id: string }> } }) => {
-      const o = opts.getOrder();
-      const result = await actions.order.capture();
-      if (result.status !== "COMPLETED" || !o) { opts.onError("The payment was not completed. You have not been charged."); return; }
-      opts.onPaid({ orderId: result.id || data.orderID, qty: o.qty, totalPence: totals(o.qty).total, email: o.customer.email });
+    onApprove: async (data: { orderID: string }, actions: { order: { capture: () => Promise<CaptureResponse> } }) => {
+      let result: CaptureResponse | null = null;
+      try {
+        result = await actions.order.capture();
+      } catch {
+        // The capture call itself failed. We genuinely do not know whether money moved,
+        // so we must not guess in either direction.
+        opts.onError(
+          "We could not confirm your payment. Please check your email for a PayPal receipt before trying again — do not pay twice. If you are unsure, contact us and we will check it for you.",
+        );
+        return;
+      }
+
+      const outcome = captureOutcome(result?.status);
+      if (outcome.kind !== "paid") { opts.onError(outcome.message); return; }
+
+      // Paid. From here on, every value falls back to something safe rather than failing the order.
+      const qty = agreed?.qty ?? 1;
+      const totalPence = capturedPence(result) ?? totals(qty).total;
+      opts.onPaid({
+        orderId: result?.id || data.orderID,
+        qty,
+        totalPence,
+        email: agreed?.customer.email || result?.payer?.email_address || "",
+      });
     },
-    onError: () => opts.onError("Something went wrong with the payment. You have not been charged — please try again."),
+    onError: () => opts.onError("Something went wrong before the payment was taken, so you have not been charged. Please try again."),
   };
 
   const pp = paypal.Buttons({ ...common, fundingSource: paypal.FUNDING.PAYPAL });

@@ -62,24 +62,40 @@ const live = STORE.payments.enabled;
                 <span class="error" id="e-postcode" aria-live="polite"></span>
               </div>
             </div>
-            <div class="field">
-              <label for="f-country">Country</label>
-              <select id="f-country" name="country" autocomplete="country">
-                <option value="GB" selected>United Kingdom</option>
-              </select>
-            </div>
+            <p class="field-static">
+              <span>Country</span>
+              <strong>United Kingdom</strong>
+            </p>
           </form>
 
           <section class="card" aria-labelledby="pay-title" id="payment">
             <h2 id="pay-title">Payment</h2>
+            <!-- Kept outside the branch below so the script always finds it, and high enough that an
+                 error is never hidden under the buttons. -->
+            <p class="alert" role="alert" data-alert hidden></p>
             {live ? (
               <>
                 <p class="pay-secure"><Icon name="lock" size={16} /> Secure payment. Your card details go straight to PayPal — this site never sees or stores them.</p>
+
+                <p class="pay-total">
+                  <span>Total to pay</span>
+                  <strong data-total-inline>{formatGBP(PRODUCT.pricePence)}</strong>
+                </p>
+
                 <div class="pay-buttons" id="paypal-button"></div>
                 <div class="pay-or" data-pay-or hidden><span>or pay by card</span></div>
                 <div class="pay-buttons" id="card-button"></div>
                 <p class="pay-note" data-pay-note hidden>No PayPal account needed to pay by card.</p>
                 <div class="pay-status" data-pay-unavailable hidden><strong>Payment is temporarily unavailable.</strong><p>Please try again shortly or email {STORE.email}.</p></div>
+
+                <ul class="assure" aria-label="What you can count on">
+                  <li><Icon name="lock" size={20} /><div><strong>Handled by PayPal</strong><span>We never see your card number.</span></div></li>
+                  <li><Icon name="truck" size={20} /><div><strong>{deliveryIsFree() ? "Free delivery" : "UK delivery"}</strong><span>{STORE.delivery.time}, {STORE.delivery.area}.</span></div></li>
+                  <li><Icon name="doc" size={20} /><div><strong>14 days to change your mind</strong><span>Cancel after delivery — <a href={path("/returns/")}>Returns</a>.</span></div></li>
+                  <li><Icon name="mail" size={20} /><div><strong>A person replies</strong><span><a href={`mailto:${STORE.email}`}>{STORE.email}</a></span></div></li>
+                </ul>
+
+                <p class="pay-next"><Icon name="check" size={16} /> After paying you'll see your order reference, and PayPal emails your receipt straight away.</p>
               </>
             ) : (
               <>
@@ -93,7 +109,6 @@ const live = STORE.payments.enabled;
                 <button class="btn btn--block" type="button" disabled style="margin-top:14px">Checkout is not yet available</button>
               </>
             )}
-            <p class="alert" role="alert" data-alert hidden></p>
           </section>
         </div>
 
@@ -120,7 +135,7 @@ const live = STORE.payments.enabled;
 </Base>
 
 <script>
-  import { getQty, subtotalPence, eventParams } from "../scripts/cart";
+  import { getQty, setQty, subtotalPence, eventParams } from "../scripts/cart";
   import { track } from "../scripts/tracking";
   import { mountPayments, totals, type Customer } from "../scripts/payments";
   import { STORE, formatGBP } from "../config/store";
@@ -135,7 +150,12 @@ const live = STORE.payments.enabled;
     $<HTMLElement>("[data-qty]").textContent = String(q);
     $<HTMLElement>("[data-subtotal]").textContent = formatGBP(subtotalPence(q));
     const t = totals(q);
-    $<HTMLElement>("[data-total]").textContent = STORE.delivery.costPence === null ? `${formatGBP(t.items)} + delivery` : formatGBP(t.total);
+    const totalText = STORE.delivery.costPence === null ? `${formatGBP(t.items)} + delivery` : formatGBP(t.total);
+    $<HTMLElement>("[data-total]").textContent = totalText;
+    // The order summary sits below the payment buttons on a phone, so the amount is repeated
+    // next to the buttons: nobody should have to scroll to check what they are about to pay.
+    const inline = document.querySelector<HTMLElement>("[data-total-inline]");
+    if (inline) inline.textContent = totalText;
     track("InitiateCheckout", eventParams(q));
   }
 
@@ -161,7 +181,16 @@ const live = STORE.payments.enabled;
     }
     return valid;
   }
-  Object.keys(rules).forEach((id) => document.getElementById(id)?.addEventListener("blur", () => check(id)));
+  Object.keys(rules).forEach((id) => {
+    const input = document.getElementById(id);
+    if (!input) return;
+    input.addEventListener("blur", () => check(id));
+    // Once a field is showing an error, clear it as soon as the buyer fixes it. Without this the
+    // red stays on screen until they leave the field again, which reads as "still wrong".
+    input.addEventListener("input", () => {
+      if (input.getAttribute("aria-invalid") === "true") check(id);
+    });
+  });
   $<HTMLInputElement>("#f-postcode").addEventListener("blur", (e) => {
     const i = e.target as HTMLInputElement; const m = i.value.trim().match(POSTCODE);
     if (m) i.value = `${m[1]} ${m[2]}`.toUpperCase();
@@ -188,7 +217,11 @@ const live = STORE.payments.enabled;
         // The only place a Purchase is reported: after PayPal confirms the captured payment.
         track("Purchase", { ...eventParams(o.qty), value: Number((o.totalPence / 100).toFixed(2)), currency: "GBP", order_id: o.orderId });
         try { sessionStorage.setItem("rg-order", JSON.stringify(o)); } catch { /* confirmation page shows a generic message */ }
-        setTimeout(() => { location.href = path("/order-confirmed/"); }, 300);
+        // Empty the basket here, not only on the confirmation page: if the redirect never happens
+        // (closed tab, lost connection) a paid basket must not be left sitting there ready to be paid again.
+        setQty(0);
+        alertBox.hidden = true;
+        location.href = path("/order-confirmed/");
       },
     }).then((mounted) => {
       if (!mounted) return;

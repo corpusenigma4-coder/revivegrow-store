@@ -154,6 +154,23 @@ try {
     assert.equal(await page.locator("[data-total]").innerText(), "£42.60");
     assert.equal(await page.locator(".totals dd[data-free]").innerText(), "Free");
 
+    // On a phone the summary is below the buttons, so the amount must also sit next to them.
+    assert.equal(await page.locator("[data-total-inline]").innerText(), "£42.60");
+
+    // Reassurances are visible without scrolling past the buttons, and only claim what is backed up.
+    const assure = page.locator(".assure");
+    assert.equal(await assure.locator("li").count(), 4);
+    const assureText = await assure.innerText();
+    assert.match(assureText, /Handled by PayPal/);
+    assert.match(assureText, /never see your card number/i);
+    assert.match(assureText, /Free delivery/);
+    assert.match(assureText, /14 days to change your mind/);
+    assert.match(assureText, new RegExp("corpusenigma4@gmail\\.com"));
+
+    // One less thing to fill in: the only country we deliver to is stated, not selected.
+    assert.equal(await page.locator("#f-country").count(), 0, "the single-option country select must be gone");
+    assert.match(await page.locator(".field-static").innerText(), /United Kingdom/);
+
     // The SDK request is intercepted and aborted by the harness, so this asserts what the
     // browser asked PayPal for — never a real call.
     const sdk = fb.find((u) => u.includes("/sdk/js"));
@@ -169,10 +186,29 @@ try {
     await page.fill("#f-postcode", "sw1a1aa");
     await page.locator("#f-postcode").blur();
     assert.equal(await page.inputValue("#f-postcode"), "SW1A 1AA");
+
     await page.fill("#f-email", "nope");
     await page.locator("#f-email").blur();
     assert.match(await page.locator("#e-email").innerText(), /valid email/);
+    // The error must clear while they type the fix, not only after leaving the field again.
+    await page.fill("#f-email", "someone@example.com");
+    assert.equal(await page.locator("#e-email").innerText(), "");
+    assert.equal(await page.locator("#f-email").getAttribute("aria-invalid"), "false");
+
     await page.screenshot({ path: `${OUT}/checkout-390.png`, fullPage: true });
+    await ctx.close();
+  });
+
+  await t("basket: shows the grand total the buyer will actually pay", async () => {
+    const { ctx, page } = await open();
+    await page.goto(BASE + "/");
+    await page.locator("[data-add='form']").click();
+    await page.waitForURL("**/basket/");
+    assert.equal(await page.locator("[data-subtotal]").innerText(), "£42.60");
+    assert.equal(await page.locator(".totals dd[data-free]").innerText(), "Free");
+    assert.equal(await page.locator("[data-total]").innerText(), "£42.60");
+    await page.locator('[data-step="1"]').click();
+    assert.equal(await page.locator("[data-total]").innerText(), "£85.20");
     await ctx.close();
   });
 
