@@ -26,10 +26,22 @@ test("Meta events carry GBP and the value of the quantity", () => {
   assert.equal(p.num_items, 2);
 });
 
-test("payments stay disabled until configured", () => {
-  assert.equal(STORE.payments.enabled, false);
-  assert.equal(paymentsReady(), false);
-  assert.equal(totals(1).items, 4260);
+test("payments are live: switched on, client id present, delivery charge known", () => {
+  assert.equal(STORE.payments.enabled, true);
+  assert.equal(typeof STORE.payments.paypalClientId, "string");
+  assert.ok(STORE.payments.paypalClientId.length > 40, "a real PayPal client id is a long string");
+  assert.notEqual(STORE.delivery.costPence, null, "paymentsReady() requires a known delivery charge");
+  assert.equal(paymentsReady(), true);
+});
+
+test("the client secret is never part of the shipped config", () => {
+  const serialised = JSON.stringify(STORE).toLowerCase();
+  assert.ok(!serialised.includes("secret"), "no secret may be committed: the site is static and public");
+});
+
+test("free delivery means the customer pays only for the goods", () => {
+  assert.deepEqual(totals(1), { items: 4260, delivery: 0, total: 4260 });
+  assert.deepEqual(totals(3), { items: 12780, delivery: 0, total: 12780 });
 });
 
 import { REVIEWS, ratingSummary } from "../../src/data/reviews.ts";

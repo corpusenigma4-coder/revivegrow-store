@@ -1,6 +1,6 @@
 /**
  * Browser tests (Chromium/Playwright) against the production build served by `astro preview`.
- * Covers: price, gallery, viewer, videos (lazy), FAQ, basket, checkout (payments off), cookie consent
+ * Covers: price, gallery, viewer, videos (lazy), FAQ, basket, checkout (PayPal live), cookie consent
  * gating the Meta Pixel, legal pages, no horizontal scroll at 360–1440 px, and screenshots.
  */
 import { spawn, spawnSync } from "node:child_process";
@@ -139,24 +139,39 @@ try {
     await ctx.close();
   });
 
-  await t("checkout: payments disabled, clear message, nothing loaded from PayPal", async () => {
+  await t("checkout: payments on, PayPal requested with the live client id, safe fallback when it cannot load", async () => {
     const { ctx, page, fb } = await open();
     await page.goto(BASE + "/");
     await page.locator("[data-add='form']").click();
     await page.waitForURL("**/basket/");
     await page.goto(BASE + "/checkout/");
-    assert.ok(await page.getByText("Checkout is not yet available.", { exact: true }).isVisible());
-    assert.ok(await page.locator("button:has-text('Checkout is not yet available')").isDisabled());
+
+    // The "not yet available" copy belongs to the switched-off state and must be gone.
+    assert.equal(await page.getByText("Checkout is not yet available.", { exact: true }).count(), 0);
+    assert.ok(await page.locator(".pay-secure").isVisible(), "the secure-payment line must be shown");
+
     // Delivery is confirmed as free, so the total is final — no "+ delivery" placeholder.
     assert.equal(await page.locator("[data-total]").innerText(), "£42.60");
     assert.equal(await page.locator(".totals dd[data-free]").innerText(), "Free");
+
+    // The SDK request is intercepted and aborted by the harness, so this asserts what the
+    // browser asked PayPal for — never a real call.
+    const sdk = fb.find((u) => u.includes("/sdk/js"));
+    assert.ok(sdk, "the PayPal JS SDK must be requested on the checkout page");
+    assert.match(sdk, /client-id=BAAyFEsw/, "the live client id must be the one sent to PayPal");
+    assert.match(sdk, /currency=GBP/);
+    assert.match(sdk, /intent=capture/);
+    assert.ok(!/secret/i.test(sdk), "no secret may ever appear in the SDK URL");
+
+    // With PayPal unreachable the page must say so instead of leaving a dead button.
+    await page.locator("[data-pay-unavailable]").waitFor({ state: "visible", timeout: 10_000 });
+
     await page.fill("#f-postcode", "sw1a1aa");
     await page.locator("#f-postcode").blur();
     assert.equal(await page.inputValue("#f-postcode"), "SW1A 1AA");
     await page.fill("#f-email", "nope");
     await page.locator("#f-email").blur();
     assert.match(await page.locator("#e-email").innerText(), /valid email/);
-    assert.ok(!fb.some((u) => u.includes("paypal")), "PayPal must not load");
     await page.screenshot({ path: `${OUT}/checkout-390.png`, fullPage: true });
     await ctx.close();
   });

@@ -50,10 +50,14 @@ export const STORE = {
    * test in PayPal sandbox first (see src/scripts/payments.ts).
    */
   payments: {
-    enabled: false,
+    enabled: true,
     provider: "paypal" as const,
-    /** Public PayPal REST Client ID (not a secret). */
-    paypalClientId: null as string | null,
+    /**
+     * Public PayPal REST Client ID of the live "REVIVE GROW UK" app (not a secret).
+     * The JS SDK runs in the browser, so this value is served to every visitor by design.
+     * The client secret is NOT here and must never be added: a static site has nowhere to hide it.
+     */
+    paypalClientId: "BAAyFEswVJGKKBob0jmCA-EY0Npz6V5bcygq3nYMD_pWVSyF6pjLEiWJFqAkUuUZFi4d3Fwk-DLxRRRThs" as string | null,
     /** Show the card button rendered by PayPal (Visa etc.), when the PayPal account allows it. */
     cards: true,
   },
