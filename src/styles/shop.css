@@ -56,5 +56,26 @@
 .pay-status p { font-size: 14px; color: var(--muted); margin-top: 4px; }
 .pay-buttons { display: grid; gap: 10px; }
 .pay-buttons:empty { display: none; }
+
+/* Reassurance line above the PayPal buttons. */
+.pay-secure {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin: -4px 0 16px; padding: 11px 13px;
+  border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 10px;
+  background: var(--ivory); color: var(--muted); font-size: 13.5px; line-height: 1.5;
+}
+.pay-secure svg { flex: none; margin-top: 1px; color: var(--burgundy); }
+
+/* "or pay by card" divider, shown only when PayPal renders the card button. */
+.pay-or { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--muted); }
+.pay-or::before, .pay-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.pay-or span { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; white-space: nowrap; }
+.pay-or[hidden] { display: none; }
+
+.pay-note { margin-top: 10px; text-align: center; font-size: 13px; color: var(--muted); }
+.pay-note[hidden] { display: none; }
+
+/* Free delivery reads as a benefit, not as a zero. */
+.totals dd[data-free] { color: #1f7a4d; font-weight: 600; }
 .alert { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #fbeceb; color: #8c2a22; font-size: 14px; }
 .alert[hidden] { display: none; }

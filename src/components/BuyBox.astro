@@ -1,7 +1,7 @@
 ---
 /** Price, delivery, quantity and the main "Add to basket" action. */
 import Icon from "./Icon.astro";
-import { STORE, formatGBP } from "../config/store";
+import { STORE, formatGBP, deliveryPromise } from "../config/store";
 import { PRODUCT } from "../config/product";
 interface Props { id?: string }
 const { id } = Astro.props;
@@ -12,7 +12,7 @@ const { id } = Astro.props;
     <span class="buy__per">per gift set</span>
   </div>
   <ul class="buy__facts">
-    <li><Icon name="truck" size={19} /> UK delivery in {STORE.delivery.time}</li>
+    <li><Icon name="truck" size={19} /> {deliveryPromise()}</li>
     <li><Icon name="gift" size={19} /> Belt &amp; controller · {PRODUCT.patches.count} heating patches · chocolate box</li>
   </ul>
 

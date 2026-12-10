@@ -11,7 +11,7 @@ import logoImg from "../assets/img/logo.png";
 import hollyImg from "../assets/img/holly.png";
 import Icon from "../components/Icon.astro";
 import Footer from "../components/Footer.astro";
-import { STORE } from "../config/store";
+import { STORE, deliveryPromise } from "../config/store";
 import { path } from "../lib/path";
 
 interface Props {
@@ -58,7 +58,7 @@ const ogImage = new URL(og.src, origin).href;
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="topbar"><Icon name="truck" size={16} />UK delivery in {STORE.delivery.time}</div>
+    <div class="topbar"><Icon name="truck" size={16} />{deliveryPromise()}</div>
     <header class="header">
       <div class="container header__in">
         <a class="brand" href={path("/")} aria-label="REVIVE GROW — home">

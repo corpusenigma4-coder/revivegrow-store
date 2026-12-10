@@ -32,7 +32,7 @@ export const STORE = {
     time: "3–5 working days",
     area: "United Kingdom",
     /** Delivery charge in pence (0 = free). null = not confirmed yet. */
-    costPence: null as number | null,
+    costPence: 0 as number | null,
     carrier: null as string | null,
     tracking: null as string | null,
   },
@@ -68,4 +68,24 @@ export const STORE = {
 /** Formats pence as GBP, e.g. 4260 → "£42.60". */
 export function formatGBP(pence: number): string {
   return new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" }).format(pence / 100);
+}
+
+/** True when delivery is confirmed as free of charge. */
+export function deliveryIsFree(): boolean {
+  return STORE.delivery.costPence === 0;
+}
+
+/** Delivery charge for order summaries: "Free", "£3.99", or "To be confirmed". */
+export function deliveryCostLabel(): string {
+  const pence = STORE.delivery.costPence;
+  if (pence === null) return "To be confirmed";
+  return pence === 0 ? "Free" : formatGBP(pence);
+}
+
+/**
+ * One-line delivery promise for banners and the buy box.
+ * Says "Free" only when the charge is confirmed as 0 — never when it is still unknown.
+ */
+export function deliveryPromise(): string {
+  return `${deliveryIsFree() ? "Free " : ""}UK delivery in ${STORE.delivery.time}`;
 }
