@@ -2,8 +2,12 @@
 
 Single-product shop for the UK, in British English and GBP, published at **https://revivegrow.store** (GitHub Pages).
 
-> **Status: product showcase.** Basket works; **payments are switched off** (checkout shows
-> "Checkout is not yet available."). Run `npm run pending` to see the data still needed before sales open.
+> **Status: taking payments.** Basket and checkout work; **PayPal is live** (PayPal button plus a card
+> button for buyers without a PayPal account), and **UK delivery is free**. Run `npm run pending` to see
+> the data still missing — most of it is legal copy that must be filled in for the shop to be compliant.
+>
+> The site is static, so PayPal orders are created in the browser: **check the amount of every payment in
+> PayPal before dispatching.**
 
 The previous Ecuador landings (TESTO-GH, thermal belt) were replaced. They remain in the git history:
 restore them with `git checkout 0c9f47b` (last commit before the UK store).
@@ -46,11 +50,17 @@ Loaded **only after the visitor clicks Accept** on the cookie bar (UK PECR). Eve
 `AddToCart`, `InitiateCheckout` (GBP, value of the quantity). `Purchase` is sent only from `payments.ts` after
 PayPal confirms a captured payment.
 
-## Turning payments on
-1. PayPal Business account → developer dashboard → REST app → copy the **Client ID** (public).
-2. `src/config/store.ts`: set `payments.paypalClientId`, `delivery.costPence` and `payments.enabled: true`.
-3. Test with a **sandbox** Client ID first, then switch to the live one.
-4. The site is static, so the PayPal order is created in the browser: check each payment's amount in PayPal before dispatching.
+## Payments (live)
+Live PayPal app **REVIVE GROW UK**. Its Client ID sits in `src/config/store.ts`; that value is public by
+design, because the PayPal JS SDK runs in the visitor's browser. The **client secret is not in this repo and
+must never be added** — a static site has nowhere to keep it, and this repository is public.
+
+To switch the app or roll the credential: replace `payments.paypalClientId` with the new Client ID from the
+developer dashboard (**Apps & Credentials**, with the toggle on **Live**). Setting `payments.enabled: false`
+takes the checkout offline again without removing anything.
+
+Because the order is created client-side, **verify the amount and items of every payment in PayPal before
+dispatching.**
 
 ## Publishing
 Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/pages.yml`); the custom domain

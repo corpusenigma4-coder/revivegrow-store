@@ -3,13 +3,13 @@ import { getImage } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import "../styles/shop.css";
-import { STORE, formatGBP } from "../config/store";
+import { STORE, formatGBP, deliveryCostLabel, deliveryIsFree } from "../config/store";
 import { PRODUCT } from "../config/product";
 import { path } from "../lib/path";
 import giftSet from "../assets/img/gift-set.jpg";
 
 const thumb = await getImage({ src: giftSet, width: 176, height: 176, format: "webp", quality: 75 });
-const delivery = STORE.delivery.costPence === null ? "To be confirmed" : STORE.delivery.costPence === 0 ? "Free" : formatGBP(STORE.delivery.costPence);
+const delivery = deliveryCostLabel();
 const live = STORE.payments.enabled;
 ---
 <Base title="Checkout | REVIVE GROW UK" description="Delivery details and payment." noindex>
@@ -74,9 +74,11 @@ const live = STORE.payments.enabled;
             <h2 id="pay-title">Payment</h2>
             {live ? (
               <>
-                <p class="small muted" style="margin-bottom:14px">Pay securely with PayPal, or by card through PayPal. We never see or store your card details.</p>
+                <p class="pay-secure"><Icon name="lock" size={16} /> Secure payment. Your card details go straight to PayPal — this site never sees or stores them.</p>
                 <div class="pay-buttons" id="paypal-button"></div>
-                <div class="pay-buttons" id="card-button" style="margin-top:10px"></div>
+                <div class="pay-or" data-pay-or hidden><span>or pay by card</span></div>
+                <div class="pay-buttons" id="card-button"></div>
+                <p class="pay-note" data-pay-note hidden>No PayPal account needed to pay by card.</p>
                 <div class="pay-status" data-pay-unavailable hidden><strong>Payment is temporarily unavailable.</strong><p>Please try again shortly or email {STORE.email}.</p></div>
               </>
             ) : (
@@ -107,7 +109,7 @@ const live = STORE.payments.enabled;
           </div>
           <dl class="totals">
             <div><dt>Subtotal</dt><dd data-subtotal></dd></div>
-            <div><dt>UK delivery ({STORE.delivery.time})</dt><dd>{delivery}</dd></div>
+            <div><dt>UK delivery ({STORE.delivery.time})</dt><dd data-free={deliveryIsFree() ? "" : undefined}>{delivery}</dd></div>
             <div class="totals__grand"><dt>Total</dt><dd data-total></dd></div>
           </dl>
           <p class="small muted" style="margin-top:14px">By placing an order you agree to our <a href={path("/terms/")}>Terms</a>. You can cancel within 14 days of delivery — see <a href={path("/returns/")}>Returns</a>.</p>
@@ -188,6 +190,15 @@ const live = STORE.payments.enabled;
         try { sessionStorage.setItem("rg-order", JSON.stringify(o)); } catch { /* confirmation page shows a generic message */ }
         setTimeout(() => { location.href = path("/order-confirmed/"); }, 300);
       },
+    }).then((mounted) => {
+      if (!mounted) return;
+      // The card button only renders when PayPal reports it as eligible for this buyer.
+      // Show the divider and its note only in that case, so there is never a stray "or" with nothing under it.
+      const cardShown = $<HTMLElement>("#card-button").childElementCount > 0;
+      const or = document.querySelector<HTMLElement>("[data-pay-or]");
+      const note = document.querySelector<HTMLElement>("[data-pay-note]");
+      if (or) or.hidden = !cardShown;
+      if (note) note.hidden = !cardShown;
     }).catch(() => {
       const u = document.querySelector<HTMLElement>("[data-pay-unavailable]");
       if (u) u.hidden = false;

@@ -3,13 +3,13 @@ import { getImage } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import "../styles/shop.css";
-import { STORE, formatGBP } from "../config/store";
+import { STORE, formatGBP, deliveryCostLabel, deliveryIsFree } from "../config/store";
 import { PRODUCT } from "../config/product";
 import { path } from "../lib/path";
 import giftSet from "../assets/img/gift-set.jpg";
 
 const thumb = await getImage({ src: giftSet, width: 176, height: 176, format: "webp", quality: 75 });
-const delivery = STORE.delivery.costPence === null ? "To be confirmed" : STORE.delivery.costPence === 0 ? "Free" : formatGBP(STORE.delivery.costPence);
+const delivery = deliveryCostLabel();
 ---
 <Base title="Your basket | REVIVE GROW UK" description="Review your basket." noindex>
   <section class="shop">
@@ -54,7 +54,7 @@ const delivery = STORE.delivery.costPence === null ? "To be confirmed" : STORE.d
           <h2 id="summary-title">Order summary</h2>
           <dl class="totals">
             <div><dt>Subtotal</dt><dd data-subtotal></dd></div>
-            <div><dt>UK delivery ({STORE.delivery.time})</dt><dd>{delivery}</dd></div>
+            <div><dt>UK delivery ({STORE.delivery.time})</dt><dd data-free={deliveryIsFree() ? "" : undefined}>{delivery}</dd></div>
           </dl>
           <div class="aside-actions">
             <a class="btn btn--primary btn--block" href={path("/checkout/")}>Continue to checkout <Icon name="arrow" size={18} /></a>

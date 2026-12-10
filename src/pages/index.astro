@@ -5,7 +5,7 @@ import Gallery from "../components/Gallery.astro";
 import VideoFrame from "../components/VideoFrame.astro";
 import Icon from "../components/Icon.astro";
 import BuyBox from "../components/BuyBox.astro";
-import { STORE, formatGBP } from "../config/store";
+import { STORE, formatGBP, deliveryPromise, deliveryIsFree } from "../config/store";
 import { PRODUCT } from "../config/product";
 import { FAQ } from "../data/faq";
 import { path } from "../lib/path";
@@ -213,7 +213,7 @@ const jsonLd = [{
     <div class="container">
       <h2 id="trust-title" class="visually-hidden">Buying with confidence</h2>
       <ul class="trust">
-        <li><Icon name="truck" size={26} /><div><strong>Delivered in {STORE.delivery.time}</strong><span>Across the {STORE.delivery.area}.</span></div></li>
+        <li><Icon name="truck" size={26} /><div><strong>{deliveryIsFree() ? "Free delivery" : "Delivered"} in {STORE.delivery.time}</strong><span>Across the {STORE.delivery.area}.</span></div></li>
         <li><Icon name="mail" size={26} /><div><strong>Real help by email</strong><span><a href={`mailto:${STORE.email}`}>{STORE.email}</a></span></div></li>
         <li><Icon name="doc" size={26} /><div><strong>Clear policies</strong><span>14 days to change your mind. <a href={path("/returns/")}>Returns</a></span></div></li>
         <li><Icon name="tag" size={26} /><div><strong>One clear price</strong><span>{price} per set. No subscriptions.</span></div></li>
@@ -248,7 +248,7 @@ const jsonLd = [{
       <div class="closing__text">
         <h2 id="closing-title">{PRODUCT.name}</h2>
         <p class="closing__price">{price}</p>
-        <p class="muted"><Icon name="truck" size={18} /> UK delivery in {STORE.delivery.time}</p>
+        <p class="muted"><Icon name="truck" size={18} /> {deliveryPromise()}</p>
         <button class="btn btn--primary btn--block" type="button" data-add="1">Add to basket</button>
       </div>
     </div>
