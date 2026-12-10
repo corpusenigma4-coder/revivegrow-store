@@ -75,7 +75,39 @@
 .pay-note { margin-top: 10px; text-align: center; font-size: 13px; color: var(--muted); }
 .pay-note[hidden] { display: none; }
 
+/* On a phone the order summary sits below the buttons, so the amount is repeated here. */
+.pay-total {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin: 0 0 14px; padding: 13px 15px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--ivory);
+}
+.pay-total span { font-size: 14px; color: var(--muted); }
+.pay-total strong { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+
+/* Reassurances, stated only where they are backed by confirmed data or UK law. */
+.assure { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 2px; border-top: 1px solid var(--line); }
+.assure li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; padding: 13px 2px; border-bottom: 1px solid var(--line); }
+.assure li:last-child { border-bottom: 0; }
+.assure svg { color: var(--burgundy); margin-top: 1px; }
+.assure strong { display: block; font-size: 14.5px; line-height: 1.35; }
+.assure span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+.assure a { color: var(--burgundy); }
+@media (min-width: 560px) { .assure { grid-template-columns: 1fr 1fr; column-gap: 24px; } .assure li:nth-last-child(2) { border-bottom: 0; } }
+
+.pay-next { display: flex; align-items: flex-start; gap: 8px; margin-top: 16px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.pay-next svg { flex: none; margin-top: 2px; color: #1f7a4d; }
+
+/* A read-only field: looks like part of the form without being another thing to fill in. */
+.field-static {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin: 0; padding: 13px 14px; border: 1px dashed var(--line); border-radius: 12px; background: var(--ivory);
+}
+.field-static span { font-size: 14px; font-weight: 600; }
+.field-static strong { font-size: 15px; font-weight: 500; color: var(--muted); }
+
+.pay-secure--compact { margin: 16px 0 0; font-size: 12.5px; }
+
 /* Free delivery reads as a benefit, not as a zero. */
 .totals dd[data-free] { color: #1f7a4d; font-weight: 600; }
-.alert { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #fbeceb; color: #8c2a22; font-size: 14px; }
+.alert { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; background: #fbeceb; color: #8c2a22; font-size: 14px; border-left: 3px solid #b3261e; }
 .alert[hidden] { display: none; }
