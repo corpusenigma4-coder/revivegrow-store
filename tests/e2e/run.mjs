@@ -147,7 +147,9 @@ try {
     await page.goto(BASE + "/checkout/");
     assert.ok(await page.getByText("Checkout is not yet available.", { exact: true }).isVisible());
     assert.ok(await page.locator("button:has-text('Checkout is not yet available')").isDisabled());
-    assert.equal(await page.locator("[data-total]").innerText(), "£42.60 + delivery");
+    // Delivery is confirmed as free, so the total is final — no "+ delivery" placeholder.
+    assert.equal(await page.locator("[data-total]").innerText(), "£42.60");
+    assert.equal(await page.locator(".totals dd[data-free]").innerText(), "Free");
     await page.fill("#f-postcode", "sw1a1aa");
     await page.locator("#f-postcode").blur();
     assert.equal(await page.inputValue("#f-postcode"), "SW1A 1AA");
