@@ -2,9 +2,12 @@
 /**
  * Confirmación del pedido.
  *
- * Importante: el pedido solo queda registrado cuando el cliente ENVÍA el mensaje en
- * WhatsApp. Por eso esta página vuelve a ofrecer el botón con el mismo mensaje: si la
- * pestaña de WhatsApp fue bloqueada o el mensaje quedó escrito sin enviar, aquí se arregla.
+ * Dos trabajos, en este orden:
+ *   1. Que la clienta se sienta atendida: la saludamos por su nombre, le decimos qué
+ *      lleva, cuándo le llega y qué pasa ahora. Es el momento en que más dudas tiene.
+ *   2. Cerrar el único hueco del sistema: el pedido solo existe cuando ella ENVÍA el
+ *      mensaje en WhatsApp. Si la pestaña fue bloqueada o el mensaje quedó escrito sin
+ *      enviar, aquí se arregla con un botón que ya trae el mismo texto.
  */
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
@@ -14,108 +17,186 @@ import { ruta } from "../lib/ruta";
 const wa = whatsappVisible();
 ---
 <Base
-  titulo={`Pedido recibido | ${TIENDA.marca}`}
-  descripcion="Tu pedido fue generado. Envíanos el mensaje por WhatsApp para que lo confirmemos."
+  titulo={`Tu pedido está listo | ${TIENDA.marca}`}
+  descripcion="Tu pedido fue generado. Envíanos el mensaje por WhatsApp para confirmarlo."
   noindex
 >
   <section class="recibido">
     <div class="contenedor angosto">
-      <div class="recibido__marca" aria-hidden="true"><Icon name="check" size={30} /></div>
+      <div class="recibido__sello" aria-hidden="true"><Icon name="check" size={32} /></div>
 
-      <h1>Tu pedido está listo para enviarse</h1>
-
-      <p class="recibido__numero" data-numero hidden>
-        Número de pedido: <strong data-numero-valor></strong>
+      <!-- El saludo se personaliza con el nombre en cuanto carga el pedido guardado. -->
+      <h1 data-saludo>¡Listo! Tu pedido está reservado</h1>
+      <p class="recibido__entrada">
+        Gracias por confiar en nosotros. Ahora sigue <strong>un último paso</strong> y nos encargamos del resto.
       </p>
 
-      <!-- Falta el paso del cliente: confirmar en WhatsApp. Se dice sin rodeos. -->
-      <div class="recibido__aviso" data-pendiente hidden>
-        <p><strong>Falta un paso.</strong> El pedido se confirma cuando nos envías el mensaje por WhatsApp. Si la ventana no se abrió o el mensaje quedó escrito sin enviar, pulsa aquí:</p>
+      <!-- Tarjeta del pedido -->
+      <div class="ficha" data-ficha hidden>
+        <div class="ficha__fila">
+          <span class="suave">Tu pedido</span>
+          <strong data-numero-valor></strong>
+        </div>
+        <div class="ficha__fila" data-fila-cantidad hidden>
+          <span class="suave">Llevas</span>
+          <span data-cantidad></span>
+        </div>
+        <div class="ficha__fila" data-fila-total hidden>
+          <span class="suave">Pagas al recibir</span>
+          <strong data-total></strong>
+        </div>
+        <div class="ficha__fila" data-fila-entrega hidden>
+          <span class="suave">Te llega</span>
+          <span data-entrega></span>
+        </div>
+      </div>
+
+      <!-- Falta el paso de la clienta: enviar el mensaje. -->
+      <div class="pendiente" data-pendiente hidden>
+        <p class="pendiente__titulo"><Icon name="whatsapp" size={19} /> Falta enviar tu pedido</p>
+        <p class="pendiente__texto">
+          Si la ventana de WhatsApp no se abrió, o el mensaje quedó escrito sin enviar,
+          toca aquí. Ya está todo redactado, solo pulsa enviar.
+        </p>
         <a class="btn btn--wa btn--bloque" href="#" data-reenviar>
           <Icon name="whatsapp" size={20} /> Enviar mi pedido por WhatsApp
         </a>
       </div>
 
-      <div class="recibido__ok" data-enviado hidden>
-        <p>Ya nos llegó tu solicitud. Te escribimos por WhatsApp para confirmar la dirección y el día de entrega.</p>
+      <div class="enviado" data-enviado hidden>
+        <p><Icon name="check" size={18} /> Ya nos llegó tu solicitud. Te escribimos en un ratito por WhatsApp.</p>
       </div>
 
-      <ol class="recibido__pasos">
-        <li><strong>Te escribimos por WhatsApp</strong><span class="suave"> para confirmar la dirección y acordar el día. {TIENDA.whatsapp.horario}.</span></li>
-        <li><strong>Despachamos tu pedido</strong><span class="suave"> y te avisamos cuando salga.</span></li>
-        <li><strong>Pagas al recibir</strong><span class="suave">, en efectivo y al repartidor. Puedes revisar el producto antes de pagar.</span></li>
+      <!-- Qué pasa ahora -->
+      <h2 class="recibido__subtitulo">Qué pasa ahora</h2>
+      <ol class="pasos">
+        <li>
+          <strong>Te escribimos por WhatsApp</strong>
+          <span class="suave">Confirmamos tu dirección y acordamos el día de entrega. {TIENDA.whatsapp.horario}.</span>
+        </li>
+        <li>
+          <strong>Preparamos y despachamos tu kit</strong>
+          <span class="suave">Te avisamos apenas salga en camino.</span>
+        </li>
+        <li>
+          <strong>Lo revisas y recién pagas</strong>
+          <span class="suave">Ábrelo delante del repartidor. Si no es lo que pediste, no lo recibes y no pagas nada.</span>
+        </li>
       </ol>
 
-      <details class="recibido__detalle" data-resumen-caja hidden>
+      <details class="detalle" data-resumen-caja hidden>
         <summary>Ver el detalle de mi pedido <Icon name="chevron" size={18} /></summary>
         <pre data-mensaje></pre>
       </details>
 
-      <p class="recibido__ayuda chico suave">
-        ¿Algún problema? Escríbenos {wa ? <>a <strong>{wa}</strong></> : <>a <a href={`mailto:${TIENDA.correo}`}>{TIENDA.correo}</a></>} con tu número de pedido.
-      </p>
+      <div class="ayuda">
+        <p class="chico">
+          <Icon name="whatsapp" size={15} />
+          ¿Alguna duda? Escríbenos {wa ? <>al <strong>{wa}</strong></> : <>a <a href={`mailto:${TIENDA.correo}`}>{TIENDA.correo}</a></>}
+          con tu número de pedido y te respondemos.
+        </p>
+      </div>
 
-      <p class="recibido__volver"><a href={ruta("/")}>Volver a la tienda</a></p>
+      <p class="recibido__volver"><a href={ruta("/")}>← Volver a la tienda</a></p>
     </div>
   </section>
 </Base>
 
 <style>
-  .recibido { padding: 54px 0 80px; text-align: center; }
-  .recibido__marca { display: inline-grid; place-items: center; width: 62px; height: 62px; border-radius: 50%;
+  .recibido { padding: 50px 0 80px; text-align: center; }
+  .recibido__sello { display: inline-grid; place-items: center; width: 66px; height: 66px; border-radius: 50%;
     background: var(--acento-tenue); color: var(--acento); margin-bottom: 20px; }
   .recibido h1 { font-size: clamp(27px, 7vw, 38px); }
-  .recibido__numero { margin-top: 14px; color: var(--suave); font-size: 15px; }
-  .recibido__numero strong { color: var(--tinta); font-family: var(--sans); letter-spacing: .06em; }
+  .recibido__entrada { margin-top: 12px; color: var(--suave); max-width: 44ch; margin-inline: auto; }
 
-  .recibido__aviso { margin-top: 26px; padding: 20px; background: #fbf2de; border: 1px solid #ecd9ad; border-radius: var(--radio-g); text-align: left; }
-  .recibido__aviso p { color: #6a4a13; font-size: 15px; margin-bottom: 16px; }
-  .recibido__ok { margin-top: 26px; padding: 18px 20px; background: var(--acento-tenue); border-radius: var(--radio-g); }
-  .recibido__ok p { color: var(--acento); font-size: 15.5px; }
+  /* Ficha del pedido */
+  .ficha { margin-top: 28px; text-align: left; background: var(--blanco); border: 1px solid var(--linea);
+    border-radius: var(--radio-g); padding: 6px 20px; box-shadow: var(--sombra); }
+  .ficha[hidden] { display: none; }
+  .ficha__fila { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; font-size: 15px; }
+  .ficha__fila[hidden] { display: none; }
+  .ficha__fila + .ficha__fila { border-top: 1px solid var(--linea); }
+  .ficha__fila strong { font-family: var(--sans); letter-spacing: .04em; text-align: right; }
 
-  .recibido__pasos { text-align: left; list-style: none; counter-reset: paso; padding: 0; margin: 34px 0 0; display: grid; gap: 14px; }
-  .recibido__pasos li { counter-increment: paso; position: relative; padding: 16px 18px 16px 54px;
+  /* Aviso de envío pendiente */
+  .pendiente { margin-top: 24px; padding: 20px; background: #fdf4e3; border: 1px solid #ecd9ad; border-radius: var(--radio-g); text-align: left; }
+  .pendiente[hidden] { display: none; }
+  .pendiente__titulo { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #6a4a13; }
+  .pendiente__texto { margin: 8px 0 16px; font-size: 14.5px; color: #6a4a13; }
+
+  .enviado { margin-top: 24px; padding: 16px 20px; background: var(--acento-tenue); border-radius: var(--radio-g); }
+  .enviado[hidden] { display: none; }
+  .enviado p { display: flex; gap: 9px; align-items: center; justify-content: center; color: var(--acento); font-size: 15.5px; font-weight: 500; }
+
+  .recibido__subtitulo { font-family: var(--sans); font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--suave); font-weight: 600; margin-top: 40px; }
+
+  .pasos { text-align: left; list-style: none; counter-reset: paso; padding: 0; margin: 14px 0 0; display: grid; gap: 12px; }
+  .pasos li { counter-increment: paso; position: relative; padding: 16px 18px 16px 56px; display: grid; gap: 3px;
     background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); font-size: 15px; }
-  .recibido__pasos li::before { content: counter(paso); position: absolute; left: 16px; top: 15px; width: 26px; height: 26px;
+  .pasos li::before { content: counter(paso); position: absolute; left: 17px; top: 16px; width: 27px; height: 27px;
     border-radius: 50%; background: var(--acento); color: var(--blanco); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+  .pasos span { font-size: 14.5px; }
 
-  .recibido__detalle { margin-top: 26px; text-align: left; background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); }
-  .recibido__detalle summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  .detalle { margin-top: 24px; text-align: left; background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); }
+  .detalle[hidden] { display: none; }
+  .detalle summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
     padding: 14px 16px; font-weight: 600; font-size: 15px; min-height: 48px; }
-  .recibido__detalle summary::-webkit-details-marker { display: none; }
-  .recibido__detalle[open] summary :global(svg) { transform: rotate(180deg); }
-  .recibido__detalle pre { margin: 0; padding: 0 16px 16px; font-family: var(--sans); font-size: 14px; color: var(--suave);
+  .detalle summary::-webkit-details-marker { display: none; }
+  .detalle[open] summary :global(svg) { transform: rotate(180deg); }
+  .detalle pre { margin: 0; padding: 0 16px 16px; font-family: var(--sans); font-size: 14px; color: var(--suave);
     white-space: pre-wrap; word-break: break-word; }
 
-  .recibido__ayuda { margin-top: 26px; }
-  .recibido__volver { margin-top: 18px; }
+  .ayuda { margin-top: 28px; }
+  .ayuda p { display: flex; gap: 8px; align-items: center; justify-content: center; color: var(--suave); flex-wrap: wrap; }
+  .ayuda :global(svg) { flex: none; }
+  .recibido__volver { margin-top: 22px; }
 </style>
 
 <script>
   import { leerPedido } from "../scripts/pedido";
 
   const pedido = leerPedido();
-  const caja = document.querySelector<HTMLElement>("[data-numero]");
-  const valor = document.querySelector<HTMLElement>("[data-numero-valor]");
-  const pendiente = document.querySelector<HTMLElement>("[data-pendiente]");
-  const enviado = document.querySelector<HTMLElement>("[data-enviado]");
-  const resumenCaja = document.querySelector<HTMLElement>("[data-resumen-caja]");
-  const mensaje = document.querySelector<HTMLElement>("[data-mensaje]");
-  const reenviar = document.querySelector<HTMLAnchorElement>("[data-reenviar]");
+  const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
 
-  // El número también viaja en la dirección, por si el cliente vuelve desde WhatsApp.
+  const saludo = $("[data-saludo]");
+  const ficha = $("[data-ficha]");
+  const pendiente = $("[data-pendiente]");
+  const enviado = $("[data-enviado]");
+  const caja = $("[data-resumen-caja]");
+  const mensaje = $("[data-mensaje]");
+  const reenviar = $<HTMLAnchorElement>("[data-reenviar]");
+
+  // El número también viaja en la dirección, por si vuelve desde WhatsApp y se perdió la sesión.
   const deLaUrl = new URLSearchParams(location.search).get("n");
   const numero = pedido?.numero ?? deLaUrl;
 
-  if (numero && caja && valor) {
-    valor.textContent = numero;
-    caja.hidden = false;
+  /** Rellena una fila de la ficha y la muestra; si no hay dato, la deja oculta. */
+  const fila = (campo: string, valor: string | undefined) => {
+    if (!valor) return;
+    const dato = $(`[data-${campo}]`);
+    const contenedor = $(`[data-fila-${campo}]`);
+    if (dato) dato.textContent = valor;
+    if (contenedor) contenedor.hidden = false;
+  };
+
+  if (pedido?.nombre && saludo) {
+    saludo.textContent = `¡Listo, ${pedido.nombre}! Tu pedido está reservado`;
   }
+
+  if (numero) {
+    const valor = $("[data-numero-valor]");
+    if (valor) valor.textContent = numero;
+    if (ficha) ficha.hidden = false;
+  }
+  fila("cantidad", pedido?.cantidad);
+  fila("total", pedido?.total);
+  fila("entrega", pedido?.entrega);
 
   if (pedido?.enlace && reenviar) {
     reenviar.href = pedido.enlace;
     if (pendiente) pendiente.hidden = false;
-    // Si el cliente usa el botón de aquí, damos por enviado el mensaje.
+    // Si usa el botón de aquí, damos por enviado el mensaje.
     reenviar.addEventListener("click", () => {
       if (pendiente) pendiente.hidden = true;
       if (enviado) enviado.hidden = false;
@@ -124,8 +205,8 @@ const wa = whatsappVisible();
     enviado.hidden = false;
   }
 
-  if (pedido?.mensaje && mensaje && resumenCaja) {
+  if (pedido?.mensaje && mensaje && caja) {
     mensaje.textContent = pedido.mensaje;
-    resumenCaja.hidden = false;
+    caja.hidden = false;
   }
 </script>

@@ -7,6 +7,8 @@ import { TIENDA, whatsappNumero } from "../src/config/tienda.ts";
 import { existsSync } from "node:fs";
 import { PRODUCTO, tienePrecio } from "../src/config/producto.ts";
 import { HUECOS } from "../src/config/huecos.ts";
+import { hayValoracion } from "../src/config/valoracion.ts";
+import { RESENAS } from "../src/data/resenas.ts";
 
 /* ----------------------------------------------------------- imágenes */
 let archivos: string[] = [];
@@ -31,6 +33,8 @@ const revisar: [boolean, string][] = [
   [!!TIENDA.legal.ruc, "RUC o cédula (TIENDA.legal.ruc)"],
   [!!TIENDA.legal.direccion, "Dirección del vendedor, también se usa para devoluciones (TIENDA.legal.direccion)"],
   [TIENDA.devoluciones.fleteLoPaga !== null, "Quién paga el flete de una devolución por arrepentimiento (TIENDA.devoluciones.fleteLoPaga)"],
+  [hayValoracion(), "Valoración del fabricante con su fuente (src/config/valoracion.ts) — es la prueba social que SÍ se puede publicar hoy"],
+  [RESENAS.length > 0, "Primeras reseñas reales de clientas (src/data/resenas.ts) — pídelas por WhatsApp tras cada entrega"],
   [!!TIENDA.metaPixelId, "Píxel de Meta, si vas a hacer publicidad (TIENDA.metaPixelId) — opcional"],
 ];
 

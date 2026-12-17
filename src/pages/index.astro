@@ -8,6 +8,7 @@ import PiezaPorPieza from "../components/PiezaPorPieza.astro";
 import Demostracion from "../components/Demostracion.astro";
 import ComoFunciona from "../components/ComoFunciona.astro";
 import Confianza from "../components/Confianza.astro";
+import ValoracionFabricante from "../components/ValoracionFabricante.astro";
 import Resenas from "../components/Resenas.astro";
 import FormularioPedido from "../components/FormularioPedido.astro";
 import { TIENDA } from "../config/tienda";
@@ -72,6 +73,8 @@ const jsonLd = tienePrecio()
             <span class="suave">({resumen.total})</span>
           </a>
         )}
+
+        <div class="portada__valoracion"><ValoracionFabricante /></div>
 
         <p class="portada__gancho">{PRODUCTO.gancho}</p>
         <p class="portada__texto suave">{PRODUCTO.descripcion}</p>
@@ -231,6 +234,7 @@ const jsonLd = tienePrecio()
   .portada__info h1 { margin-top: 8px; }
   .estrellas { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; min-height: 34px; text-decoration: none; color: var(--tinta); font-size: 15px; }
   .estrellas span[aria-hidden] { color: var(--oro); letter-spacing: 1px; font-size: 17px; }
+  .portada__valoracion:not(:empty) { margin-top: 14px; }
   .portada__gancho { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--acento); margin-top: 12px; }
   .portada__texto { margin-top: 10px; max-width: 46ch; }
 

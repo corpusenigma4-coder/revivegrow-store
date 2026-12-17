@@ -1,0 +1,49 @@
+---
+/**
+ * Valoración del producto en la tienda del fabricante, CON la fuente a la vista.
+ *
+ * Solo se dibuja cuando src/config/valoracion.ts tiene datos reales y completos.
+ * La atribución no es decorativa: es lo que separa citar de inventar.
+ */
+import Icon from "./Icon.astro";
+import { VALORACION, hayValoracion, notaVisible, totalVisible } from "../config/valoracion";
+
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+function fechaLegible(iso: string | null): string | null {
+  if (!iso) return null;
+  const [a, m, d] = iso.split("-").map(Number);
+  return a && m && d ? `${d} de ${MESES[m - 1]} de ${a}` : iso;
+}
+
+const nota = VALORACION.nota ?? 0;
+const llenas = Math.floor(nota);
+const media = nota - llenas >= 0.3;
+const verificado = fechaLegible(VALORACION.verificadoEl);
+---
+{hayValoracion() && (
+  <div class="valoracion">
+    <p class="valoracion__estrellas" aria-hidden="true">
+      {"★".repeat(llenas)}{media ? "⯨" : ""}{"☆".repeat(5 - llenas - (media ? 1 : 0))}
+    </p>
+    <p class="valoracion__nota">
+      <strong>{notaVisible()}</strong> de 5
+      <span class="suave"> · {totalVisible()} valoraciones</span>
+    </p>
+    <p class="valoracion__fuente chico suave">
+      <Icon name="documento" size={14} />
+      Valoraciones de <strong>{VALORACION.queSeValora}</strong> en{" "}
+      <a href={VALORACION.url!} target="_blank" rel="noopener nofollow">{VALORACION.fuente}</a>
+      {verificado && <>, consultadas el {verificado}</>}. No son reseñas de nuestras clientas.
+    </p>
+  </div>
+)}
+
+<style>
+  .valoracion { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio);
+    padding: 16px 18px; display: grid; gap: 4px; justify-items: center; text-align: center; }
+  .valoracion__estrellas { color: var(--oro); letter-spacing: 3px; font-size: 21px; line-height: 1; }
+  .valoracion__nota { font-size: 16px; }
+  .valoracion__nota strong { font-size: 19px; }
+  .valoracion__fuente { margin-top: 6px; line-height: 1.5; max-width: 52ch; }
+  .valoracion__fuente :global(svg) { vertical-align: -2px; margin-right: 3px; }
+</style>
