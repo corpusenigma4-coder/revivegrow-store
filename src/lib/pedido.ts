@@ -229,34 +229,47 @@ export interface ResumenPedido {
   paquete: Paquete;
 }
 
-/** El texto que el cliente envía por WhatsApp. Es también el comprobante del pedido. */
+/**
+ * El texto que la clienta envía por WhatsApp.
+ *
+ * Importante: este mensaje queda en SU chat, así que ella lo relee. Por eso está
+ * escrito como un comprobante ordenado y humano, no como un volcado de datos
+ * administrativos: lo primero que ve es su pedido y lo que va a pagar.
+ * Aun así lleva todo lo necesario para despachar.
+ */
 export function mensajePedido({ numero, fecha, datos, paquete }: ResumenPedido): string {
   const t = totalPedido(paquete, datos.provincia);
   const entrega = textoRangoEntrega(rangoEntrega(fecha));
+  const nombrePila = datos.nombre.split(" ")[0];
+
   const lineas: (string | null)[] = [
-    `*NUEVO PEDIDO — ${TIENDA.marca}*`,
-    `Pedido: ${numero}`,
-    `Fecha: ${fechaEcuador(fecha)}`,
+    `Hola ${TIENDA.marca} 👋 Soy ${nombrePila} y quiero confirmar mi pedido.`,
     "",
-    "*Cliente*",
-    `Nombre: ${datos.nombre}`,
-    `Celular: ${celularVisible(datos.celular)}`,
-    `Provincia: ${datos.provincia}`,
-    `Ciudad/cantón: ${datos.ciudad}`,
-    `Dirección: ${datos.direccion}`,
-    `Referencia: ${datos.referencia}`,
-    "",
-    "*Pedido*",
-    `Producto: ${lineaProducto()}`,
+    `*Pedido ${numero}*`,
+    lineaProducto(),
     `Cantidad: ${paquete.nombre}`,
     `Precio: ${formatoUSD(paquete.precioCentavos)}`,
     `Envío: ${textoEnvio(t.envio)}`,
-    `*Total a pagar: ${textoTotal(t)}*`,
-    `Entrega estimada: ${entrega}`,
+    `*Total a pagar al recibir: ${textoTotal(t)}*`,
     "",
-    "Pago: *contra entrega* (se paga al recibir).",
+    "*Mis datos de entrega*",
+    datos.nombre,
+    celularVisible(datos.celular),
+    `${datos.provincia} · ${datos.ciudad}`,
+    datos.direccion,
+    `Referencia: ${datos.referencia}`,
+    "",
+    `🚚 Entrega estimada: ${entrega}`,
+    "💵 Pago contra entrega, en efectivo al recibir.",
+    "",
+    `_Enviado desde ${TIENDA.url} · ${fechaEcuador(fecha)}_`,
   ];
   return lineas.filter((l) => l !== null).join("\n");
+}
+
+/** Rango de entrega en texto, para mostrárselo a la clienta en la confirmación. */
+export function entregaEstimada(fecha: Date): string {
+  return textoRangoEntrega(rangoEntrega(fecha));
 }
 
 /** Enlace de WhatsApp con el pedido ya escrito. null si todavía no hay número configurado. */

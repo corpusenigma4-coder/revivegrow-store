@@ -182,14 +182,55 @@ try {
     await ctx.close();
   });
 
+  await t("toda calificación publicada dice de dónde sale", async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/");
+    const bloque = page.locator(".valoracion");
+    if ((await bloque.count()) > 0) {
+      const texto = (await bloque.innerText()).toLowerCase();
+      assert.match(texto, /valoraciones de .* en /, "la calificación no declara su fuente");
+      assert.ok(texto.includes("no son reseñas de nuestras clientas"), "falta la aclaración de a quién pertenecen");
+      assert.ok(await bloque.locator("a[href^='http']").count() >= 1, "la fuente no es comprobable con un enlace");
+    }
+    await ctx.close();
+  });
+
+  await t("confirmación: saluda por el nombre y muestra el pedido", async () => {
+    const { ctx, page } = await abrir();
+    // Sembramos un pedido como lo dejaría el formulario y abrimos la confirmación.
+    await page.goto(BASE + "/");
+    await page.evaluate(() => {
+      sessionStorage.setItem("rg-pedido-v1", JSON.stringify({
+        numero: "RG-261217-ABCDE",
+        mensaje: "Hola REVIVEGROW, soy María",
+        enlace: "https://wa.me/593960702682?text=hola",
+        total: "$59,80",
+        creadoEl: Date.now(),
+        nombre: "María",
+        entrega: "entre el viernes 18 y el martes 22 de diciembre",
+        cantidad: "2 unidades",
+      }));
+    });
+    await page.goto(BASE + "/pedido-recibido/");
+    await page.waitForTimeout(400);
+    const cuerpo = await page.locator("body").innerText();
+    for (const esperado of ["María", "RG-261217-ABCDE", "2 unidades", "$59,80", "viernes 18"]) {
+      assert.ok(cuerpo.includes(esperado), `la confirmación no muestra "${esperado}"`);
+    }
+    assert.ok(await page.locator("[data-reenviar]").isVisible(), "no ofrece reenviar el pedido por WhatsApp");
+    await ctx.close();
+  });
+
   await t("sin reseñas reales no se inventan estrellas en ninguna parte", async () => {
     const { ctx, page } = await abrir();
     await page.goto(BASE + "/");
     const cuerpo = await page.locator("body").innerText();
     const hayResenas = (await page.locator("#resenas").count()) > 0;
-    if (!hayResenas) {
-      assert.ok(!cuerpo.includes("★"), "aparecen estrellas sin que haya reseñas cargadas");
-      assert.doesNotMatch(cuerpo, /\b\d[.,]\d\s*(de 5|\/\s*5|estrellas)/i, "aparece una calificación inventada");
+    const hayValoracion = (await page.locator(".valoracion").count()) > 0;
+    // Sin reseñas propias ni valoración atribuida, no puede aparecer ninguna nota.
+    if (!hayResenas && !hayValoracion) {
+      assert.ok(!cuerpo.includes("★"), "aparecen estrellas sin reseñas ni valoración atribuida");
+      assert.doesNotMatch(cuerpo, /\b\d[.,]\d\s*(de 5|\/\s*5|estrellas)/i, "aparece una calificación sin respaldo");
     }
     await ctx.close();
   });

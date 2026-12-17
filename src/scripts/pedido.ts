@@ -8,7 +8,7 @@
 import { paquetes } from "../config/producto";
 import {
   validarPedido, paquetePorId, totalPedido, textoEnvio, textoTotal, formatoUSD,
-  numeroPedido, mensajePedido, enlaceWhatsapp, type Campo,
+  numeroPedido, mensajePedido, enlaceWhatsapp, entregaEstimada, type Campo,
 } from "../lib/pedido";
 import { ruta } from "../lib/ruta";
 import { medir } from "./seguimiento";
@@ -22,6 +22,12 @@ export interface PedidoGuardado {
   enlace: string | null;
   total: string;
   creadoEl: number;
+  /** Nombre de pila, para saludarla por su nombre en la confirmación. */
+  nombre: string;
+  /** Rango de entrega ya en texto, ej. "entre el viernes 18 y el martes 22 de diciembre". */
+  entrega: string;
+  /** Qué llevó, ej. "2 unidades". */
+  cantidad: string;
 }
 
 function bytesAleatorios(n: number): Uint8Array {
@@ -143,7 +149,13 @@ export function iniciarFormularioPedido() {
     const enlace = enlaceWhatsapp(mensaje);
     const total = textoTotal(totalPedido(r.paquete, r.datos.provincia));
 
-    guardarPedido({ numero, mensaje, enlace, total, creadoEl: ahora.getTime() });
+    guardarPedido({
+      numero, mensaje, enlace, total,
+      creadoEl: ahora.getTime(),
+      nombre: r.datos.nombre.split(" ")[0],
+      entrega: entregaEstimada(ahora),
+      cantidad: r.paquete.nombre,
+    });
     medir("Lead", { numero_pedido: numero });
 
     if (!enlace) {
