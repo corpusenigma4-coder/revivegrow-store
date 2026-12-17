@@ -1,0 +1,43 @@
+---
+/**
+ * «Míralo funcionando»: hasta tres videos verticales que muestran el kit en uso.
+ *
+ * Solo se dibujan los videos marcados como `activo: true` en src/config/producto.ts.
+ * Si no hay ninguno activo, la sección entera no aparece: es mejor no tener video
+ * que mostrar un recuadro negro vacío.
+ */
+import VideoVertical from "./VideoVertical.astro";
+import { PRODUCTO } from "../config/producto";
+
+const videos = PRODUCTO.videos.filter((v) => v.activo);
+---
+{videos.length > 0 && (
+  <section class="seccion seccion--arena" id="como-funciona" aria-labelledby="demo-titulo">
+    <div class="contenedor">
+      <div class="seccion__cabeza centrado">
+        <span class="etiqueta">Míralo funcionando</span>
+        <h2 id="demo-titulo">Así se usa el kit</h2>
+        <p>Sin edición rara ni promesas: el producto real, en uso.</p>
+      </div>
+
+      <ul class="demo" data-videos={videos.length}>
+        {videos.map((v) => (
+          <li data-aparecer>
+            <VideoVertical src={v.archivo} poster={v.poster} etiqueta={v.etiqueta} pie={v.pie} />
+            <h3>{v.etiqueta}</h3>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .demo { list-style: none; margin: 0; padding: 0; display: grid; gap: 34px; justify-content: center; }
+  .demo li { display: grid; gap: 12px; }
+  .demo h3 { font-size: 18px; text-align: center; order: -1; }
+  @media (min-width: 760px) {
+    .demo[data-videos="2"] { grid-template-columns: repeat(2, minmax(0, 300px)); gap: 28px; }
+    .demo[data-videos="3"] { grid-template-columns: repeat(3, minmax(0, 300px)); gap: 24px; }
+  }
+</style>
