@@ -1,67 +1,128 @@
-# REVIVE GROW UK — Christmas Wellness Gift Set
+# REVIVEGROW — tienda de un producto para Ecuador
 
-Single-product shop for the UK, in British English and GBP, published at **https://revivegrow.store** (GitHub Pages).
+Tienda de **un solo producto**, en español de Ecuador y dólares, con **pago contra
+entrega** y confirmación por **WhatsApp**. Se publica en **https://revivegrow.store**
+(GitHub Pages).
 
-> **Status: taking payments.** Basket and checkout work; **PayPal is live** (PayPal button plus a card
-> button for buyers without a PayPal account), and **UK delivery is free**. Run `npm run pending` to see
-> the data still missing — most of it is legal copy that must be filled in for the shop to be compliant.
->
-> The site is static, so PayPal orders are created in the browser: **check the amount of every payment in
-> PayPal before dispatching.**
+> **Estado: estructura lista, faltan los datos del producto.**
+> La web compila, se ve y navega completa, pero el botón de pedir está desactivado
+> hasta que se configuren el precio y el número de WhatsApp.
+> Ejecuta **`npm run pendientes`** para ver exactamente qué falta.
 
-The previous Ecuador landings (TESTO-GH, thermal belt) were replaced. They remain in the git history:
-restore them with `git checkout 0c9f47b` (last commit before the UK store).
+---
 
-## Run it
+## Cómo funciona un pedido
+
+No hay servidor ni base de datos: es un sitio estático.
+
+1. El cliente llena el formulario **en la misma página** (`#pedido`): cantidad, nombre,
+   celular, provincia, ciudad, dirección y referencia.
+2. El navegador valida los datos, calcula el total según la provincia y genera un
+   número de pedido (`RG-261217-7KQ2M`).
+3. Se abre **WhatsApp con el mensaje del pedido ya escrito**, y el cliente lo envía.
+4. El cliente queda en `/pedido-recibido/`, que le recuerda el número y **vuelve a
+   ofrecer el botón de enviar** por si el mensaje no llegó a salir.
+5. Tú confirmas por WhatsApp, despachas, y **el cliente paga al repartidor**.
+
+**Límite que hay que conocer:** el pedido solo existe cuando el cliente **pulsa enviar**
+en WhatsApp. Si escribe todo y cierra la app, ese pedido no llega a ningún lado y no
+queda registro. Es el precio de no tener servidor. Por eso la página de confirmación
+insiste con el botón. Si algún día se quiere registro propio de pedidos, hace falta un
+backend (una función en Cloudflare Pages, por ejemplo) y dejaría de ser un sitio estático.
+
+---
+
+## Dónde se edita cada cosa
+
+| Qué | Archivo |
+|---|---|
+| Marca, **número de WhatsApp**, envío, cobertura, datos legales, píxel de Meta | `src/config/tienda.ts` |
+| Nombre del producto, **precio**, beneficios, secciones, paquetes, video | `src/config/producto.ts` |
+| **Imágenes** (solo dejar los archivos) | `src/assets/img/` — ver **[IMAGENES.md](IMAGENES.md)** |
+| Nombres y medidas de los huecos de imagen, textos alternativos | `src/config/huecos.ts` |
+| Preguntas frecuentes | `src/data/faq.ts` |
+| Reseñas (arranca vacío, solo reseñas reales) | `src/data/resenas.ts` |
+| Envíos, devoluciones, términos, privacidad | `src/data/legal.ts` |
+| Colores de la marca (una variable) | `src/styles/global.css` → `--acento` |
+
+Los valores en `null` **no están confirmados**: la web los muestra como
+«por confirmar» en lugar de inventarlos.
+
+---
+
+## Para empezar a vender hacen falta tres cosas
+
+En `src/config/tienda.ts` y `src/config/producto.ts`:
+
+1. `TIENDA.whatsapp.numero` — el número donde llegan los pedidos, en formato
+   internacional sin `+`. El celular `0991234567` se escribe `"593991234567"`.
+2. `PRODUCTO.precioCentavos` — el precio de una unidad en centavos. `2990` = `$29,90`.
+3. `PRODUCTO.nombre`, `gancho`, `descripcion` y `beneficios` — el contenido real.
+
+Con esos tres datos el formulario se activa solo y la tienda queda vendiendo.
+Los datos legales (`razonSocial`, `ruc`, `direccion`) no bloquean las ventas, pero
+sí son exigibles por la Ley Orgánica de Defensa del Consumidor: conviene completarlos.
+
+---
+
+## Comandos
+
 ```bash
 npm ci
-npm run dev        # http://localhost:4321
-npm test           # unit tests + production build + browser tests (Playwright)
-npm run pending    # what's missing before sales open
+npm run dev          # http://localhost:4321
+npm run pendientes   # qué falta antes de abrir ventas
+npm test             # pruebas unitarias + compilación + navegador (Playwright)
+npm run build        # compilación de producción en dist/
 ```
 
-## Where to edit
-| What | File |
-|---|---|
-| Price, email, delivery, legal identity, **payments switch**, Meta Pixel | `src/config/store.ts` |
-| Product name, copy, contents, belt features, patches, chocolate ingredients/allergens | `src/config/product.ts` |
-| FAQ | `src/data/faq.ts` |
-| Shipping, Returns, Privacy, Terms, Cookies (drafts) | `src/data/legal.ts` |
-| Payment integration (PayPal + cards) | `src/scripts/payments.ts` |
+---
 
-Unconfirmed values are `null`: the site never invents them — legal pages show a highlighted “To be confirmed”.
+## Estructura
 
-## Pages
-`/` product · `/basket/` · `/checkout/` · `/order-confirmed/` · `/shipping/` · `/returns/` · `/privacy/` · `/terms/` · `/cookies/` · `/contact/`
+```
+src/
+  config/     tienda.ts · producto.ts · huecos.ts · media.ts
+  lib/        pedido.ts (dinero, validación, mensaje) · provincias.ts · ruta.ts
+  components/ Galeria · AntesDespues · VideoVertical · ComoFunciona · Resenas
+              FormularioPedido (el checkout) · Footer · Logo · Icon
+  pages/      index · pedido-recibido · contacto · [pagina] (legales) · 404
+              robots.txt · sitemap.xml
+  scripts/    pedido.ts (formulario) · seguimiento.ts (cookies + píxel)
+  styles/     global.css
+  assets/img/ las imágenes del producto
+```
 
-## Media
-- Originals: `assets-sources/uk-gift-set/` (kept untouched). Files marked `NOT-USED` are not published (see below).
-- Site images (WebP/AVIF generated at build): `src/assets/img/`
-- Compressed 9:16 videos (H.264, no audio) and posters: `public/media/`
+### Las secciones de la portada, en orden
 
-Not published, and why:
-- `03-controller-feature-callouts` — claims (3 massage intensities, auto shutdown, USB-C charging) not yet confirmed.
-- `06-patches-in-heart-box` — shows the patches in the chocolate box packaging (contradicts the real patch box).
-- `07-patches-on-skin` — shows a patch applied directly on skin; usage must follow the pack instructions.
-- Hero image `01` is published cropped, without its bottom icon bar (“24h Long-Lasting Relief” contradicts “up to 8 hours”; “Trusted Quality” is an unverified badge).
+1. Producto: galería, precio y botón de pedir
+2. Tres beneficios
+3. Detalle del producto (imagen + texto)
+4. Comparador antes / después
+5. Cómo se usa (imagen o video + texto)
+6. **Cómo funciona el pago contra entrega** — los tres pasos
+7. Reseñas (oculta mientras no haya reseñas reales)
+8. **El formulario de pedido**
+9. Preguntas frecuentes
+10. Cierre con botón
 
-## Tracking (Meta Pixel 963086536619387)
-Loaded **only after the visitor clicks Accept** on the cookie bar (UK PECR). Events: `PageView`, `ViewContent`,
-`AddToCart`, `InitiateCheckout` (GBP, value of the quantity). `Purchase` is sent only from `payments.ts` after
-PayPal confirms a captured payment.
+---
 
-## Payments (live)
-Live PayPal app **REVIVE GROW UK**. Its Client ID sits in `src/config/store.ts`; that value is public by
-design, because the PayPal JS SDK runs in the visitor's browser. The **client secret is not in this repo and
-must never be added** — a static site has nowhere to keep it, and this repository is public.
+## Publicación
 
-To switch the app or roll the credential: replace `payments.paypalClientId` with the new Client ID from the
-developer dashboard (**Apps & Credentials**, with the toggle on **Live**). Setting `payments.enabled: false`
-takes the checkout offline again without removing anything.
+Cada cambio en `main` compila y se publica en GitHub Pages
+(`.github/workflows/pages.yml`). El dominio `revivegrow.store` y el HTTPS están
+configurados en los ajustes de Pages del repositorio.
 
-Because the order is created client-side, **verify the amount and items of every payment in PayPal before
-dispatching.**
+Las ramas `feat/**` pasan por las pruebas (`.github/workflows/quality.yml`) pero no
+se publican.
 
-## Publishing
-Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/pages.yml`); the custom domain
-`revivegrow.store` and HTTPS are set in the repository's Pages settings.
+---
+
+## La tienda anterior
+
+Esta tienda reemplazó a **REVIVE GROW UK** (Christmas Wellness Gift Set, en libras).
+Esa versión no se perdió: sigue en el historial de git y en sus ramas. Para verla:
+
+```bash
+git checkout 65e6442     # último commit de la tienda del Reino Unido
+```

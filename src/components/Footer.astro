@@ -1,35 +1,43 @@
 ---
 import Logo from "./Logo.astro";
-import { STORE } from "../config/store";
-import { path } from "../lib/path";
-const year = new Date().getFullYear();
+import { TIENDA, whatsappVisible } from "../config/tienda";
+import { PRODUCTO } from "../config/producto";
+import { ruta } from "../lib/ruta";
+
+const anio = new Date().getFullYear();
+const wa = whatsappVisible();
 ---
-<footer class="footer">
-  <div class="container">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <Logo />
-        <p>The Christmas Wellness Gift Set — warmth, comfort and something sweet, in one thoughtful gift.</p>
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__grid">
+      <div class="pie__marca">
+        <Logo alto={34} />
+        <p>{PRODUCTO.gancho}</p>
       </div>
-      <nav aria-label="Customer care">
-        <h2>Customer care</h2>
+
+      <nav aria-label="Atención al cliente">
+        <h2>Atención al cliente</h2>
         <ul>
-          <li><a href={path("/contact/")}>Contact us</a></li>
-          <li><a href={`mailto:${STORE.email}`}>{STORE.email}</a></li>
-          <li><a href={path("/shipping/")}>Shipping Policy</a></li>
-          <li><a href={path("/returns/")}>Returns &amp; Refunds</a></li>
+          <li><a href={ruta("/contacto/")}>Contacto</a></li>
+          {wa && <li><a href={ruta("/contacto/")}>WhatsApp {wa}</a></li>}
+          <li><a href={`mailto:${TIENDA.correo}`}>{TIENDA.correo}</a></li>
+          <li><a href={ruta("/envios/")}>Envíos y entregas</a></li>
+          <li><a href={ruta("/devoluciones/")}>Cambios y devoluciones</a></li>
         </ul>
       </nav>
+
       <nav aria-label="Legal">
         <h2>Legal</h2>
         <ul>
-          <li><a href={path("/terms/")}>Terms &amp; Conditions</a></li>
-          <li><a href={path("/privacy/")}>Privacy Policy</a></li>
-          <li><a href={path("/cookies/")}>Cookie Policy</a></li>
-          <li><button type="button" data-cookie-settings>Cookie settings</button></li>
+          <li><a href={ruta("/terminos/")}>Términos y condiciones</a></li>
+          <li><a href={ruta("/privacidad/")}>Política de privacidad</a></li>
+          {TIENDA.metaPixelId && <li><button type="button" data-cookies-ajustes>Preferencias de cookies</button></li>}
         </ul>
       </nav>
     </div>
-    <p class="footer__bottom">© {year} {STORE.brand}. Delivering to the {STORE.delivery.area}.</p>
+
+    <p class="pie__abajo">
+      © {anio} {TIENDA.marca}. Envíos con pago contra entrega en {TIENDA.pais}.
+    </p>
   </div>
 </footer>

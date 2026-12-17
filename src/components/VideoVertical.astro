@@ -1,0 +1,67 @@
+---
+/**
+ * Video vertical 9:16. Se carga solo cuando entra en pantalla, va sin sonido y en línea,
+ * se pausa al salir y respeta «reducir movimiento» (entonces espera un toque).
+ */
+import Icon from "./Icon.astro";
+import { ruta } from "../lib/ruta";
+
+interface Props { src: string; poster: string; etiqueta: string; pie?: string }
+const { src, poster, etiqueta, pie } = Astro.props;
+---
+<figure class="vid" data-video>
+  <div class="vid__marco">
+    <video muted playsinline loop preload="none" poster={ruta(poster)} data-src={ruta(src)} aria-label={etiqueta} width="720" height="1280"></video>
+    <button class="vid__boton" type="button" data-alternar aria-label={`Reproducir video: ${etiqueta}`} data-estado="pausado">
+      <span class="vid__play"><Icon name="reproducir" size={22} /></span>
+      <span class="vid__pausa"><Icon name="pausa" size={18} /></span>
+    </button>
+  </div>
+  {pie && <figcaption>{pie}</figcaption>}
+</figure>
+
+<style>
+  .vid { margin: 0; }
+  .vid__marco { position: relative; aspect-ratio: 9 / 16; width: 100%; max-width: 340px; margin-inline: auto; border-radius: 26px; overflow: hidden;
+    background: var(--arena); box-shadow: var(--sombra); }
+  .vid video { width: 100%; height: 100%; object-fit: cover; }
+  .vid__boton { position: absolute; inset: auto 12px 12px auto; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgb(255 255 255 / 90%); color: var(--tinta); display: grid; place-items: center; box-shadow: 0 2px 10px rgb(0 0 0 / 14%); }
+  .vid__boton[data-estado="pausado"] { inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; }
+  .vid__boton[data-estado="pausado"] .vid__pausa, .vid__boton[data-estado="reproduciendo"] .vid__play { display: none; }
+  .vid__play { display: grid; padding-left: 3px; }
+  .vid figcaption { text-align: center; font-size: 13px; color: var(--suave); margin-top: 10px; }
+</style>
+
+<script>
+  const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll<HTMLElement>("[data-video]").forEach((fig) => {
+    const v = fig.querySelector("video")!;
+    const boton = fig.querySelector<HTMLButtonElement>("[data-alternar]")!;
+    const etiqueta = v.getAttribute("aria-label") ?? "video";
+    let pausadoPorElUsuario = false;
+
+    const cargar = () => {
+      if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute("data-src"); v.preload = "auto"; }
+    };
+    const estado = (reproduciendo: boolean) => {
+      boton.dataset.estado = reproduciendo ? "reproduciendo" : "pausado";
+      boton.setAttribute("aria-label", `${reproduciendo ? "Pausar" : "Reproducir"} video: ${etiqueta}`);
+    };
+    const reproducir = () => { cargar(); v.play().then(() => estado(true)).catch(() => estado(false)); };
+
+    v.addEventListener("pause", () => estado(false));
+    v.addEventListener("play", () => estado(true));
+    boton.addEventListener("click", () => {
+      if (v.paused) { pausadoPorElUsuario = false; reproducir(); }
+      else { pausadoPorElUsuario = true; v.pause(); }
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { if (!reducir && !pausadoPorElUsuario) reproducir(); }
+        else if (!v.paused) v.pause();
+      }, { threshold: 0.45 }).observe(fig);
+    }
+  });
+</script>

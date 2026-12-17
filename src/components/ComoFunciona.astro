@@ -1,0 +1,57 @@
+---
+/**
+ * Cómo funciona el pago contra entrega: los tres pasos.
+ * Es la sección que más confianza da en Ecuador, porque responde la duda real
+ * («¿tengo que pagar algo ahora?») antes de que la persona la pregunte.
+ */
+import Icon from "./Icon.astro";
+import { TIENDA } from "../config/tienda";
+
+const PASOS = [
+  {
+    icono: "documento" as const,
+    titulo: "Haces tu pedido",
+    texto: "Llenas tus datos aquí mismo, en la página. No pagas nada en este momento y no pedimos tarjeta.",
+  },
+  {
+    icono: "whatsapp" as const,
+    titulo: "Confirmamos por WhatsApp",
+    texto: `Te escribimos para confirmar la dirección y el día de entrega. ${TIENDA.whatsapp.horario}.`,
+  },
+  {
+    icono: "efectivo" as const,
+    titulo: "Pagas al recibir",
+    texto: "El repartidor te entrega el producto y recién ahí pagas, en efectivo y en tu propia puerta.",
+  },
+];
+---
+<section class="seccion seccion--blanca" aria-labelledby="como-titulo">
+  <div class="contenedor">
+    <div class="seccion__cabeza centrado">
+      <span class="etiqueta">Pago contra entrega</span>
+      <h2 id="como-titulo">Primero lo recibes. Después pagas.</h2>
+      <p>Sin transferencias por adelantado, sin tarjeta y sin pagar un producto que todavía no tienes en las manos.</p>
+    </div>
+
+    <ol class="pasos">
+      {PASOS.map((p, i) => (
+        <li class="pasos__item" data-aparecer>
+          <span class="pasos__numero" aria-hidden="true">{i + 1}</span>
+          <span class="pasos__icono"><Icon name={p.icono} size={26} /></span>
+          <h3>{p.titulo}</h3>
+          <p class="suave">{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: paso; }
+  .pasos__item { position: relative; background: var(--crema); border: 1px solid var(--linea); border-radius: var(--radio-g); padding: 26px 22px 24px; }
+  .pasos__numero { position: absolute; top: 20px; right: 22px; font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--linea); }
+  .pasos__icono { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--acento-tenue); color: var(--acento); margin-bottom: 16px; }
+  .pasos__item h3 { font-size: 20px; }
+  .pasos__item p { margin-top: 8px; font-size: 15px; }
+  @media (min-width: 860px) { .pasos { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
+</style>

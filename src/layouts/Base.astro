@@ -5,100 +5,107 @@ import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal
 import playfairLatin from "@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 import { getImage } from "astro:assets";
-import giftSet from "../assets/img/gift-set.jpg";
-import { Image } from "astro:assets";
-import logoImg from "../assets/img/logo.png";
-import hollyImg from "../assets/img/holly.png";
 import Icon from "../components/Icon.astro";
+import Logo from "../components/Logo.astro";
 import Footer from "../components/Footer.astro";
-import { STORE, deliveryPromise } from "../config/store";
-import { path } from "../lib/path";
+import { TIENDA } from "../config/tienda";
+import { imagen } from "../config/media";
+import { ruta } from "../lib/ruta";
 
 interface Props {
-  title: string;
-  description: string;
-  /** Utility pages (basket, checkout, confirmation) are kept out of search results. */
+  titulo: string;
+  descripcion: string;
+  /** Las páginas de servicio (confirmación) se dejan fuera de los buscadores. */
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
 }
-const { title, description, noindex = false, jsonLd = [] } = Astro.props;
-const origin = Astro.site ?? new URL(STORE.url);
-const canonical = new URL(Astro.url.pathname, origin).href;
-const og = await getImage({ src: giftSet, width: 1200, height: 1200, format: "jpg", quality: 82 });
-const ogImage = new URL(og.src, origin).href;
+const { titulo, descripcion, noindex = false, jsonLd = [] } = Astro.props;
+
+const origen = Astro.site ?? new URL(TIENDA.url);
+const canonica = new URL(Astro.url.pathname, origen).href;
+const og = await getImage({ src: imagen("producto-1"), width: 1200, height: 1200, format: "jpg", quality: 82 });
+const ogImagen = new URL(og.src, origen).href;
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang="es-EC">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
-    <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#faf7f2" />
-    <meta name="format-detection" content="telephone=no" />
-    <link rel="icon" href={path("/favicon.png")} type="image/png" />
-    <link rel="apple-touch-icon" href={path("/apple-touch-icon.png")} />
+    <link rel="canonical" href={canonica} />
+    <meta name="theme-color" content="#faf8f4" />
+    <link rel="icon" href={ruta("/favicon.svg")} type="image/svg+xml" />
     <link rel="preload" href={playfairLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_GB" />
-    <meta property="og:site_name" content={STORE.brand} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:site_name" content={TIENDA.marca} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={ogImagen} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="1200" />
-    <meta property="og:image:alt" content="REVIVE GROW Christmas Wellness Gift Set: heating and massage belt with controller, heating patches and a heart-shaped chocolate box" />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>document.documentElement.classList.add("js");</script>
     {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
   </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <div class="topbar"><Icon name="truck" size={16} />{deliveryPromise()}</div>
-    <header class="header">
-      <div class="container header__in">
-        <a class="brand" href={path("/")} aria-label="REVIVE GROW — home">
-          <Image src={logoImg} alt="REVIVE GROW" height={44} widths={[244, 488]} sizes="244px" loading="eager" class="brand__logo" />
-        </a>
-        <Image src={hollyImg} alt="" height={60} widths={[121, 242]} sizes="121px" loading="eager" class="header__holly" />
-        <a class="basket-link" href={path("/basket/")} data-basket-label aria-label="Basket">
-          <Icon name="basket" size={22} />
-          <span class="basket-link__text">Basket</span>
-          <span class="basket-link__count" data-basket-count data-empty>0</span>
-        </a>
-      </div>
-    </header>
-    <main id="main">
-      <slot />
-    </main>
-    <Footer />
-    <slot name="after" />
 
-    <div class="consent" id="consent" role="region" aria-label="Cookie choices" hidden>
-      <p>Optional ad cookies (Meta Pixel) only if you accept. <a href={path("/cookies/")}>Cookie policy</a></p>
-      <div class="consent__actions">
-        <button class="btn btn--ghost" id="consent-reject" type="button">Reject</button>
-        <button class="btn btn--primary" id="consent-accept" type="button">Accept</button>
-      </div>
+  <body>
+    <a class="saltar" href="#principal">Saltar al contenido</a>
+
+    <div class="cinta">
+      <Icon name="efectivo" size={16} />Pago contra entrega en todo el {TIENDA.pais}
     </div>
 
+    <header class="cabecera">
+      <div class="contenedor cabecera__in">
+        <a class="marca" href={ruta("/")} aria-label={`${TIENDA.marca} — inicio`}>
+          <Logo alto={38} />
+        </a>
+        <a class="btn btn--principal cabecera__cta" href={ruta("/#pedido")}>Pedir ahora</a>
+      </div>
+    </header>
+
+    <main id="principal">
+      <slot />
+    </main>
+
+    <Footer />
+    <slot name="despues" />
+
+    {TIENDA.metaPixelId && (
+      <div class="cookies" id="cookies" role="region" aria-label="Preferencias de cookies" hidden>
+        <p>
+          Usamos cookies de publicidad solo si las aceptas.
+          <a href={ruta("/privacidad/")}>Más información</a>
+        </p>
+        <div class="cookies__acciones">
+          <button class="btn btn--linea" id="cookies-rechazar" type="button">Rechazar</button>
+          <button class="btn btn--principal" id="cookies-aceptar" type="button">Aceptar</button>
+        </div>
+      </div>
+    )}
+
     <script>
-      import { initConsent } from "../scripts/tracking";
-      import { renderCount } from "../scripts/cart";
-      initConsent();
-      renderCount();
-      window.addEventListener("pageshow", renderCount);
-      const els = document.querySelectorAll("[data-reveal]");
+      import { iniciarCookies } from "../scripts/seguimiento";
+      iniciarCookies();
+
+      // Aparecer al entrar en pantalla, muy ligero.
+      const elementos = document.querySelectorAll("[data-aparecer]");
       if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-          if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
-        }), { rootMargin: "0px 0px -8% 0px" });
-        els.forEach((el) => io.observe(el));
-      } else els.forEach((el) => el.classList.add("is-visible"));
+        const io = new IntersectionObserver(
+          (entradas) => entradas.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+          }),
+          { rootMargin: "0px 0px -8% 0px" },
+        );
+        elementos.forEach((el) => io.observe(el));
+      } else {
+        elementos.forEach((el) => el.classList.add("visible"));
+      }
     </script>
   </body>
 </html>

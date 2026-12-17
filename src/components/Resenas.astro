@@ -1,0 +1,52 @@
+---
+/**
+ * Reseñas de clientes. Si la lista de src/data/resenas.ts está vacía,
+ * la sección entera no se dibuja: es preferible no tener reseñas a tenerlas inventadas.
+ */
+import Icon from "./Icon.astro";
+import { RESENAS, resumenResenas } from "../data/resenas";
+
+const resumen = resumenResenas();
+const estrellas = (n: number) => "★".repeat(Math.round(n)) + "☆".repeat(5 - Math.round(n));
+---
+{resumen && (
+  <section class="seccion seccion--arena" id="resenas" aria-labelledby="resenas-titulo">
+    <div class="contenedor">
+      <div class="seccion__cabeza centrado">
+        <span class="etiqueta">Lo que dicen</span>
+        <h2 id="resenas-titulo">Clientes que ya lo recibieron</h2>
+        <p>
+          <strong>{resumen.promedio.toFixed(1)}</strong> de 5 · {resumen.total}{" "}
+          {resumen.total === 1 ? "reseña" : "reseñas"}
+        </p>
+      </div>
+
+      <ul class="resenas">
+        {RESENAS.map((r) => (
+          <li class="resenas__item" data-aparecer>
+            <p class="resenas__estrellas" aria-label={`${r.estrellas} de 5 estrellas`}>
+              <span aria-hidden="true">{estrellas(r.estrellas)}</span>
+            </p>
+            <p class="resenas__texto">{r.texto}</p>
+            <p class="resenas__firma suave chico">
+              {r.nombre} · {r.lugar}
+              {r.compraVerificada && (
+                <span class="resenas__verificada"><Icon name="check" size={13} /> Compra verificada</span>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .resenas { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .resenas__item { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio-g); padding: 22px; }
+  .resenas__estrellas { color: var(--oro); letter-spacing: 2px; font-size: 16px; }
+  .resenas__texto { margin-top: 10px; font-family: var(--serif); font-size: 18px; line-height: 1.45; }
+  .resenas__firma { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .resenas__verificada { display: inline-flex; align-items: center; gap: 4px; color: var(--acento); font-weight: 600; }
+  @media (min-width: 820px) { .resenas { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; } }
+</style>

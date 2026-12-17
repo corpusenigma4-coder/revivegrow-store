@@ -1,0 +1,8 @@
+Aquí van los videos del producto y sus imágenes de portada.
+
+  producto.mp4          video vertical 9:16, H.264, sin audio, idealmente < 3 MB
+  producto-poster.jpg   imagen de portada del video
+
+Después hay que activarlo en src/config/producto.ts → video.activo = true
+
+Ver IMAGENES.md para el detalle.

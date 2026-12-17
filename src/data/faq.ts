@@ -1,39 +1,60 @@
-/** FAQ — answers use confirmed information only. HTML allowed (rendered with set:html). */
-import { STORE } from "../config/store";
-import { PRODUCT } from "../config/product";
-import { path } from "../lib/path";
+/**
+ * PREGUNTAS FRECUENTES.
+ *
+ * Están ordenadas por la duda que de verdad frena la compra en Ecuador: primero el
+ * miedo a pagar por adelantado, después la entrega, y al final el producto.
+ * La respuesta admite HTML sencillo (enlaces, negritas).
+ *
+ * Las preguntas marcadas con PENDIENTE hay que completarlas con los datos del producto.
+ */
+import { TIENDA, whatsappVisible } from "../config/tienda.ts";
 
-const email = `<a href="mailto:${STORE.email}">${STORE.email}</a>`;
+const wa = whatsappVisible();
 
-export const FAQ: { q: string; a: string }[] = [
+export interface Pregunta { p: string; r: string }
+
+export const FAQ: Pregunta[] = [
   {
-    q: "What's included in the gift set?",
-    a: `One heating &amp; massage belt, its controller, a box of ${PRODUCT.patches.count} single-use heating patches and a heart-shaped box of chocolates — all presented together as one gift.`,
+    p: "¿Tengo que pagar algo por adelantado?",
+    r: "No. Pagas <strong>cuando el producto está en tus manos</strong>, en efectivo y al repartidor. No pedimos transferencias, depósitos ni datos de tarjeta.",
   },
   {
-    q: "How do I use the heating belt?",
-    a: "Fasten the adjustable strap comfortably around your waist, then use the controller to switch it on and choose warmth and massage. Please read and follow the instructions included in the box before first use.",
+    p: "¿Puedo revisar el producto antes de pagar?",
+    r: "Sí. Ábrelo delante del repartidor. Si no es lo que pediste o llegó dañado, no lo recibas: se devuelve sin costo para ti.",
   },
   {
-    q: "How do I use the heating patches?",
-    a: "Each patch is single use. Open one pouch when you're ready to use it and follow the instructions printed on the pack.",
+    p: "¿Cuánto demora en llegar?",
+    r: `El plazo estimado es de <strong>${TIENDA.envio.plazo}</strong> desde que confirmamos el pedido por WhatsApp. Te avisamos el día de entrega.`,
   },
   {
-    q: "How long does delivery take?",
-    a: `We deliver across the ${STORE.delivery.area} in ${STORE.delivery.time}. See our <a href="${path("/shipping/")}">Shipping Policy</a> for details.`,
+    p: "¿A qué provincias llegan?",
+    r:
+      TIENDA.envio.sinCobertura.length > 0
+        ? `Llegamos a todo ${TIENDA.pais} continental. Por ahora no tenemos contra entrega en ${TIENDA.envio.sinCobertura.join(", ")}; si vives ahí escríbenos y vemos una alternativa.`
+        : `Llegamos a las 24 provincias de ${TIENDA.pais}.`,
   },
   {
-    q: "What payment methods will be available?",
-    a: STORE.payments.enabled
-      ? "You can pay securely with PayPal, or by card (such as Visa) through PayPal's checkout. You don't need a PayPal account to pay by card where PayPal offers this option."
-      : "We're preparing a secure checkout with PayPal, including card payments (such as Visa) through PayPal where available. Online checkout isn't open just yet.",
+    p: "¿Cuánto cuesta el envío?",
+    r:
+      TIENDA.envio.costoCentavos === 0
+        ? "El envío es <strong>gratis</strong> dentro de nuestra zona de cobertura."
+        : TIENDA.envio.costoCentavos === null
+          ? "Te confirmamos el valor del envío por WhatsApp antes de despachar, para que sepas el total exacto."
+          : `El envío cuesta $${(TIENDA.envio.costoCentavos / 100).toFixed(2)}.`,
   },
   {
-    q: "How can I contact customer support?",
-    a: `Email us at ${email} and we'll get back to you as soon as we can.`,
+    p: "¿Cómo sé que esto es real y no una estafa?",
+    r: `Es una pregunta justa. Por eso no te pedimos dinero por adelantado: pagas solo cuando recibes. Además te atendemos por WhatsApp ${wa ? `al <strong>${wa}</strong>` : ""} con una persona de verdad, ${TIENDA.whatsapp.horario.toLowerCase()}.`,
   },
   {
-    q: "What is your returns policy?",
-    a: `If you change your mind, you can cancel your order within 14 days of receiving it, as set out in the Consumer Contracts Regulations. If anything arrives faulty, you also have rights under the Consumer Rights Act 2015. Read our <a href="${path("/returns/")}">Returns &amp; Refunds Policy</a>.`,
+    p: "No me llegó la confirmación por WhatsApp, ¿qué hago?",
+    r: `Revisa que el mensaje se haya enviado en tu chat de WhatsApp (a veces queda escrito pero sin enviar). Si no aparece, escríbenos ${wa ? `al <strong>${wa}</strong>` : `a <a href="mailto:${TIENDA.correo}">${TIENDA.correo}</a>`} con tu número de pedido.`,
   },
+  {
+    p: "¿Puedo pedir más de una unidad?",
+    r: `Sí, en el formulario eliges la cantidad. Para pedidos de más de ${TIENDA.cantidadMaxima} unidades escríbenos directamente y coordinamos.`,
+  },
+  // PENDIENTE: añadir aquí las preguntas propias del producto.
+  // Ejemplos de lo que la gente suele preguntar: cómo se usa, cada cuánto, si tiene
+  // contraindicaciones, qué incluye la caja, si trae garantía del fabricante.
 ];

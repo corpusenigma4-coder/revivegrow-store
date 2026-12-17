@@ -1,14 +1,14 @@
-name: REVIVE GROW — Calidad
+name: REVIVEGROW — Calidad
 on:
   push:
-    branches: [main, 'claude/**', 'feat/**']
+    branches: [main, 'claude/**', 'feat/**', 'fix/**']
   pull_request:
     branches: [main]
 permissions:
   contents: read
 jobs:
-  quality:
-    name: Pruebas unitarias, build y navegador
+  calidad:
+    name: Pruebas unitarias, compilación y navegador
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -18,19 +18,25 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - name: Unit tests (price, basket, payments switch)
+
+      - name: Pruebas unitarias (dinero, celular, envío, validación, mensaje)
         run: npm run test:unit
-      - name: Build de producción
+
+      - name: Compilación de producción
         run: npm run build
+
       - name: Navegador Chromium
         run: npx playwright install --with-deps chromium
-      - name: Browser tests + screenshots
+
+      - name: Pruebas de navegador y capturas
         run: npm run test:e2e
-      - name: Pending data before sales open (informational)
-        run: npm run pending
+
+      - name: Qué falta antes de vender (informativo)
+        run: npm run pendientes
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screenshots-revivegrow
+          name: capturas-revivegrow
           path: screenshots/
           if-no-files-found: ignore

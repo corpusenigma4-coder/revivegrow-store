@@ -1,12 +1,21 @@
 import type { APIRoute } from "astro";
-import { LEGAL } from "../data/legal";
+import { TIENDA } from "../config/tienda";
+import { PAGINAS_LEGALES } from "../data/legal";
+
+/** Páginas indexables. /pedido-recibido/ queda fuera a propósito. */
+const RUTAS = ["/", "/contacto/", ...PAGINAS_LEGALES.map((p) => `/${p.slug}/`)];
 
 export const GET: APIRoute = ({ site }) => {
-  const base = (import.meta.env.BASE_URL ?? "/").replace(/\/$/, "");
-  const origin = site?.origin ?? "https://revivegrow.store";
-  const pages = ["/", "/contact/", ...LEGAL.map((p) => `/${p.slug}/`)];
-  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
-    .map((p) => `  <url><loc>${origin}${base}${p}</loc></url>`)
-    .join("\n")}\n</urlset>\n`;
-  return new Response(body, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
+  const base = (site ?? new URL(TIENDA.url)).href.replace(/\/$/, "");
+  const hoy = new Date().toISOString().slice(0, 10);
+  const urls = RUTAS.map(
+    (r) => `  <url><loc>${base}${r}</loc><lastmod>${hoy}</lastmod><changefreq>weekly</changefreq></url>`,
+  ).join("\n");
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`;
+  return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
 };

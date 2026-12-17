@@ -1,0 +1,215 @@
+---
+/**
+ * EL CHECKOUT — pedido contra entrega, en la misma página.
+ *
+ * No cobra nada ni envía datos a ningún servidor: arma el pedido, calcula el total
+ * según la provincia y abre WhatsApp con el mensaje ya escrito para que el cliente
+ * lo envíe y la confirmación quede en el chat. La lógica está en src/scripts/pedido.ts.
+ */
+import Icon from "./Icon.astro";
+import { TIENDA, recibePedidos, whatsappVisible } from "../config/tienda";
+import { paquetes, tienePrecio } from "../config/producto";
+import { PROVINCIAS } from "../lib/provincias";
+import { formatoUSD, ahorroPaquete, textoEnvio, costoEnvio } from "../lib/pedido";
+import { ruta } from "../lib/ruta";
+
+const lista = paquetes();
+const activo = recibePedidos() && tienePrecio();
+const porDefecto = lista.find((p) => p.destacado) ?? lista[0];
+const envioGeneral = costoEnvio(null);
+const wa = whatsappVisible();
+---
+<section class="seccion seccion--arena pedido" id="pedido" aria-labelledby="pedido-titulo">
+  <div class="contenedor angosto">
+    <div class="seccion__cabeza centrado">
+      <span class="etiqueta">Haz tu pedido</span>
+      <h2 id="pedido-titulo">Pídelo ahora y paga cuando lo recibas</h2>
+      <p>Llena tus datos y confirmamos por WhatsApp. No se cobra nada por adelantado.</p>
+    </div>
+
+    {!activo && (
+      <p class="pedido__cerrado" role="status">
+        <Icon name="reloj" size={18} />
+        <span>
+          <strong>Los pedidos todavía no están abiertos.</strong>
+          Falta configurar {!tienePrecio() && "el precio del producto"}
+          {!tienePrecio() && !recibePedidos() && " y "}
+          {!recibePedidos() && "el número de WhatsApp"} en la tienda.
+        </span>
+      </p>
+    )}
+
+    <form class="pedido__form tarjeta" data-form-pedido novalidate>
+      {lista.length > 0 && (
+        <fieldset class="paquetes">
+          <legend>1. Elige la cantidad</legend>
+          <div class="paquetes__lista">
+            {lista.map((p) => {
+              const ahorro = ahorroPaquete(p, lista);
+              return (
+                <label class="paquete" data-destacado={p.destacado ? "" : undefined}>
+                  <input type="radio" name="paquete" value={p.id} checked={p.id === porDefecto?.id} />
+                  <span class="paquete__cuerpo">
+                    <span class="paquete__arriba">
+                      <span class="paquete__nombre">{p.nombre}</span>
+                      {p.destacado && <span class="paquete__sello">{p.detalle}</span>}
+                    </span>
+                    <span class="paquete__precio">{formatoUSD(p.precioCentavos)}</span>
+                    {ahorro
+                      ? <span class="paquete__ahorro">Ahorras {formatoUSD(ahorro.ahorroCentavos)} ({ahorro.porcentaje} %)</span>
+                      : <span class="paquete__detalle suave">{p.detalle}</span>}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+          <p class="error" data-error="paquete" aria-live="polite"></p>
+        </fieldset>
+      )}
+
+      <fieldset class="datos">
+        <legend>{lista.length > 0 ? "2." : "1."} Tus datos de entrega</legend>
+
+        <div class="campo">
+          <label for="nombre">Nombre y apellido</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" enterkeyhint="next" required />
+          <p class="error" data-error="nombre" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="celular">Celular <span class="pista">— por aquí te confirmamos</span></label>
+          <input id="celular" name="celular" type="tel" inputmode="tel" autocomplete="tel-national"
+            placeholder="09XXXXXXXX" enterkeyhint="next" required />
+          <p class="error" data-error="celular" aria-live="polite"></p>
+        </div>
+
+        <div class="fila">
+          <div class="campo">
+            <label for="provincia">Provincia</label>
+            <select id="provincia" name="provincia" autocomplete="address-level1" required>
+              <option value="">Elige tu provincia</option>
+              {PROVINCIAS.map((p) => <option value={p}>{p}</option>)}
+            </select>
+            <p class="error" data-error="provincia" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="ciudad">Ciudad o cantón</label>
+            <input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" enterkeyhint="next" required />
+            <p class="error" data-error="ciudad" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="direccion">Dirección <span class="pista">— calle principal, secundaria y número</span></label>
+          <input id="direccion" name="direccion" type="text" autocomplete="street-address" enterkeyhint="next" required />
+          <p class="error" data-error="direccion" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="referencia">Referencia para el repartidor <span class="pista">— color de la casa, local cercano…</span></label>
+          <input id="referencia" name="referencia" type="text" enterkeyhint="done" required />
+          <p class="error" data-error="referencia" aria-live="polite"></p>
+        </div>
+      </fieldset>
+
+      <div class="resumen" data-resumen>
+        <div class="resumen__fila">
+          <span class="suave">Producto</span>
+          <span data-resumen-producto>{porDefecto ? porDefecto.nombre : "—"}</span>
+        </div>
+        <div class="resumen__fila">
+          <span class="suave">Precio</span>
+          <span data-resumen-precio>{porDefecto ? formatoUSD(porDefecto.precioCentavos) : "Por confirmar"}</span>
+        </div>
+        <div class="resumen__fila">
+          <span class="suave">Envío</span>
+          <span data-resumen-envio>{textoEnvio(envioGeneral)}</span>
+        </div>
+        <div class="resumen__fila resumen__total">
+          <span>Total a pagar al recibir</span>
+          <span data-resumen-total>
+            {porDefecto && envioGeneral.estado === "definido"
+              ? formatoUSD(porDefecto.precioCentavos + envioGeneral.centavos)
+              : "Por confirmar"}
+          </span>
+        </div>
+      </div>
+
+      <label class="acepta">
+        <input type="checkbox" name="acepta" value="on" required />
+        <span>
+          Acepto los <a href={ruta("/terminos/")}>términos</a> y la
+          <a href={ruta("/privacidad/")}> política de privacidad</a>, y que me contacten por WhatsApp
+          para confirmar este pedido.
+        </span>
+      </label>
+      <p class="error" data-error="acepta" aria-live="polite"></p>
+
+      <button class="btn btn--wa btn--bloque" type="submit" data-enviar disabled={!activo}>
+        <Icon name="whatsapp" size={20} />
+        Pedir por WhatsApp
+      </button>
+
+      <p class="pedido__pie chico suave">
+        <Icon name="candado" size={15} />
+        Tus datos viajan solo a nuestro WhatsApp. No se guardan en la web ni se comparten con nadie.
+      </p>
+
+      <p class="pedido__fallo" data-fallo role="alert" hidden></p>
+    </form>
+
+    <p class="pedido__ayuda chico suave">
+      ¿Prefieres escribir primero? {wa ? <>Nuestro WhatsApp es <strong>{wa}</strong>.</> : <>Pronto publicamos nuestro WhatsApp.</>}
+      {" "}{TIENDA.whatsapp.horario}.
+    </p>
+  </div>
+</section>
+
+<style>
+  .pedido__cerrado { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 20px; padding: 14px 16px;
+    background: #fbf2de; border: 1px solid #ecd9ad; border-radius: var(--radio); font-size: 14.5px; color: #6a4a13; }
+  .pedido__cerrado :global(svg) { flex: none; margin-top: 2px; }
+
+  .pedido__form { display: grid; gap: 24px; }
+  .pedido__form fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .pedido__form legend { font-family: var(--serif); font-size: 21px; padding: 0; margin-bottom: 4px; }
+
+  /* Paquetes */
+  .paquetes__lista { display: grid; gap: 10px; }
+  .paquete { position: relative; display: block; cursor: pointer; }
+  .paquete input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .paquete__cuerpo { display: grid; gap: 3px; padding: 15px 17px; border: 1.5px solid var(--linea); border-radius: var(--radio);
+    background: var(--blanco); transition: border-color .15s ease, background-color .15s ease; }
+  .paquete input:checked + .paquete__cuerpo { border-color: var(--acento); background: var(--acento-tenue); }
+  .paquete input:focus-visible + .paquete__cuerpo { outline: 2px solid var(--acento); outline-offset: 2px; }
+  .paquete__arriba { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .paquete__nombre { font-weight: 600; }
+  .paquete__sello { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700;
+    background: var(--acento); color: var(--blanco); padding: 3px 9px; border-radius: 999px; }
+  .paquete__precio { font-size: 22px; font-weight: 600; }
+  .paquete__ahorro { font-size: 13.5px; color: var(--acento); font-weight: 600; }
+  .paquete__detalle { font-size: 13.5px; }
+
+  /* Resumen */
+  .resumen { display: grid; gap: 9px; padding: 17px 19px; background: var(--crema); border: 1px solid var(--linea); border-radius: var(--radio); font-size: 15px; }
+  .resumen__fila { display: flex; justify-content: space-between; gap: 14px; }
+  .resumen__fila span:last-child { text-align: right; font-weight: 500; }
+  .resumen__total { border-top: 1px solid var(--linea); padding-top: 11px; font-size: 17px; }
+  .resumen__total span { font-weight: 700; }
+
+  .acepta { display: grid; grid-template-columns: 22px 1fr; gap: 11px; align-items: start; font-size: 14.5px; color: #463f39; cursor: pointer; }
+  .acepta input { width: 22px; height: 22px; margin: 0; accent-color: var(--acento); }
+
+  .pedido__pie { display: flex; gap: 8px; align-items: flex-start; justify-content: center; text-align: left; }
+  .pedido__pie :global(svg) { flex: none; margin-top: 2px; }
+  .pedido__fallo { padding: 13px 15px; background: #fdecea; border: 1px solid #f3c4bf; border-radius: var(--radio); color: #a1261d; font-size: 14.5px; }
+  .pedido__fallo[hidden] { display: none; }
+  .pedido__ayuda { margin-top: 18px; text-align: center; }
+
+  @media (min-width: 620px) { .paquetes__lista { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } }
+</style>
+
+<script>
+  import { iniciarFormularioPedido } from "../scripts/pedido";
+  iniciarFormularioPedido();
+</script>

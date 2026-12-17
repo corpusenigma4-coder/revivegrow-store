@@ -1,11 +1,24 @@
 ---
 import Base from "../layouts/Base.astro";
-import { path } from "../lib/path";
+import { TIENDA } from "../config/tienda";
+import { ruta } from "../lib/ruta";
 ---
-<Base title="Page not found | REVIVE GROW UK" description="This page doesn't exist." noindex>
-  <section class="container narrow" style="text-align:center;padding:72px 20px">
-    <h1>Page not found</h1>
-    <p class="muted" style="margin:12px 0 24px">The link you followed may have changed or no longer exists.</p>
-    <a class="btn btn--primary" href={path("/")}>View the Christmas Wellness Gift Set</a>
+<Base titulo={`Página no encontrada | ${TIENDA.marca}`} descripcion="Esta página no existe." noindex>
+  <section class="nohay">
+    <div class="contenedor angosto">
+      <p class="etiqueta">Error 404</p>
+      <h1>Esta página no existe</h1>
+      <p class="suave">Puede que el enlace esté mal escrito o que la página ya no esté publicada.</p>
+      <div class="nohay__acciones">
+        <a class="btn btn--principal" href={ruta("/")}>Ir a la tienda</a>
+        <a class="btn btn--linea" href={ruta("/contacto/")}>Contacto</a>
+      </div>
+    </div>
   </section>
 </Base>
+
+<style>
+  .nohay { padding: 80px 0 96px; text-align: center; }
+  .nohay h1 { margin: 10px 0 12px; }
+  .nohay__acciones { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+</style>
