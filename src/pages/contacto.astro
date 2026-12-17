@@ -1,0 +1,67 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { TIENDA, whatsappVisible, whatsappNumero } from "../config/tienda";
+import { PRODUCTO } from "../config/producto";
+import { ruta } from "../lib/ruta";
+
+const wa = whatsappVisible();
+const numero = whatsappNumero();
+const enlaceWa = numero
+  ? `https://wa.me/${numero}?text=${encodeURIComponent(`Hola, quiero información sobre ${PRODUCTO.nombre}.`)}`
+  : null;
+---
+<Base titulo={`Contacto | ${TIENDA.marca}`} descripcion={`Habla con ${TIENDA.marca}: WhatsApp y correo de atención al cliente en ${TIENDA.pais}.`}>
+  <section class="portada-texto">
+    <div class="contenedor angosto">
+      <h1>Contacto</h1>
+      <p>Te respondemos una persona de verdad, {TIENDA.whatsapp.horario.toLowerCase()}.</p>
+    </div>
+  </section>
+
+  <section class="texto">
+    <div class="contenedor angosto">
+      <ul class="vias">
+        {enlaceWa && (
+          <li class="tarjeta">
+            <span class="vias__icono"><Icon name="whatsapp" size={24} /></span>
+            <h2>WhatsApp</h2>
+            <p class="suave">Lo más rápido, sobre todo para consultar por un pedido en curso.</p>
+            <p class="vias__dato">{wa}</p>
+            <a class="btn btn--wa" href={enlaceWa}>Escribir por WhatsApp</a>
+          </li>
+        )}
+
+        <li class="tarjeta">
+          <span class="vias__icono"><Icon name="sobre" size={24} /></span>
+          <h2>Correo</h2>
+          <p class="suave">Para reclamos, facturas y todo lo que convenga dejar por escrito.</p>
+          <p class="vias__dato"><a href={`mailto:${TIENDA.correo}`}>{TIENDA.correo}</a></p>
+        </li>
+      </ul>
+
+      <h2>Si ya hiciste un pedido</h2>
+      <p>
+        Ten a mano tu número de pedido: empieza con <strong>RG-</strong> y aparece en el mensaje que
+        nos enviaste por WhatsApp. Con ese número ubicamos tu entrega al instante.
+      </p>
+
+      <h2>Antes de escribir</h2>
+      <p>
+        Puede que tu duda ya esté resuelta en las <a href={ruta("/#faq-titulo")}>preguntas frecuentes</a>,
+        en <a href={ruta("/envios/")}>envíos y entregas</a> o en
+        <a href={ruta("/devoluciones/")}> cambios y devoluciones</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .vias { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 18px; }
+  .vias li { display: grid; gap: 8px; justify-items: start; }
+  .vias__icono { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--acento-tenue); color: var(--acento); }
+  .vias h2 { font-size: 21px; margin: 6px 0 0; }
+  .vias__dato { font-weight: 600; font-size: 17px; overflow-wrap: anywhere; }
+  .vias .btn { margin-top: 8px; }
+  @media (min-width: 720px) { .vias { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; } }
+</style>

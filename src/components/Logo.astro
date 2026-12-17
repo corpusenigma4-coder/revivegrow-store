@@ -1,13 +1,28 @@
 ---
-/** REVIVE GROW wordmark with a two-leaf mark. */
-import { path } from "../lib/path";
-interface Props { size?: number }
-const { size = 26 } = Astro.props;
+/**
+ * Marca. Si existe una imagen en el hueco `logo` la usa; si no, escribe el nombre
+ * con la tipografía serif. Así la cabecera nunca se ve rota por falta del archivo.
+ */
+import { Image } from "astro:assets";
+import { imagen, tieneImagen, ALT } from "../config/media";
+import { TIENDA } from "../config/tienda";
+import Icon from "./Icon.astro";
+
+interface Props { alto?: number; conIcono?: boolean }
+const { alto = 38, conIcono = true } = Astro.props;
+const hayLogo = tieneImagen("logo");
 ---
-<a class="logo" href={path("/")} aria-label="REVIVE GROW — home">
-  <svg class="logo__mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-    <path d="M15.2 27C9 25.6 5 20.4 5.6 12.6c6.6.6 10.6 5.4 9.6 14.4z" fill="currentColor" opacity=".55" />
-    <path d="M16.8 27c-1-10 3.6-16.6 11-18.4.8 8.6-3.6 16.4-11 18.4z" fill="currentColor" />
-  </svg>
-  <span class="logo__word">REVIVE GROW</span>
-</a>
+{hayLogo ? (
+  <Image src={imagen("logo")} alt={ALT.logo} height={alto} widths={[alto * 4, alto * 8]}
+    sizes={`${alto * 4}px`} loading="eager" class="marca__logo" />
+) : (
+  <span class="marca__texto">
+    {conIcono && <Icon name="hoja" size={Math.round(alto * 0.62)} class="marca__hoja" />}
+    <span class="marca__palabra">{TIENDA.marca}</span>
+  </span>
+)}
+
+<style>
+  .marca__texto { display: inline-flex; align-items: center; gap: 9px; }
+  .marca__texto :global(.marca__hoja) { color: var(--acento); flex: none; }
+</style>

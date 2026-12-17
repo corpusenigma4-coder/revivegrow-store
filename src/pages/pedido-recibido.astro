@@ -1,0 +1,131 @@
+---
+/**
+ * Confirmación del pedido.
+ *
+ * Importante: el pedido solo queda registrado cuando el cliente ENVÍA el mensaje en
+ * WhatsApp. Por eso esta página vuelve a ofrecer el botón con el mismo mensaje: si la
+ * pestaña de WhatsApp fue bloqueada o el mensaje quedó escrito sin enviar, aquí se arregla.
+ */
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { TIENDA, whatsappVisible } from "../config/tienda";
+import { ruta } from "../lib/ruta";
+
+const wa = whatsappVisible();
+---
+<Base
+  titulo={`Pedido recibido | ${TIENDA.marca}`}
+  descripcion="Tu pedido fue generado. Envíanos el mensaje por WhatsApp para que lo confirmemos."
+  noindex
+>
+  <section class="recibido">
+    <div class="contenedor angosto">
+      <div class="recibido__marca" aria-hidden="true"><Icon name="check" size={30} /></div>
+
+      <h1>Tu pedido está listo para enviarse</h1>
+
+      <p class="recibido__numero" data-numero hidden>
+        Número de pedido: <strong data-numero-valor></strong>
+      </p>
+
+      <!-- Falta el paso del cliente: confirmar en WhatsApp. Se dice sin rodeos. -->
+      <div class="recibido__aviso" data-pendiente hidden>
+        <p><strong>Falta un paso.</strong> El pedido se confirma cuando nos envías el mensaje por WhatsApp. Si la ventana no se abrió o el mensaje quedó escrito sin enviar, pulsa aquí:</p>
+        <a class="btn btn--wa btn--bloque" href="#" data-reenviar>
+          <Icon name="whatsapp" size={20} /> Enviar mi pedido por WhatsApp
+        </a>
+      </div>
+
+      <div class="recibido__ok" data-enviado hidden>
+        <p>Ya nos llegó tu solicitud. Te escribimos por WhatsApp para confirmar la dirección y el día de entrega.</p>
+      </div>
+
+      <ol class="recibido__pasos">
+        <li><strong>Te escribimos por WhatsApp</strong><span class="suave"> para confirmar la dirección y acordar el día. {TIENDA.whatsapp.horario}.</span></li>
+        <li><strong>Despachamos tu pedido</strong><span class="suave"> y te avisamos cuando salga.</span></li>
+        <li><strong>Pagas al recibir</strong><span class="suave">, en efectivo y al repartidor. Puedes revisar el producto antes de pagar.</span></li>
+      </ol>
+
+      <details class="recibido__detalle" data-resumen-caja hidden>
+        <summary>Ver el detalle de mi pedido <Icon name="chevron" size={18} /></summary>
+        <pre data-mensaje></pre>
+      </details>
+
+      <p class="recibido__ayuda chico suave">
+        ¿Algún problema? Escríbenos {wa ? <>a <strong>{wa}</strong></> : <>a <a href={`mailto:${TIENDA.correo}`}>{TIENDA.correo}</a></>} con tu número de pedido.
+      </p>
+
+      <p class="recibido__volver"><a href={ruta("/")}>Volver a la tienda</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .recibido { padding: 54px 0 80px; text-align: center; }
+  .recibido__marca { display: inline-grid; place-items: center; width: 62px; height: 62px; border-radius: 50%;
+    background: var(--acento-tenue); color: var(--acento); margin-bottom: 20px; }
+  .recibido h1 { font-size: clamp(27px, 7vw, 38px); }
+  .recibido__numero { margin-top: 14px; color: var(--suave); font-size: 15px; }
+  .recibido__numero strong { color: var(--tinta); font-family: var(--sans); letter-spacing: .06em; }
+
+  .recibido__aviso { margin-top: 26px; padding: 20px; background: #fbf2de; border: 1px solid #ecd9ad; border-radius: var(--radio-g); text-align: left; }
+  .recibido__aviso p { color: #6a4a13; font-size: 15px; margin-bottom: 16px; }
+  .recibido__ok { margin-top: 26px; padding: 18px 20px; background: var(--acento-tenue); border-radius: var(--radio-g); }
+  .recibido__ok p { color: var(--acento); font-size: 15.5px; }
+
+  .recibido__pasos { text-align: left; list-style: none; counter-reset: paso; padding: 0; margin: 34px 0 0; display: grid; gap: 14px; }
+  .recibido__pasos li { counter-increment: paso; position: relative; padding: 16px 18px 16px 54px;
+    background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); font-size: 15px; }
+  .recibido__pasos li::before { content: counter(paso); position: absolute; left: 16px; top: 15px; width: 26px; height: 26px;
+    border-radius: 50%; background: var(--acento); color: var(--blanco); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+
+  .recibido__detalle { margin-top: 26px; text-align: left; background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); }
+  .recibido__detalle summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 16px; font-weight: 600; font-size: 15px; min-height: 48px; }
+  .recibido__detalle summary::-webkit-details-marker { display: none; }
+  .recibido__detalle[open] summary :global(svg) { transform: rotate(180deg); }
+  .recibido__detalle pre { margin: 0; padding: 0 16px 16px; font-family: var(--sans); font-size: 14px; color: var(--suave);
+    white-space: pre-wrap; word-break: break-word; }
+
+  .recibido__ayuda { margin-top: 26px; }
+  .recibido__volver { margin-top: 18px; }
+</style>
+
+<script>
+  import { leerPedido } from "../scripts/pedido";
+
+  const pedido = leerPedido();
+  const caja = document.querySelector<HTMLElement>("[data-numero]");
+  const valor = document.querySelector<HTMLElement>("[data-numero-valor]");
+  const pendiente = document.querySelector<HTMLElement>("[data-pendiente]");
+  const enviado = document.querySelector<HTMLElement>("[data-enviado]");
+  const resumenCaja = document.querySelector<HTMLElement>("[data-resumen-caja]");
+  const mensaje = document.querySelector<HTMLElement>("[data-mensaje]");
+  const reenviar = document.querySelector<HTMLAnchorElement>("[data-reenviar]");
+
+  // El número también viaja en la dirección, por si el cliente vuelve desde WhatsApp.
+  const deLaUrl = new URLSearchParams(location.search).get("n");
+  const numero = pedido?.numero ?? deLaUrl;
+
+  if (numero && caja && valor) {
+    valor.textContent = numero;
+    caja.hidden = false;
+  }
+
+  if (pedido?.enlace && reenviar) {
+    reenviar.href = pedido.enlace;
+    if (pendiente) pendiente.hidden = false;
+    // Si el cliente usa el botón de aquí, damos por enviado el mensaje.
+    reenviar.addEventListener("click", () => {
+      if (pendiente) pendiente.hidden = true;
+      if (enviado) enviado.hidden = false;
+    });
+  } else if (enviado) {
+    enviado.hidden = false;
+  }
+
+  if (pedido?.mensaje && mensaje && resumenCaja) {
+    mensaje.textContent = pedido.mensaje;
+    resumenCaja.hidden = false;
+  }
+</script>

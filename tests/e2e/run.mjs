@@ -1,275 +1,310 @@
 /**
- * Browser tests (Chromium/Playwright) against the production build served by `astro preview`.
- * Covers: price, gallery, viewer, videos (lazy), FAQ, basket, checkout (PayPal live), cookie consent
- * gating the Meta Pixel, legal pages, no horizontal scroll at 360–1440 px, and screenshots.
+ * Pruebas de navegador (Chromium/Playwright) contra la compilación de producción.
+ *
+ * Cubren: la portada, la galería, el formulario de pedido contra entrega, la validación,
+ * las páginas legales, el 404, que no haya scroll horizontal, y deja capturas de pantalla.
+ *
+ * Las pruebas del pedido completo se activan solas en cuanto la tienda tenga precio y
+ * número de WhatsApp configurados; mientras tanto se comprueba que el formulario avise
+ * honestamente que los pedidos todavía no están abiertos.
  */
 import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { chromium, devices } from "playwright";
 
-const PORT = 4329;
-const BASE = `http://127.0.0.1:${PORT}`;
-const OUT = process.env.SCREENSHOTS_DIR ?? "screenshots";
-mkdirSync(OUT, { recursive: true });
+const PUERTO = 4329;
+const BASE = `http://127.0.0.1:${PUERTO}`;
+const CAPTURAS = process.env.SCREENSHOTS_DIR ?? "screenshots";
+mkdirSync(CAPTURAS, { recursive: true });
 
-// Astro keeps preview servers running in the background: stop any previous one so we test this build.
-const stop = () => spawnSync("npx", ["astro", "preview", "stop"], { stdio: "ignore" });
-stop();
-const server = spawn("npx", ["astro", "preview", "--port", String(PORT), "--host", "127.0.0.1"], { stdio: "pipe" });
-const ready = async () => {
+// Astro deja servidores de vista previa en segundo plano: paramos cualquiera anterior.
+const parar = () => spawnSync("npx", ["astro", "preview", "stop"], { stdio: "ignore" });
+parar();
+const servidor = spawn("npx", ["astro", "preview", "--port", String(PUERTO), "--host", "127.0.0.1"], { stdio: "pipe" });
+
+const listo = async () => {
   for (let i = 0; i < 60; i++) {
-    try { if ((await fetch(BASE)).ok) return; } catch {}
+    try { if ((await fetch(BASE)).ok) return; } catch { /* todavía arrancando */ }
     await new Promise((r) => setTimeout(r, 500));
   }
-  throw new Error("Preview server did not start");
+  throw new Error("El servidor de vista previa no arrancó");
 };
 
-let failures = 0;
-const t = async (name, fn) => {
-  try { await fn(); console.log(`✔ ${name}`); }
-  catch (e) { failures++; console.error(`✖ ${name}\n  ${e.stack?.split("\n").slice(0, 4).join("\n  ")}`); }
+let fallos = 0;
+const t = async (nombre, fn) => {
+  try { await fn(); console.log(`✔ ${nombre}`); }
+  catch (e) { fallos++; console.error(`✖ ${nombre}\n  ${e.stack?.split("\n").slice(0, 4).join("\n  ")}`); }
 };
 
 try {
-  await ready();
-  const browser = await chromium.launch();
-  const open = async (opts = { ...devices["iPhone 13"] }) => {
-    const ctx = await browser.newContext({ ...opts, locale: "en-GB" });
-    const fb = [];
-    // Never reach Meta or PayPal from tests; record attempts instead.
-    await ctx.route(/facebook\.(net|com)|paypal\.com/, (r) => { fb.push(r.request().url()); r.abort(); });
+  await listo();
+  const navegador = await chromium.launch();
+
+  const abrir = async (opciones = { ...devices["iPhone 13"] }) => {
+    const ctx = await navegador.newContext({ ...opciones, locale: "es-EC" });
+    // Nunca salimos a Meta de verdad desde las pruebas.
+    await ctx.route(/facebook\.(net|com)/, (r) => r.abort());
     const page = await ctx.newPage();
-    const errors = [];
-    page.on("pageerror", (e) => errors.push(e.message));
-    page.on("console", (m) => { if (m.type() === "error" && !/ERR_FAILED|net::/.test(m.text())) errors.push(m.text()); });
-    return { ctx, page, errors, fb };
-  };
-  const scrollAll = async (page) => {
-    for (let y = 0; y < 14000; y += 500) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(40); }
-    await page.waitForTimeout(400);
+    const errores = [];
+    page.on("pageerror", (e) => errores.push(e.message));
+    page.on("console", (m) => {
+      if (m.type() === "error" && !/ERR_FAILED|net::/.test(m.text())) errores.push(m.text());
+    });
+    return { ctx, page, errores };
   };
 
-  await t("home: product, price, English, no payment logos", async () => {
-    const { ctx, page, errors } = await open();
-    await page.goto(BASE + "/");
-    assert.equal(await page.locator("h1").innerText(), "Christmas Wellness Gift Set");
-    assert.match(await page.locator(".buy__amount").innerText(), /£42\.60/);
-    assert.equal(await page.locator("html").getAttribute("lang"), "en-GB");
-    const text = (await page.locator("body").innerText()).toLowerCase();
-    for (const w of [" envío", " pedido", " pago ", "cinturón", "testo", "ecuador", "whatsapp", "black friday", "reviews", "★"]) assert.ok(!text.includes(w), `unexpected "${w}"`);
-    assert.equal(await page.locator('img[alt*="PayPal" i], img[alt*="visa" i]').count(), 0);
-    assert.deepEqual(errors, []);
-    await ctx.close();
-  });
-
-  await t("gallery: dots move slides, viewer opens and closes", async () => {
-    const { ctx, page } = await open();
-    await page.goto(BASE + "/");
-    await page.locator("[data-dot='2']").click();
-    await page.waitForTimeout(700);
-    assert.equal(await page.locator("[data-dot='2']").getAttribute("aria-selected"), "true");
-    await page.locator("[data-zoom]").click();
-    await page.waitForTimeout(300);
-    assert.ok(await page.locator("[data-viewer]").evaluate((d) => d.open));
-    await page.locator("[data-close]").click();
-    assert.ok(!(await page.locator("[data-viewer]").evaluate((d) => d.open)));
-    await ctx.close();
-  });
-
-  await t("videos: lazy, muted, inline, load on scroll", async () => {
-    const { ctx, page } = await open();
-    await page.goto(BASE + "/");
-    const before = await page.$$eval("video", (vs) => vs.map((v) => v.getAttribute("src")));
-    assert.deepEqual(before, [null, null, null], "videos must not load up front");
-    const attrs = await page.$$eval("video", (vs) => vs.map((v) => v.muted && v.hasAttribute("playsinline") && v.loop));
-    assert.ok(attrs.every(Boolean));
-    await page.locator("video").first().scrollIntoViewIfNeeded();
-    await page.waitForTimeout(1200);
-    assert.ok(await page.locator("video").first().getAttribute("src"));
-    const dims = await page.locator("video").first().evaluate((v) => v.videoWidth / v.videoHeight);
-    assert.ok(Math.abs(dims - 9 / 16) < 0.01, `9:16 expected, got ${dims}`);
-    await ctx.close();
-  });
-
-  await t("before/after slider follows the finger", async () => {
-    const { ctx, page } = await open();
-    await page.goto(BASE + "/");
-    const ba = page.locator("[data-ba]");
-    await ba.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(400);
-    const box = await ba.boundingBox();
-    await page.mouse.move(box.x + box.width * 0.5, box.y + box.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width * 0.2, box.y + box.height / 2, { steps: 5 });
-    await page.mouse.up();
-    const pos = await ba.evaluate((e) => parseFloat(e.style.getPropertyValue("--pos")));
-    assert.ok(pos > 15 && pos < 25, `pos ${pos}`);
-    await ba.locator("input").focus();
-    await page.keyboard.press("ArrowRight");
-    assert.ok(await ba.evaluate((e) => parseFloat(e.style.getPropertyValue("--pos"))) > pos);
-    assert.equal(await page.locator(".rating").count(), 0, "no stars without real reviews");
-    assert.equal(await page.locator("#reviews").count(), 0);
-    await ctx.close();
-  });
-
-  await t("FAQ opens", async () => {
-    const { ctx, page } = await open();
-    await page.goto(BASE + "/");
-    const d = page.locator(".faq details").first();
-    await d.locator("summary").click();
-    assert.ok(await d.evaluate((e) => e.open));
-    await ctx.close();
-  });
-
-  await t("basket: add, change quantity, subtotal, remove", async () => {
-    const { ctx, page } = await open();
-    await page.goto(BASE + "/");
-    await page.locator("[data-step='1']").first().click();
-    await page.locator("[data-add='form']").click();
-    await page.waitForURL("**/basket/");
-    assert.equal(await page.locator("[data-qty]").innerText(), "2");
-    assert.equal(await page.locator("[data-subtotal]").innerText(), "£85.20");
-    assert.equal(await page.locator("[data-basket-count]").innerText(), "2");
-    await page.locator(".line [data-step='1']").click();
-    assert.equal(await page.locator("[data-subtotal]").innerText(), "£127.80");
-    await page.screenshot({ path: `${OUT}/basket-390.png`, fullPage: true });
-    await page.locator("[data-remove]").click();
-    assert.ok(await page.locator("[data-when-empty]").isVisible());
-    await ctx.close();
-  });
-
-  await t("checkout: payments on, PayPal requested with the live client id, safe fallback when it cannot load", async () => {
-    const { ctx, page, fb } = await open();
-    await page.goto(BASE + "/");
-    await page.locator("[data-add='form']").click();
-    await page.waitForURL("**/basket/");
-    await page.goto(BASE + "/checkout/");
-
-    // The "not yet available" copy belongs to the switched-off state and must be gone.
-    assert.equal(await page.getByText("Checkout is not yet available.", { exact: true }).count(), 0);
-    assert.ok(await page.locator(".pay-secure").isVisible(), "the secure-payment line must be shown");
-
-    // Delivery is confirmed as free, so the total is final — no "+ delivery" placeholder.
-    assert.equal(await page.locator("[data-total]").innerText(), "£42.60");
-    assert.equal(await page.locator(".totals dd[data-free]").innerText(), "Free");
-
-    // On a phone the summary is below the buttons, so the amount must also sit next to them.
-    assert.equal(await page.locator("[data-total-inline]").innerText(), "£42.60");
-
-    // Reassurances are visible without scrolling past the buttons, and only claim what is backed up.
-    const assure = page.locator(".assure");
-    assert.equal(await assure.locator("li").count(), 4);
-    const assureText = await assure.innerText();
-    assert.match(assureText, /Handled by PayPal/);
-    assert.match(assureText, /never see your card number/i);
-    assert.match(assureText, /Free delivery/);
-    assert.match(assureText, /14 days to change your mind/);
-    assert.match(assureText, new RegExp("corpusenigma4@gmail\\.com"));
-
-    // One less thing to fill in: the only country we deliver to is stated, not selected.
-    assert.equal(await page.locator("#f-country").count(), 0, "the single-option country select must be gone");
-    assert.match(await page.locator(".field-static").innerText(), /United Kingdom/);
-
-    // The SDK request is intercepted and aborted by the harness, so this asserts what the
-    // browser asked PayPal for — never a real call.
-    const sdk = fb.find((u) => u.includes("/sdk/js"));
-    assert.ok(sdk, "the PayPal JS SDK must be requested on the checkout page");
-    assert.match(sdk, /client-id=BAAyFEsw/, "the live client id must be the one sent to PayPal");
-    assert.match(sdk, /currency=GBP/);
-    assert.match(sdk, /intent=capture/);
-    assert.ok(!/secret/i.test(sdk), "no secret may ever appear in the SDK URL");
-
-    // With PayPal unreachable the page must say so instead of leaving a dead button.
-    await page.locator("[data-pay-unavailable]").waitFor({ state: "visible", timeout: 10_000 });
-
-    await page.fill("#f-postcode", "sw1a1aa");
-    await page.locator("#f-postcode").blur();
-    assert.equal(await page.inputValue("#f-postcode"), "SW1A 1AA");
-
-    await page.fill("#f-email", "nope");
-    await page.locator("#f-email").blur();
-    assert.match(await page.locator("#e-email").innerText(), /valid email/);
-    // The error must clear while they type the fix, not only after leaving the field again.
-    await page.fill("#f-email", "someone@example.com");
-    assert.equal(await page.locator("#e-email").innerText(), "");
-    assert.equal(await page.locator("#f-email").getAttribute("aria-invalid"), "false");
-
-    await page.screenshot({ path: `${OUT}/checkout-390.png`, fullPage: true });
-    await ctx.close();
-  });
-
-  await t("basket: shows the grand total the buyer will actually pay", async () => {
-    const { ctx, page } = await open();
-    await page.goto(BASE + "/");
-    await page.locator("[data-add='form']").click();
-    await page.waitForURL("**/basket/");
-    assert.equal(await page.locator("[data-subtotal]").innerText(), "£42.60");
-    assert.equal(await page.locator(".totals dd[data-free]").innerText(), "Free");
-    assert.equal(await page.locator("[data-total]").innerText(), "£42.60");
-    await page.locator('[data-step="1"]').click();
-    assert.equal(await page.locator("[data-total]").innerText(), "£85.20");
-    await ctx.close();
-  });
-
-  await t("consent: Meta Pixel only after Accept; Purchase never sent", async () => {
-    const { ctx, page, fb } = await open();
-    await page.goto(BASE + "/");
-    await page.waitForTimeout(500);
-    assert.ok(await page.locator("#consent").isVisible());
-    assert.equal(fb.length, 0, "no Meta request before consent");
-    await page.locator("#consent-accept").click();
-    await page.waitForTimeout(500);
-    assert.ok(fb.some((u) => u.includes("fbevents.js")), "pixel loads after Accept");
-    const calls = await page.evaluate(() => (window.fbq?.queue ?? []).map((a) => [a[0], a[1]]));
-    assert.ok(calls.some(([m, e]) => m === "track" && e === "ViewContent"));
-    assert.ok(!calls.some(([, e]) => e === "Purchase"));
-    await page.reload();
-    assert.ok(!(await page.locator("#consent").isVisible()), "choice remembered");
-    await ctx.close();
-
-    const r = await open();
-    await r.page.goto(BASE + "/");
-    await r.page.locator("#consent-reject").click();
-    await r.page.locator("[data-add='form']").click();
-    await r.page.waitForURL("**/basket/");
-    assert.equal(r.fb.length, 0, "nothing sent after Reject");
-    await r.ctx.close();
-  });
-
-  await t("legal pages and contact load", async () => {
-    const { ctx, page } = await open();
-    for (const p of ["shipping", "returns", "privacy", "terms", "cookies", "contact"]) {
-      const res = await page.goto(`${BASE}/${p}/`);
-      assert.equal(res.status(), 200, p);
-      assert.ok((await page.locator("h1").innerText()).length > 3);
+  const recorrer = async (page) => {
+    for (let y = 0; y < 16000; y += 500) {
+      await page.evaluate((v) => window.scrollTo(0, v), y);
+      await page.waitForTimeout(35);
     }
-    assert.ok(await page.locator(`a[href="mailto:corpusenigma4@gmail.com"]`).first().isVisible());
+    await page.waitForTimeout(400);
+  };
+
+  /** ¿La tienda ya está configurada para recibir pedidos? Lo decide el botón de envío. */
+  const tiendaAbierta = await (async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/");
+    const abierta = await page.locator("[data-enviar]").isEnabled();
+    await ctx.close();
+    return abierta;
+  })();
+  console.log(`· Tienda ${tiendaAbierta ? "configurada: se prueba el pedido completo" : "sin configurar: se prueba el aviso de pedidos cerrados"}`);
+
+  /* ------------------------------------------------------------ portada */
+
+  await t("portada: carga en español de Ecuador y habla de contra entrega", async () => {
+    const { ctx, page, errores } = await abrir();
+    await page.goto(BASE + "/");
+    assert.equal(await page.locator("html").getAttribute("lang"), "es-EC");
+    assert.ok((await page.locator("h1").innerText()).length > 2);
+    const texto = (await page.locator("body").innerText()).toLowerCase();
+    for (const esperado of ["contra entrega", "whatsapp", "pagas", "ecuador"]) {
+      assert.ok(texto.includes(esperado), `falta "${esperado}" en la portada`);
+    }
+    assert.deepEqual(errores, []);
     await ctx.close();
   });
 
-  for (const w of [360, 390, 430, 768, 1440]) {
-    await t(`no horizontal scroll + screenshot at ${w}px`, async () => {
-      const mobile = w < 768;
-      const { ctx, page } = await open({ viewport: { width: w, height: mobile ? 844 : 900 }, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
-      await page.goto(BASE + "/");
-      await page.locator("#consent-reject").click();
-      await scrollAll(page);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      assert.ok(overflow <= 0, `overflow ${overflow}px`);
-      const broken = await page.$$eval("img", (imgs) => imgs.filter((i) => i.getAttribute("src") && i.complete && i.naturalWidth === 0).map((i) => i.src));
-      assert.deepEqual(broken, []);
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await page.waitForTimeout(300);
-      await page.screenshot({ path: `${OUT}/home-${w}.png`, fullPage: true });
+  await t("portada: no quedó nada de la tienda anterior del Reino Unido", async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/");
+    const texto = (await page.locator("body").innerText()).toLowerCase();
+    for (const prohibido of ["£", "basket", "christmas", "paypal", "gift set", "united kingdom", "delivery in"]) {
+      assert.ok(!texto.includes(prohibido), `aparece "${prohibido}", que es de la tienda vieja`);
+    }
+    assert.equal(await page.locator('img[alt*="paypal" i], img[alt*="visa" i]').count(), 0);
+    await ctx.close();
+  });
+
+  await t("portada: los tres pasos del contra entrega están visibles", async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/");
+    const pasos = page.locator(".pasos__item");
+    assert.equal(await pasos.count(), 3);
+    const texto = (await pasos.allInnerTexts()).join(" ").toLowerCase();
+    assert.ok(texto.includes("pagas al recibir"), "falta el paso de pagar al recibir");
+    await ctx.close();
+  });
+
+  /* ------------------------------------------------------------ galería */
+
+  await t("galería: existe y el visor a pantalla completa abre y cierra", async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/");
+    assert.ok(await page.locator("[data-galeria] [data-pista] figure").count() >= 1);
+    await page.locator("[data-lupa]").click();
+    await page.waitForTimeout(400);
+    assert.ok(await page.locator("[data-visor][open]").count() === 1, "el visor no abrió");
+    await page.locator("[data-cerrar]").click();
+    await page.waitForTimeout(400);
+    assert.ok(await page.locator("[data-visor][open]").count() === 0, "el visor no cerró");
+    await ctx.close();
+  });
+
+  /* --------------------------------------------------------- formulario */
+
+  await t("pedido: el formulario tiene todos los campos de entrega", async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/#pedido");
+    for (const campo of ["nombre", "celular", "provincia", "ciudad", "direccion", "referencia"]) {
+      assert.equal(await page.locator(`[name="${campo}"]`).count(), 1, `falta el campo ${campo}`);
+    }
+    // Las 24 provincias más la opción vacía.
+    assert.equal(await page.locator('[name="provincia"] option').count(), 25);
+    await ctx.close();
+  });
+
+  if (!tiendaAbierta) {
+    await t("pedido: avisa que todavía no se reciben pedidos y no engaña al visitante", async () => {
+      const { ctx, page } = await abrir();
+      await page.goto(BASE + "/#pedido");
+      assert.ok(await page.locator(".pedido__cerrado").isVisible(), "falta el aviso de pedidos cerrados");
+      assert.ok(await page.locator("[data-enviar]").isDisabled(), "el botón debería estar desactivado");
       await ctx.close();
     });
   }
 
-  await browser.close();
+  await t("pedido: validación de campos vacíos en español", async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/#pedido");
+    // En vista previa el botón puede estar desactivado: lo habilitamos para probar la validación.
+    await page.locator("[data-enviar]").evaluate((b) => b.removeAttribute("disabled"));
+    await page.locator("[data-enviar]").click();
+    await page.waitForTimeout(300);
+    for (const campo of ["nombre", "celular", "provincia", "ciudad", "direccion", "referencia", "acepta"]) {
+      const texto = await page.locator(`[data-error="${campo}"]`).innerText();
+      assert.ok(texto.trim().length > 0, `el campo ${campo} no mostró error`);
+    }
+    await ctx.close();
+  });
+
+  await t("pedido: el celular mal escrito se rechaza y el bien escrito se acepta", async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/#pedido");
+    await page.locator("[data-enviar]").evaluate((b) => b.removeAttribute("disabled"));
+
+    await page.locator('[name="celular"]').fill("12345");
+    await page.locator("[data-enviar]").click();
+    await page.waitForTimeout(250);
+    assert.match(await page.locator('[data-error="celular"]').innerText(), /09/);
+
+    await page.locator('[name="celular"]').fill("+593 99 123 4567");
+    await page.locator("[data-enviar]").click();
+    await page.waitForTimeout(250);
+    assert.equal((await page.locator('[data-error="celular"]').innerText()).trim(), "");
+    await ctx.close();
+  });
+
+  await t("pedido: Galápagos se rechaza por no tener cobertura contra entrega", async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/#pedido");
+    await page.locator("[data-enviar]").evaluate((b) => b.removeAttribute("disabled"));
+    await page.locator('[name="provincia"]').selectOption("Galápagos");
+    await page.locator("[data-enviar]").click();
+    await page.waitForTimeout(250);
+    assert.match(await page.locator('[data-error="provincia"]').innerText(), /contra entrega/i);
+    await ctx.close();
+  });
+
+  if (tiendaAbierta) {
+    await t("pedido: un pedido válido arma el enlace de WhatsApp con todos los datos", async () => {
+      const { ctx, page } = await abrir();
+      await page.goto(BASE + "/#pedido");
+
+      await page.locator('[name="nombre"]').fill("Juan Pérez");
+      await page.locator('[name="celular"]').fill("0991234567");
+      await page.locator('[name="provincia"]').selectOption("Pichincha");
+      await page.locator('[name="ciudad"]').fill("Quito");
+      await page.locator('[name="direccion"]').fill("Av. Amazonas N34-120 y Juan Pablo Sanz");
+      await page.locator('[name="referencia"]').fill("Edificio blanco junto a la farmacia");
+      await page.locator('[name="acepta"]').check();
+
+      // Interceptamos la pestaña de WhatsApp para leer el mensaje sin salir de la prueba.
+      await page.evaluate(() => {
+        window.__wa = null;
+        window.open = (url) => { window.__wa = url; return null; };
+      });
+
+      await page.locator("[data-enviar]").click();
+      await page.waitForURL(/pedido-recibido/, { timeout: 5000 });
+
+      const enlace = await page.evaluate(() => sessionStorage.getItem("rg-pedido-v1"));
+      const pedido = JSON.parse(enlace);
+      assert.match(pedido.numero, /^RG-\d{6}-[A-Z2-9]{5}$/);
+      assert.match(pedido.enlace, /^https:\/\/wa\.me\/593\d{9}\?text=/);
+      for (const dato of ["Juan", "099", "Pichincha", "Quito", "Amazonas", "contra"]) {
+        assert.ok(decodeURIComponent(pedido.enlace).includes(dato), `falta "${dato}" en el mensaje`);
+      }
+      await ctx.close();
+    });
+
+    await t("confirmación: muestra el número y vuelve a ofrecer el envío por WhatsApp", async () => {
+      const { ctx, page } = await abrir();
+      await page.goto(BASE + "/pedido-recibido/?n=RG-261217-ABCDE");
+      await page.waitForTimeout(300);
+      assert.match(await page.locator("body").innerText(), /RG-261217-ABCDE/);
+      await ctx.close();
+    });
+  }
+
+  /* ------------------------------------------------------ otras páginas */
+
+  await t("páginas legales: las cuatro cargan y marcan lo que falta por confirmar", async () => {
+    const { ctx, page } = await abrir();
+    for (const slug of ["envios", "devoluciones", "terminos", "privacidad"]) {
+      const r = await page.goto(`${BASE}/${slug}/`);
+      assert.equal(r.status(), 200, `/${slug}/ devolvió ${r.status()}`);
+      assert.ok((await page.locator("h1").innerText()).length > 3, `/${slug}/ sin título`);
+    }
+    // Los términos deben declarar quién vende, aunque todavía esté por confirmar.
+    await page.goto(`${BASE}/terminos/`);
+    assert.ok((await page.locator("body").innerText()).toLowerCase().includes("vendedor"));
+    await ctx.close();
+  });
+
+  await t("contacto y 404 funcionan", async () => {
+    const { ctx, page } = await abrir();
+    assert.equal((await page.goto(BASE + "/contacto/")).status(), 200);
+    await page.goto(BASE + "/no-existe-esta-pagina/");
+    assert.match(await page.locator("body").innerText(), /no existe/i);
+    await ctx.close();
+  });
+
+  await t("robots.txt y sitemap.xml se publican", async () => {
+    const robots = await (await fetch(BASE + "/robots.txt")).text();
+    assert.match(robots, /Sitemap:/);
+    assert.match(robots, /Disallow: \/pedido-recibido\//);
+    const mapa = await (await fetch(BASE + "/sitemap.xml")).text();
+    assert.match(mapa, /<urlset/);
+    assert.ok(!mapa.includes("pedido-recibido"), "la confirmación no debe estar en el sitemap");
+  });
+
+  await t("preguntas frecuentes: se abren y responden sobre el pago", async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/");
+    const primera = page.locator(".faq details").first();
+    await primera.locator("summary").click();
+    await page.waitForTimeout(250);
+    assert.ok(await primera.locator("p").isVisible(), "la respuesta no se abrió");
+    await ctx.close();
+  });
+
+  /* --------------------------------------------- maquetación y capturas */
+
+  for (const [nombre, ancho, alto] of [["movil", 390, 844], ["tablet", 820, 1180], ["escritorio", 1440, 900]]) {
+    await t(`sin scroll horizontal en ${nombre} (${ancho} px)`, async () => {
+      const { ctx, page } = await abrir({ viewport: { width: ancho, height: alto } });
+      await page.goto(BASE + "/");
+      await recorrer(page);
+      const desborde = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert.ok(desborde <= 1, `la página se desborda ${desborde} px a lo ancho`);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(250);
+      await page.screenshot({ path: `${CAPTURAS}/${nombre}-portada.png`, fullPage: false });
+      await page.goto(BASE + "/#pedido");
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: `${CAPTURAS}/${nombre}-pedido.png`, fullPage: false });
+      await ctx.close();
+    });
+  }
+
+  await t("captura completa de la portada", async () => {
+    const { ctx, page } = await abrir({ viewport: { width: 1280, height: 900 } });
+    await page.goto(BASE + "/");
+    await recorrer(page);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: `${CAPTURAS}/portada-completa.png`, fullPage: true });
+    await ctx.close();
+  });
+
+  await navegador.close();
 } finally {
-  server.kill();
-  stop();
+  servidor.kill("SIGTERM");
+  parar();
 }
-if (failures) { console.error(`\n${failures} test(s) failed`); process.exit(1); }
-console.log("\nAll browser tests passed");
+
+console.log(fallos === 0 ? "\nTodas las pruebas de navegador pasaron." : `\n${fallos} prueba(s) fallaron.`);
+process.exit(fallos === 0 ? 0 : 1);
