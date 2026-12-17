@@ -96,7 +96,9 @@ p { margin: 0; }
 .cinta { background: var(--tinta); color: var(--crema); font-size: 13px; text-align: center; padding: 9px var(--margen); letter-spacing: .02em; }
 .cinta svg { vertical-align: -3px; margin-right: 7px; }
 
-.cabecera { background: rgb(250 248 244 / 92%); backdrop-filter: saturate(150%) blur(10px); -webkit-backdrop-filter: saturate(150%) blur(10px); border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 40; }
+/* Casi opaca a propósito: con 92 % el texto de abajo se transparentaba en los
+   navegadores sin backdrop-filter (varios Android). El desenfoque es solo un extra. */
+.cabecera { background: rgb(250 248 244 / 98%); backdrop-filter: saturate(150%) blur(10px); -webkit-backdrop-filter: saturate(150%) blur(10px); border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 40; }
 .cabecera__in { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 14px; }
 .marca { display: inline-flex; align-items: center; min-height: 48px; min-width: 0; text-decoration: none; color: var(--tinta); }
 .marca__logo { height: 38px; width: auto; }
