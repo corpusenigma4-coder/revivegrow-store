@@ -6,13 +6,15 @@
  */
 import { Image } from "astro:assets";
 import { imagen, ALT } from "../config/media";
+const antes = imagen("antes");
+const despues = imagen("despues");
 ---
-<div class="comparar" data-comparar>
+<div class="comparar" data-comparar style={`--comparar-ratio: ${despues.width} / ${despues.height}`}>
   <div class="comparar__base">
-    <Image src={imagen("despues")} alt={ALT.despues} widths={[420, 640, 900]} sizes="(min-width: 900px) 420px, 100vw" loading="lazy" quality={80} />
+    <Image src={despues} alt={ALT.despues} widths={[420, 640, 900]} sizes="(min-width: 900px) 420px, 100vw" loading="lazy" quality={80} />
   </div>
   <div class="comparar__encima" data-encima>
-    <Image src={imagen("antes")} alt={ALT.antes} widths={[420, 640, 900]} sizes="(min-width: 900px) 420px, 100vw" loading="lazy" quality={80} />
+    <Image src={antes} alt={ALT.antes} widths={[420, 640, 900]} sizes="(min-width: 900px) 420px, 100vw" loading="lazy" quality={80} />
   </div>
   <div class="comparar__linea" data-linea aria-hidden="true"></div>
   <input class="comparar__rango" type="range" min="0" max="100" value="50" step="1"
@@ -22,7 +24,7 @@ import { imagen, ALT } from "../config/media";
 </div>
 
 <style>
-  .comparar { position: relative; aspect-ratio: 1 / 1; border-radius: var(--radio-g); overflow: hidden; background: var(--arena); box-shadow: var(--sombra); }
+  .comparar { position: relative; aspect-ratio: var(--comparar-ratio, 1 / 1); border-radius: var(--radio-g); overflow: hidden; background: var(--arena); box-shadow: var(--sombra); }
   .comparar__base, .comparar__encima { position: absolute; inset: 0; }
   .comparar__base :global(img), .comparar__encima :global(img) { width: 100%; height: 100%; object-fit: cover; }
   /* Sin JS no se recorta nada: se ve la imagen «después» y la de arriba tapada al 50 %. */

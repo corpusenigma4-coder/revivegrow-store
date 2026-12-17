@@ -88,7 +88,7 @@ export const PRODUCTO = {
     activa: true,
     etiqueta: "Desliza para comparar",
     titulo: "De aguantar el cólico a poder seguir tu día.",
-    texto: "El mismo día, con el cinturón puesto debajo de la ropa.",
+    texto: "El mismo día, con el cinturón térmico puesto.",
     /** Aviso obligatorio: las imágenes son ilustrativas y el calor no es un tratamiento médico. */
     aviso:
       "Imágenes de referencia. El calor local alivia la molestia, no es un tratamiento médico y la experiencia varía en cada persona. Si tus cólicos son muy fuertes, consulta con tu médico.",

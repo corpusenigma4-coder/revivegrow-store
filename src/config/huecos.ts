@@ -82,16 +82,16 @@ export const HUECOS_DETALLE: Hueco[] = [
   {
     nombre: "antes",
     donde: "Lado izquierdo del comparador antes/después.",
-    proporcion: "cuadrada 1:1",
-    minimo: "1200 × 1200 px, mismo encuadre que «despues»",
+    proporcion: "4:3 horizontal",
+    minimo: "Mismas dimensiones y encuadre que «despues»",
     alt: "Una mujer con cólico menstrual, encogida en el sofá",
   },
   {
     nombre: "despues",
     donde: "Lado derecho del comparador antes/después.",
-    proporcion: "cuadrada 1:1",
-    minimo: "1200 × 1200 px, mismo encuadre que «antes»",
-    alt: "La misma mujer, aliviada y de pie, con el cinturón térmico puesto",
+    proporcion: "4:3 horizontal",
+    minimo: "Mismas dimensiones y encuadre que «antes»",
+    alt: "La misma mujer sentada en el sofá, sonriente, con la faja térmica y una taza entre las manos",
   },
   {
     nombre: "cierre",
