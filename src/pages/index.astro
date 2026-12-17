@@ -4,13 +4,15 @@ import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Galeria from "../components/Galeria.astro";
 import AntesDespues from "../components/AntesDespues.astro";
+import PiezaPorPieza from "../components/PiezaPorPieza.astro";
 import Demostracion from "../components/Demostracion.astro";
 import ComoFunciona from "../components/ComoFunciona.astro";
+import Confianza from "../components/Confianza.astro";
 import Resenas from "../components/Resenas.astro";
 import FormularioPedido from "../components/FormularioPedido.astro";
 import { TIENDA } from "../config/tienda";
 import { PRODUCTO, paquetes, tienePrecio } from "../config/producto";
-import { imagen, tieneImagen, ALT } from "../config/media";
+import { imagenCuadrada, ALT } from "../config/media";
 import { formatoUSD, costoEnvio, textoEnvio } from "../lib/pedido";
 import { FAQ } from "../data/faq";
 import { resumenResenas } from "../data/resenas";
@@ -21,6 +23,10 @@ const precio = PRODUCTO.precioCentavos !== null ? formatoUSD(PRODUCTO.precioCent
 const envio = costoEnvio(null);
 const envioGratis = envio.estado === "definido" && envio.centavos === 0;
 const resumen = resumenResenas();
+
+/* Para la sección del estuche y el cierre usamos cuadradas distintas de la portada. */
+const fotoEstuche = imagenCuadrada("producto-4");
+const fotoCierre = imagenCuadrada("cierre");
 
 const jsonLd = tienePrecio()
   ? [{
@@ -37,12 +43,15 @@ const jsonLd = tienePrecio()
         availability: "https://schema.org/InStock",
         url: TIENDA.url,
       },
+      ...(resumen
+        ? { aggregateRating: { "@type": "AggregateRating", ratingValue: resumen.promedio.toFixed(1), reviewCount: resumen.total } }
+        : {}),
     }]
   : [];
 ---
 <Base
-  titulo={`${PRODUCTO.nombre} | ${TIENDA.marca} Ecuador`}
-  descripcion={`${PRODUCTO.gancho} Pago contra entrega en todo el ${TIENDA.pais}. Entrega en ${TIENDA.envio.plazo}.`}
+  titulo={`${PRODUCTO.nombre} | Pago contra entrega en Ecuador`}
+  descripcion={`${PRODUCTO.gancho} Faja térmica con power bank y 15 parches. Pago contra entrega en todo el ${TIENDA.pais}, entrega en ${TIENDA.envio.plazo}.`}
   jsonLd={jsonLd}
 >
   <!-- 1 · Producto -->
@@ -75,13 +84,13 @@ const jsonLd = tienePrecio()
         </div>
 
         <ul class="garantias">
-          <li><Icon name="efectivo" size={19} /> Pagas cuando lo recibes, en efectivo</li>
-          <li><Icon name="camion" size={19} /> {envioGratis ? "Envío gratis" : `Envío: ${textoEnvio(envio)}`} · {TIENDA.envio.plazo}</li>
-          <li><Icon name="whatsapp" size={19} /> Confirmamos por WhatsApp antes de despachar</li>
+          <li><Icon name="efectivo" size={19} /> <span><strong>Pagas al recibir</strong>, en efectivo y en tu puerta</span></li>
+          <li><Icon name="camion" size={19} /> <span>{envioGratis ? "Envío gratis" : `Envío: ${textoEnvio(envio)}`} · entrega en {TIENDA.envio.plazo}</span></li>
+          <li><Icon name="caja" size={19} /> <span>Lo revisas delante del repartidor antes de pagar</span></li>
         </ul>
 
         <a class="btn btn--principal btn--bloque" href="#pedido">Pedir ahora</a>
-        <p class="portada__nota chico suave">Sin tarjeta y sin transferencias por adelantado.</p>
+        <p class="portada__nota chico suave">Sin tarjeta, sin transferencias y sin pagar por adelantado.</p>
       </div>
     </div>
   </section>
@@ -93,7 +102,7 @@ const jsonLd = tienePrecio()
       <ul class="beneficios">
         {PRODUCTO.beneficios.map((b) => (
           <li data-aparecer>
-            <span class="beneficios__icono"><Icon name={b.icono as "chispa"} size={24} /></span>
+            <span class="beneficios__icono"><Icon name={b.icono as "calor"} size={24} /></span>
             <h3>{b.titulo}</h3>
             <p class="suave chico">{b.texto}</p>
           </li>
@@ -102,31 +111,8 @@ const jsonLd = tienePrecio()
     </div>
   </section>
 
-  <!-- 3 · Detalle uno -->
-  <section class="seccion" aria-labelledby="detalle1-titulo">
-    <div class="contenedor dos-columnas">
-      <div class="dos-columnas__media" data-aparecer>
-        <Image src={imagen("detalle-1")} alt={ALT["detalle-1"]} widths={[420, 640, 900]}
-          sizes="(min-width: 900px) 480px, 100vw" loading="lazy" quality={80} class="ficha-visual" />
-      </div>
-      <div class="dos-columnas__texto" data-aparecer>
-        <span class="etiqueta">{PRODUCTO.detalleUno.etiqueta}</span>
-        <h2 id="detalle1-titulo">{PRODUCTO.detalleUno.titulo}</h2>
-        <p class="entrada suave">{PRODUCTO.detalleUno.texto}</p>
-        <ul class="puntos">
-          {PRODUCTO.detalleUno.puntos.map((p) => (
-            <li>
-              <span class="puntos__icono"><Icon name="check" size={15} /></span>
-              <span><strong>{p.titulo}</strong><span class="suave">{p.texto}</span></span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 · Antes y después -->
-  {PRODUCTO.antesDespues.activa && tieneImagen("antes") && tieneImagen("despues") && (
+  <!-- 3 · Antes y después -->
+  {PRODUCTO.antesDespues.activa && (
     <section class="seccion seccion--arena" aria-labelledby="comparar-titulo">
       <div class="contenedor dos-columnas">
         <div class="dos-columnas__media" data-aparecer>
@@ -142,53 +128,51 @@ const jsonLd = tienePrecio()
     </section>
   )}
 
-  <!-- 5 · Detalle dos -->
-  <section class="seccion" aria-labelledby="detalle2-titulo">
+  <!-- 4 · Pieza por pieza (las infografías del proveedor, enteras) -->
+  <PiezaPorPieza />
+
+  <!-- 5 · Míralo funcionando (los videos) -->
+  <Demostracion />
+
+  <!-- 6 · El estuche y qué trae el paquete -->
+  <section class="seccion" aria-labelledby="estuche-titulo">
     <div class="contenedor dos-columnas dos-columnas--volteado">
       <div class="dos-columnas__media" data-aparecer>
-        <Image src={imagen("detalle-2")} alt={ALT["detalle-2"]} widths={[420, 640, 900]}
-          sizes="(min-width: 900px) 480px, 100vw" loading="lazy" quality={80} class="ficha-visual" />
-        {tieneImagen("detalle-3") && (
-          <Image src={imagen("detalle-3")} alt={ALT["detalle-3"]} widths={[420, 640, 900]}
-            sizes="(min-width: 900px) 480px, 100vw" loading="lazy" quality={80} class="ficha-visual" />
-        )}
+        <Image src={fotoEstuche} alt={ALT["producto-4"] ?? "El estuche en la mano"} widths={[420, 640, 900]}
+          sizes="(min-width: 900px) 440px, 100vw" loading="lazy" quality={82} />
       </div>
       <div class="dos-columnas__texto" data-aparecer>
         <span class="etiqueta">{PRODUCTO.detalleDos.etiqueta}</span>
-        <h2 id="detalle2-titulo">{PRODUCTO.detalleDos.titulo}</h2>
+        <h2 id="estuche-titulo">{PRODUCTO.detalleDos.titulo}</h2>
         <p class="entrada suave">{PRODUCTO.detalleDos.texto}</p>
-        <ul class="puntos">
-          {PRODUCTO.detalleDos.puntos.map((p) => (
-            <li>
-              <span class="puntos__icono"><Icon name="check" size={15} /></span>
-              <span><strong>{p.titulo}</strong><span class="suave">{p.texto}</span></span>
-            </li>
-          ))}
-        </ul>
+
         {PRODUCTO.contenido.length > 0 && (
-          <ul class="contenido">
-            {PRODUCTO.contenido.map((c) => (
-              <li><span class="contenido__cantidad">{c.cantidad}×</span> {c.articulo}</li>
-            ))}
-          </ul>
+          <>
+            <h3 class="contenido__titulo">Qué llega en tu paquete</h3>
+            <ul class="contenido">
+              {PRODUCTO.contenido.map((c) => (
+                <li><span class="contenido__cantidad">{c.cantidad}×</span> {c.articulo}</li>
+              ))}
+            </ul>
+          </>
         )}
       </div>
     </div>
   </section>
 
-  <!-- 6 · Míralo funcionando (los tres videos) -->
-  <Demostracion />
-
   <!-- 7 · Cómo funciona el contra entrega -->
   <ComoFunciona />
 
-  <!-- 8 · Reseñas (solo si hay reseñas reales) -->
+  <!-- 8 · Por qué pedir sin miedo -->
+  <Confianza />
+
+  <!-- 9 · Reseñas (solo si hay reseñas reales) -->
   <Resenas />
 
-  <!-- 9 · El pedido -->
+  <!-- 10 · El pedido -->
   <FormularioPedido />
 
-  <!-- 10 · Preguntas -->
+  <!-- 11 · Preguntas -->
   <section class="seccion seccion--blanca" aria-labelledby="faq-titulo">
     <div class="contenedor angosto">
       <div class="seccion__cabeza centrado">
@@ -206,12 +190,12 @@ const jsonLd = tienePrecio()
     </div>
   </section>
 
-  <!-- 11 · Cierre -->
+  <!-- 12 · Cierre -->
   <section class="seccion seccion--honda cierre" aria-labelledby="cierre-titulo" data-cierre>
     <div class="contenedor cierre__grid">
       <div class="cierre__media" data-aparecer>
-        <Image src={imagen("cierre")} alt={ALT.cierre} widths={[360, 560, 760]}
-          sizes="(min-width: 768px) 380px, 88vw" loading="lazy" quality={80} />
+        <Image src={fotoCierre} alt={ALT.cierre ?? "El kit listo para enviar"} widths={[360, 560, 760]}
+          sizes="(min-width: 768px) 380px, 88vw" loading="lazy" quality={82} />
       </div>
       <div class="cierre__texto" data-aparecer>
         <span class="etiqueta">Listo para enviarte</span>
@@ -254,9 +238,9 @@ const jsonLd = tienePrecio()
   .precio__valor { font-size: 34px; font-weight: 600; letter-spacing: -.01em; }
   .precio__antes { color: var(--suave); text-decoration: line-through; font-size: 18px; }
 
-  .garantias { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 10px; font-size: 15px; }
+  .garantias { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 11px; font-size: 15px; }
   .garantias li { display: flex; gap: 11px; align-items: flex-start; }
-  .garantias :global(svg) { color: var(--acento); flex: none; margin-top: 2px; }
+  .garantias :global(svg) { color: var(--acento); flex: none; margin-top: 3px; }
   .portada__nota { margin-top: 11px; text-align: center; }
 
   @media (min-width: 960px) {
@@ -266,33 +250,33 @@ const jsonLd = tienePrecio()
   }
 
   /* 2 · Beneficios */
-  .beneficios { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+  .beneficios { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
   .beneficios li { text-align: center; }
   .beneficios__icono { display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 50%;
     background: var(--acento-tenue); color: var(--acento); margin-bottom: 14px; }
   .beneficios h3 { font-size: 19px; }
   .beneficios p { margin-top: 7px; }
-  @media (min-width: 760px) { .beneficios { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 32px; } }
+  @media (min-width: 620px) { .beneficios { grid-template-columns: repeat(2, 1fr); gap: 30px; } }
+  @media (min-width: 1000px) { .beneficios { grid-template-columns: repeat(4, 1fr); gap: 28px; } }
 
-  /* 3 y 5 · Dos columnas */
+  /* 3 y 6 · Dos columnas */
   .dos-columnas { display: grid; gap: 34px; align-items: center; }
   .dos-columnas__media :global(img) { width: 100%; border-radius: var(--radio-g); aspect-ratio: 1; object-fit: cover; background: var(--arena); }
-  .dos-columnas__media :global(img.ficha-visual) { aspect-ratio: auto; height: auto; object-fit: contain; }
-  .dos-columnas__media :global(img.ficha-visual + img.ficha-visual) { margin-top: 16px; }
   .dos-columnas__texto h2 { margin-top: 10px; }
   .entrada { margin-top: 14px; font-size: 17px; max-width: 46ch; }
-  .dos-columnas__texto .puntos { margin-top: 24px; }
   @media (min-width: 900px) {
     .dos-columnas { grid-template-columns: 440px 1fr; gap: 68px; max-width: 1020px; margin-inline: auto; }
     .dos-columnas--volteado { grid-template-columns: 1fr 440px; }
     .dos-columnas--volteado .dos-columnas__media { order: 2; }
   }
 
-  .contenido { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 9px; }
+  .contenido__titulo { font-family: var(--sans); font-size: 13px; letter-spacing: .13em; text-transform: uppercase;
+    color: var(--suave); font-weight: 600; margin-top: 28px; }
+  .contenido { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 9px; }
   .contenido li { padding: 12px 16px; background: var(--blanco); border: 1px solid var(--linea); border-radius: 12px; font-size: 15px; }
   .contenido__cantidad { font-weight: 700; color: var(--acento); margin-right: 4px; }
 
-  /* 9 · FAQ */
+  /* 10 · FAQ */
   .faq { border-top: 1px solid var(--linea); }
   .faq details { border-bottom: 1px solid var(--linea); }
   .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
@@ -302,17 +286,17 @@ const jsonLd = tienePrecio()
   .faq details[open] summary :global(svg) { transform: rotate(45deg); }
   .faq details p { padding: 0 2px 20px; color: var(--suave); }
 
-  /* 10 · Cierre */
+  /* 11 · Cierre */
   .cierre__grid { display: grid; gap: 28px; align-items: center; max-width: 880px; margin-inline: auto; }
   .cierre__media :global(img) { width: 100%; max-width: 380px; margin-inline: auto; border-radius: var(--radio-g); aspect-ratio: 1; object-fit: cover; }
   .cierre__texto h2 { margin-top: 10px; }
   .cierre__precio { font-size: 30px; font-weight: 600; margin: 10px 0 6px; }
-  .cierre__envio { display: flex; align-items: center; gap: 9px; font-size: 15px; color: #d4e0d8; margin-bottom: 22px; }
+  .cierre__envio { display: flex; align-items: center; gap: 9px; font-size: 15px; color: #e6d3d6; margin-bottom: 22px; }
   @media (min-width: 768px) { .cierre__grid { grid-template-columns: 380px 1fr; gap: 50px; } }
 
   /* Barra fija */
   .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgb(255 255 255 / 97%); border-top: 1px solid var(--linea);
-    padding: 10px var(--margen) calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 24px rgb(31 29 27 / 8%);
+    padding: 10px var(--margen) calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 24px rgb(36 27 29 / 8%);
     transform: translateY(110%); transition: transform .25s ease; }
   .barra.puesta { transform: none; }
   .barra__in { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 560px; margin-inline: auto; }
@@ -344,7 +328,6 @@ const jsonLd = tienePrecio()
       document.body.style.setProperty("--barra-h", puesta && innerWidth < 960 ? `${barra.offsetHeight}px` : "0px");
     };
 
-    // «Arriba» = todavía se ve la portada, donde ya hay un botón de pedir.
     const portada = document.querySelector(".portada");
     if (portada) new IntersectionObserver(([e]) => { arriba = e.isIntersecting; actualizar(); }).observe(portada);
     if (pedido) new IntersectionObserver(([e]) => { pedidoVisible = e.isIntersecting; actualizar(); }).observe(pedido);

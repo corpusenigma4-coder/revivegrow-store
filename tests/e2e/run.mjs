@@ -123,6 +123,77 @@ try {
     await ctx.close();
   });
 
+  await t("pieza por pieza: las infografías se publican enteras y con texto real", async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/#piezas");
+    const laminas = page.locator(".pieza__lamina img");
+    assert.ok(await laminas.count() >= 1, "no hay infografías");
+    // El texto tiene que existir como texto, no solo dentro de la imagen.
+    const texto = (await page.locator("#piezas").innerText()).toLowerCase();
+    for (const esperado of ["faja térmica", "estuche", "parches", "12 horas", "power bank"]) {
+      assert.ok(texto.includes(esperado), `falta "${esperado}" como texto en la sección`);
+    }
+    await ctx.close();
+  });
+
+  await t("galería: solo fotos cuadradas, sin banners deformados", async () => {
+    const { ctx, page } = await abrir({ viewport: { width: 1280, height: 900 } });
+    await page.goto(BASE + "/");
+    const formatos = await page.locator("[data-galeria] [data-pista] img").evaluateAll((imgs) =>
+      imgs.map((i) => i.naturalWidth / i.naturalHeight),
+    );
+    assert.ok(formatos.length >= 1, "la galería está vacía");
+    for (const r of formatos) {
+      assert.ok(r > 0.8 && r < 1.25, `hay una foto de formato ${r.toFixed(2)} en la galería cuadrada`);
+    }
+    await ctx.close();
+  });
+
+  await t("galería: no repite la misma imagen dos veces", async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/");
+    const fuentes = await page.locator("[data-galeria] [data-pista] img").evaluateAll((imgs) =>
+      imgs.map((i) => i.currentSrc || i.src),
+    );
+    assert.equal(new Set(fuentes).size, fuentes.length, "la galería muestra imágenes repetidas");
+    await ctx.close();
+  });
+
+  await t("videos: se publican con póster y sin descargar hasta verse", async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/");
+    const videos = page.locator("[data-video] video");
+    const total = await videos.count();
+    assert.ok(total >= 1, "no hay videos publicados");
+    for (let i = 0; i < total; i++) {
+      assert.ok(await videos.nth(i).getAttribute("poster"), `el video ${i + 1} no tiene póster`);
+      assert.equal(await videos.nth(i).getAttribute("preload"), "none", "el video se descarga sin necesidad");
+    }
+    await ctx.close();
+  });
+
+  await t("confianza: explica el trato sin inventar prueba social", async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/#confianza");
+    const texto = (await page.locator("#confianza").innerText()).toLowerCase();
+    for (const esperado of ["no pagas nada hoy", "revisas antes de pagar", "garantía"]) {
+      assert.ok(texto.includes(esperado), `falta "${esperado}" en la sección de confianza`);
+    }
+    await ctx.close();
+  });
+
+  await t("sin reseñas reales no se inventan estrellas en ninguna parte", async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/");
+    const cuerpo = await page.locator("body").innerText();
+    const hayResenas = (await page.locator("#resenas").count()) > 0;
+    if (!hayResenas) {
+      assert.ok(!cuerpo.includes("★"), "aparecen estrellas sin que haya reseñas cargadas");
+      assert.doesNotMatch(cuerpo, /\b\d[.,]\d\s*(de 5|\/\s*5|estrellas)/i, "aparece una calificación inventada");
+    }
+    await ctx.close();
+  });
+
   /* --------------------------------------------------------- formulario */
 
   await t("pedido: el formulario tiene todos los campos de entrega", async () => {
