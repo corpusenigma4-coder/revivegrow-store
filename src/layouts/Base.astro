@@ -23,7 +23,7 @@ const { titulo, descripcion, noindex = false, jsonLd = [] } = Astro.props;
 
 const origen = Astro.site ?? new URL(TIENDA.url);
 const canonica = new URL(Astro.url.pathname, origen).href;
-const og = await getImage({ src: imagen("producto-1"), width: 1200, height: 1200, format: "jpg", quality: 82 });
+const og = await getImage({ src: imagen("producto-2"), width: 1200, height: 1200, format: "jpg", quality: 82 });
 const ogImagen = new URL(og.src, origen).href;
 ---
 <!doctype html>

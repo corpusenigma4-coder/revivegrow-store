@@ -128,6 +128,7 @@ p { margin: 0; }
 
 /* ------------------------------------------------------------- pie */
 .pie { background: var(--tinta); color: #e7e2db; padding: 54px 0 34px; font-size: 15px; }
+.pie .marca__logo { height: 52px; padding: 6px 10px; background: var(--crema); border-radius: 8px; }
 .pie a { color: #f2ede6; }
 .pie__grid { display: grid; gap: 30px; }
 .pie__marca p { margin-top: 12px; color: #c4bdb4; max-width: 34ch; }

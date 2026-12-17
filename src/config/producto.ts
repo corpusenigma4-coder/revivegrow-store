@@ -119,18 +119,18 @@ export const PRODUCTO = {
    */
   videos: [
     {
-      activo: false,
+      activo: true,
       archivo: "/media/video-1.mp4",
       poster: "/media/video-1-poster.jpg",
-      etiqueta: "Cómo se pone el cinturón",
-      pie: "Se ajusta con el velcro, sobre la ropa o sobre la piel.",
+      etiqueta: "Cómo usar la faja térmica",
+      pie: "Conecta la batería, enciende la faja y ajústala con el velcro.",
     },
     {
-      activo: false,
+      activo: true,
       archivo: "/media/video-2.mp4",
       poster: "/media/video-2-poster.jpg",
-      etiqueta: "Cómo se conecta la batería",
-      pie: "Funciona con la batería incluida: calienta sin estar enchufada a la pared.",
+      etiqueta: "Parches térmicos",
+      pie: "Sigue siempre las instrucciones de aplicación del fabricante.",
     },
     {
       activo: false,

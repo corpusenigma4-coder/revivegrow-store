@@ -10,7 +10,7 @@ import Resenas from "../components/Resenas.astro";
 import FormularioPedido from "../components/FormularioPedido.astro";
 import { TIENDA } from "../config/tienda";
 import { PRODUCTO, paquetes, tienePrecio } from "../config/producto";
-import { imagen, ALT } from "../config/media";
+import { imagen, tieneImagen, ALT } from "../config/media";
 import { formatoUSD, costoEnvio, textoEnvio } from "../lib/pedido";
 import { FAQ } from "../data/faq";
 import { resumenResenas } from "../data/resenas";
@@ -107,7 +107,7 @@ const jsonLd = tienePrecio()
     <div class="contenedor dos-columnas">
       <div class="dos-columnas__media" data-aparecer>
         <Image src={imagen("detalle-1")} alt={ALT["detalle-1"]} widths={[420, 640, 900]}
-          sizes="(min-width: 900px) 480px, 100vw" loading="lazy" quality={80} />
+          sizes="(min-width: 900px) 480px, 100vw" loading="lazy" quality={80} class="ficha-visual" />
       </div>
       <div class="dos-columnas__texto" data-aparecer>
         <span class="etiqueta">{PRODUCTO.detalleUno.etiqueta}</span>
@@ -126,7 +126,7 @@ const jsonLd = tienePrecio()
   </section>
 
   <!-- 4 · Antes y después -->
-  {PRODUCTO.antesDespues.activa && (
+  {PRODUCTO.antesDespues.activa && tieneImagen("antes") && tieneImagen("despues") && (
     <section class="seccion seccion--arena" aria-labelledby="comparar-titulo">
       <div class="contenedor dos-columnas">
         <div class="dos-columnas__media" data-aparecer>
@@ -147,7 +147,11 @@ const jsonLd = tienePrecio()
     <div class="contenedor dos-columnas dos-columnas--volteado">
       <div class="dos-columnas__media" data-aparecer>
         <Image src={imagen("detalle-2")} alt={ALT["detalle-2"]} widths={[420, 640, 900]}
-          sizes="(min-width: 900px) 480px, 100vw" loading="lazy" quality={80} />
+          sizes="(min-width: 900px) 480px, 100vw" loading="lazy" quality={80} class="ficha-visual" />
+        {tieneImagen("detalle-3") && (
+          <Image src={imagen("detalle-3")} alt={ALT["detalle-3"]} widths={[420, 640, 900]}
+            sizes="(min-width: 900px) 480px, 100vw" loading="lazy" quality={80} class="ficha-visual" />
+        )}
       </div>
       <div class="dos-columnas__texto" data-aparecer>
         <span class="etiqueta">{PRODUCTO.detalleDos.etiqueta}</span>
@@ -273,6 +277,8 @@ const jsonLd = tienePrecio()
   /* 3 y 5 · Dos columnas */
   .dos-columnas { display: grid; gap: 34px; align-items: center; }
   .dos-columnas__media :global(img) { width: 100%; border-radius: var(--radio-g); aspect-ratio: 1; object-fit: cover; background: var(--arena); }
+  .dos-columnas__media :global(img.ficha-visual) { aspect-ratio: auto; height: auto; object-fit: contain; }
+  .dos-columnas__media :global(img.ficha-visual + img.ficha-visual) { margin-top: 16px; }
   .dos-columnas__texto h2 { margin-top: 10px; }
   .entrada { margin-top: 14px; font-size: 17px; max-width: 46ch; }
   .dos-columnas__texto .puntos { margin-top: 24px; }
