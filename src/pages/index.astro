@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Galeria from "../components/Galeria.astro";
 import AntesDespues from "../components/AntesDespues.astro";
-import VideoVertical from "../components/VideoVertical.astro";
+import Demostracion from "../components/Demostracion.astro";
 import ComoFunciona from "../components/ComoFunciona.astro";
 import Resenas from "../components/Resenas.astro";
 import FormularioPedido from "../components/FormularioPedido.astro";
@@ -146,12 +146,8 @@ const jsonLd = tienePrecio()
   <section class="seccion" aria-labelledby="detalle2-titulo">
     <div class="contenedor dos-columnas dos-columnas--volteado">
       <div class="dos-columnas__media" data-aparecer>
-        {PRODUCTO.video.activo ? (
-          <VideoVertical src={PRODUCTO.video.archivo} poster={PRODUCTO.video.poster} etiqueta={PRODUCTO.video.etiqueta} />
-        ) : (
-          <Image src={imagen("detalle-2")} alt={ALT["detalle-2"]} widths={[420, 640, 900]}
-            sizes="(min-width: 900px) 480px, 100vw" loading="lazy" quality={80} />
-        )}
+        <Image src={imagen("detalle-2")} alt={ALT["detalle-2"]} widths={[420, 640, 900]}
+          sizes="(min-width: 900px) 480px, 100vw" loading="lazy" quality={80} />
       </div>
       <div class="dos-columnas__texto" data-aparecer>
         <span class="etiqueta">{PRODUCTO.detalleDos.etiqueta}</span>
@@ -176,16 +172,19 @@ const jsonLd = tienePrecio()
     </div>
   </section>
 
-  <!-- 6 · Cómo funciona el contra entrega -->
+  <!-- 6 · Míralo funcionando (los tres videos) -->
+  <Demostracion />
+
+  <!-- 7 · Cómo funciona el contra entrega -->
   <ComoFunciona />
 
-  <!-- 7 · Reseñas (solo si hay reseñas reales) -->
+  <!-- 8 · Reseñas (solo si hay reseñas reales) -->
   <Resenas />
 
-  <!-- 8 · El pedido -->
+  <!-- 9 · El pedido -->
   <FormularioPedido />
 
-  <!-- 9 · Preguntas -->
+  <!-- 10 · Preguntas -->
   <section class="seccion seccion--blanca" aria-labelledby="faq-titulo">
     <div class="contenedor angosto">
       <div class="seccion__cabeza centrado">
@@ -203,7 +202,7 @@ const jsonLd = tienePrecio()
     </div>
   </section>
 
-  <!-- 10 · Cierre -->
+  <!-- 11 · Cierre -->
   <section class="seccion seccion--honda cierre" aria-labelledby="cierre-titulo" data-cierre>
     <div class="contenedor cierre__grid">
       <div class="cierre__media" data-aparecer>

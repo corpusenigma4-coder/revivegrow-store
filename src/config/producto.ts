@@ -24,13 +24,13 @@ export const PRODUCTO = {
   id: "producto-principal",
   sku: "RG-001",
 
-  /** PENDIENTE: nombre comercial del producto. */
-  nombre: "Nombre del producto",
-  /** PENDIENTE: frase corta de una línea, el gancho. */
-  gancho: "La frase que resume por qué vale la pena.",
-  /** PENDIENTE: párrafo breve, dos o tres líneas como máximo. */
+  /** Nombre comercial. Cámbialo si prefieres otro, es solo esta línea. */
+  nombre: "Kit Alivio Menstrual REVIVEGROW",
+  /** Frase corta, el gancho. */
+  gancho: "Calor donde duele, y todo lo que necesitas en un solo estuche.",
+  /** Párrafo breve: qué es y para quién. Sin promesas médicas. */
   descripcion:
-    "Un párrafo corto que explica qué es el producto y para quién es. Directo, sin exagerar y sin promesas que no se puedan sostener.",
+    "Un cinturón térmico con batería portátil para esos días de cólico, más el estuche con parches, toallas y bolsas para desechos. Se usa donde estés, sin buscar un enchufe.",
 
   /** PENDIENTE: precio de una unidad en centavos. 2990 = $29,90. */
   precioCentavos: null as number | null,
@@ -44,34 +44,39 @@ export const PRODUCTO = {
    */
   paquetes: null as Paquete[] | null,
 
-  /** PENDIENTE: tres a cinco beneficios concretos. `icono` sale de src/components/Icon.astro. */
+  /**
+   * Los beneficios. `icono` sale de src/components/Icon.astro.
+   * Solo afirman lo que se ve en el producto: nada de temperaturas, horas ni grados,
+   * porque esos datos todavía no están confirmados por el proveedor.
+   */
   beneficios: [
-    { icono: "chispa", titulo: "Primer beneficio", texto: "Qué gana la persona. Una frase, concreta." },
-    { icono: "escudo", titulo: "Segundo beneficio", texto: "Lo que lo hace distinto de la alternativa barata." },
-    { icono: "reloj", titulo: "Tercer beneficio", texto: "Cuándo se nota el resultado, sin prometer de más." },
+    { icono: "calor", titulo: "Calor donde duele", texto: "El cinturón se ajusta a la cintura y aplica el calor justo sobre el cólico." },
+    { icono: "bateria", titulo: "Sin cables ni enchufes", texto: "Funciona con su batería portátil: en el bus, en clase o en la cama." },
+    { icono: "bolso", titulo: "Todo en un estuche", texto: "Parches, toallas y bolsas para desechos, listos en la cartera." },
   ],
 
-  /** Sección de detalle 1: imagen + texto. La imagen es el hueco `detalle-1`. */
+  /** Sección de detalle 1: el cinturón. Imagen del hueco `detalle-1`. */
   detalleUno: {
-    etiqueta: "El producto",
-    titulo: "Un titular para la primera sección de detalle.",
+    etiqueta: "El cinturón térmico",
+    titulo: "Se pone, se enciende y listo.",
     texto:
-      "Dos o tres líneas que amplían el beneficio principal. Aquí es donde se explica el cómo, no solo el qué.",
+      "Felpa suave por dentro, cierre de velcro que se ajusta a tu cintura y un solo botón. Nada de instrucciones complicadas cuando lo único que quieres es que pase el dolor.",
     puntos: [
-      { titulo: "Punto uno", texto: "Un detalle verificable del producto." },
-      { titulo: "Punto dos", texto: "Otro detalle verificable." },
-      { titulo: "Punto tres", texto: "El tercero, para cerrar la idea." },
+      { titulo: "Se ajusta a tu talla", texto: "Velcro en toda la tira: lo aprietas tanto como te sirva." },
+      { titulo: "Un solo botón", texto: "Se enciende y se apaga sin menús ni pantallas." },
+      { titulo: "Se usa sobre la ropa o la piel", texto: "La cara interior es de felpa, no de plástico." },
     ],
   },
 
-  /** Sección de detalle 2: imagen + texto. La imagen es el hueco `detalle-2`. */
+  /** Sección de detalle 2: el estuche. Imagen del hueco `detalle-2`. */
   detalleDos: {
-    etiqueta: "Cómo se usa",
-    titulo: "Un titular para la segunda sección de detalle.",
-    texto: "Explica el uso en lenguaje simple: qué hace la persona, paso a paso, sin tecnicismos.",
+    etiqueta: "El estuche",
+    titulo: "Preparada, sin cargar media farmacia.",
+    texto:
+      "Un estuche con cierre, del tamaño de una cartera, donde entra todo lo del día: los parches, las toallas y las bolsas para botarlas sin que se note.",
     puntos: [
-      { titulo: "Paso uno", texto: "La primera acción, en una línea." },
-      { titulo: "Paso dos", texto: "La segunda acción." },
+      { titulo: "Parches térmicos", texto: "Para cuando no puedes andar con el cinturón puesto." },
+      { titulo: "Bolsas para desechos", texto: "Opacas, para baños sin basurero o sin privacidad." },
     ],
   },
 
@@ -82,30 +87,59 @@ export const PRODUCTO = {
   antesDespues: {
     activa: true,
     etiqueta: "Desliza para comparar",
-    titulo: "El antes y el después.",
-    texto: "Una línea que explique qué se está comparando exactamente.",
-    /** Aviso obligatorio si las imágenes son ilustrativas o de referencia. */
-    aviso: "Imágenes de referencia. Los resultados varían según cada persona.",
+    titulo: "De aguantar el cólico a poder seguir tu día.",
+    texto: "El mismo día, con el cinturón puesto debajo de la ropa.",
+    /** Aviso obligatorio: las imágenes son ilustrativas y el calor no es un tratamiento médico. */
+    aviso:
+      "Imágenes de referencia. El calor local alivia la molestia, no es un tratamiento médico y la experiencia varía en cada persona. Si tus cólicos son muy fuertes, consulta con tu médico.",
   },
 
   /**
    * Qué llega en el paquete. Lista vacía = la sección no se muestra.
+   * PENDIENTE: confirmar con el proveedor cuántos parches y cuántas toallas trae
+   * realmente el kit. Las cantidades de abajo son las que se ven en la foto, no un dato
+   * del proveedor: si no coinciden con lo que despachas, es publicidad engañosa.
    */
   contenido: [
-    { cantidad: 1, articulo: "Artículo principal" },
-    { cantidad: 1, articulo: "Lo que lo acompaña" },
+    { cantidad: 1, articulo: "Cinturón térmico de felpa, con velcro ajustable" },
+    { cantidad: 1, articulo: "Batería portátil y cable" },
+    { cantidad: 1, articulo: "Estuche con cierre REVIVEGROW" },
+    { cantidad: 2, articulo: "Parches térmicos menstruales" },
+    { cantidad: 3, articulo: "Toallas sanitarias" },
+    { cantidad: 1, articulo: "Paquete de bolsas para desechos" },
   ],
 
   /**
-   * Video vertical 9:16 opcional, en public/media/.
-   * `activo: false` oculta el bloque. El póster evita que se vea un hueco negro antes de cargar.
+   * VIDEOS verticales 9:16, en public/media/.
+   *
+   * Cada uno se muestra en la sección «Míralo funcionando». Pon `activo: true` solo
+   * cuando el archivo exista de verdad: si está en true y falta el archivo, el visitante
+   * ve un recuadro vacío. Los que están en false simplemente no se dibujan, y si los
+   * tres están en false la sección entera desaparece.
    */
-  video: {
-    activo: false,
-    archivo: "/media/producto.mp4",
-    poster: "/media/producto-poster.jpg",
-    etiqueta: "El producto en video",
-  },
+  videos: [
+    {
+      activo: false,
+      archivo: "/media/video-1.mp4",
+      poster: "/media/video-1-poster.jpg",
+      etiqueta: "Cómo se pone el cinturón",
+      pie: "Se ajusta con el velcro, sobre la ropa o sobre la piel.",
+    },
+    {
+      activo: false,
+      archivo: "/media/video-2.mp4",
+      poster: "/media/video-2-poster.jpg",
+      etiqueta: "Cómo se conecta la batería",
+      pie: "Funciona con la batería incluida: calienta sin estar enchufada a la pared.",
+    },
+    {
+      activo: false,
+      archivo: "/media/video-3.mp4",
+      poster: "/media/video-3-poster.jpg",
+      etiqueta: "Qué trae el estuche",
+      pie: "Parches, toallas y bolsas para desechos, listos en el bolso.",
+    },
+  ] as { activo: boolean; archivo: string; poster: string; etiqueta: string; pie: string }[],
 } as const;
 
 /** Paquetes definitivos: los escritos a mano, o 1/2/3 unidades calculados desde el precio unitario. */

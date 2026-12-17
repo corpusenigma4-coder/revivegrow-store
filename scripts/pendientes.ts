@@ -4,6 +4,7 @@
  */
 import { readdirSync } from "node:fs";
 import { TIENDA, whatsappNumero } from "../src/config/tienda.ts";
+import { existsSync } from "node:fs";
 import { PRODUCTO, tienePrecio } from "../src/config/producto.ts";
 import { HUECOS } from "../src/config/huecos.ts";
 
@@ -50,5 +51,31 @@ if (sinFoto.length === 0) console.log("Imágenes: todos los huecos tienen foto."
 else {
   console.log(`Imágenes pendientes (${sinFoto.length} de ${HUECOS.length}) — ver IMAGENES.md:`);
   for (const h of sinFoto) console.log(`  • ${h}`);
+}
+
+/* ------------------------------------------------------------ videos */
+console.log("");
+const videos = PRODUCTO.videos.map((v) => {
+  const archivo = `public${v.archivo}`;
+  const poster = `public${v.poster}`;
+  return { ...v, existe: existsSync(archivo), tienePoster: existsSync(poster), archivo, poster };
+});
+const activos = videos.filter((v) => v.activo);
+const rotos = activos.filter((v) => !v.existe);
+
+if (activos.length === 0) {
+  console.log(`Videos: ninguno activo todavía (${videos.length} huecos preparados).`);
+  for (const v of videos) {
+    const estado = v.existe ? "archivo listo, falta poner activo: true" : "falta el archivo";
+    console.log(`  • ${v.archivo} — ${v.etiqueta} (${estado})`);
+  }
+} else if (rotos.length > 0) {
+  console.log(`¡OJO! ${rotos.length} video(s) marcados como activos pero sin archivo:`);
+  for (const v of rotos) console.log(`  • ${v.archivo} — el visitante vería un recuadro vacío`);
+} else {
+  console.log(`Videos: ${activos.length} activo(s) y con archivo.`);
+  for (const v of activos.filter((x) => !x.tienePoster)) {
+    console.log(`  • falta el póster ${v.poster} (se verá un recuadro gris antes de cargar)`);
+  }
 }
 console.log("");
