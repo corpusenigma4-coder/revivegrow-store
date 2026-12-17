@@ -27,10 +27,10 @@ export const PRODUCTO = {
   /** Nombre comercial. Cámbialo si prefieres otro, es solo esta línea. */
   nombre: "Kit Alivio Menstrual REVIVEGROW",
   /** Frase corta, el gancho. */
-  gancho: "Calor donde duele, y todo lo que necesitas en un solo estuche.",
+  gancho: "El calor que te calma, contigo a donde vayas.",
   /** Párrafo breve: qué es y para quién. Sin promesas médicas. */
   descripcion:
-    "Un cinturón térmico con batería portátil para esos días de cólico, más el estuche con parches, toallas y bolsas para desechos. Se usa donde estés, sin buscar un enchufe.",
+    "Una faja térmica con power bank incluido y 15 parches de hasta 12 horas de calor, todo en un estuche del tamaño de tu cartera. Para los días en que el cólico no te deja, pero igual tienes que salir.",
 
   /** PENDIENTE: precio de una unidad en centavos. 2990 = $29,90. */
   precioCentavos: null as number | null,
@@ -50,21 +50,23 @@ export const PRODUCTO = {
    * porque esos datos todavía no están confirmados por el proveedor.
    */
   beneficios: [
-    { icono: "calor", titulo: "Calor donde duele", texto: "El cinturón se ajusta a la cintura y aplica el calor justo sobre el cólico." },
-    { icono: "bateria", titulo: "Sin cables ni enchufes", texto: "Funciona con su batería portátil: en el bus, en clase o en la cama." },
-    { icono: "bolso", titulo: "Todo en un estuche", texto: "Parches, toallas y bolsas para desechos, listos en la cartera." },
+    { icono: "calor", titulo: "Calor justo donde duele", texto: "La faja se ajusta con velcro y aplica el calor directo sobre el cólico." },
+    { icono: "bateria", titulo: "Sin buscar enchufe", texto: "Incluye power bank: funciona en el bus, en clase, en el trabajo o en la cama." },
+    { icono: "reloj", titulo: "Hasta 12 horas de calor", texto: "Los parches se activan con el aire y se pegan a la ropa interior." },
+    { icono: "bolso", titulo: "Cabe en tu cartera", texto: "El estuche con cierre guarda todo el kit sin ocupar espacio." },
   ],
 
   /** Sección de detalle 1: el cinturón. Imagen del hueco `detalle-1`. */
   detalleUno: {
-    etiqueta: "El cinturón térmico",
+    etiqueta: "La faja térmica",
     titulo: "Se pone, se enciende y listo.",
     texto:
-      "Felpa suave por dentro, cierre de velcro que se ajusta a tu cintura y un solo botón. Nada de instrucciones complicadas cuando lo único que quieres es que pase el dolor.",
+      "Felpa suave por dentro, velcro que se ajusta a tu cintura y un solo botón. Nada de instrucciones complicadas cuando lo único que quieres es que pase el dolor.",
     puntos: [
-      { titulo: "Se ajusta a tu talla", texto: "Velcro en toda la tira: lo aprietas tanto como te sirva." },
+      { titulo: "Cierre ajustable", texto: "Velcro en toda la tira: la aprietas tanto como te sirva." },
       { titulo: "Un solo botón", texto: "Se enciende y se apaga sin menús ni pantallas." },
-      { titulo: "Se usa sobre la ropa o la piel", texto: "La cara interior es de felpa, no de plástico." },
+      { titulo: "Felpa suave", texto: "La cara interior es de felpa, no de plástico: se usa sobre la ropa o sobre la piel." },
+      { titulo: "Power bank incluido", texto: "Viene con su batería y su cable: no hay que comprar nada aparte." },
     ],
   },
 
@@ -73,10 +75,11 @@ export const PRODUCTO = {
     etiqueta: "El estuche",
     titulo: "Preparada, sin cargar media farmacia.",
     texto:
-      "Un estuche con cierre, del tamaño de una cartera, donde entra todo lo del día: los parches, las toallas y las bolsas para botarlas sin que se note.",
+      "Un estuche con cremallera, compacto y ligero, donde entra todo lo del día. Lo metes en la cartera o en la mochila y sales sin pensar en nada más.",
     puntos: [
-      { titulo: "Parches térmicos", texto: "Para cuando no puedes andar con el cinturón puesto." },
-      { titulo: "Bolsas para desechos", texto: "Opacas, para baños sin basurero o sin privacidad." },
+      { titulo: "Tela suave y resistente", texto: "Costuras reforzadas: aguanta el ir y venir diario." },
+      { titulo: "Cierre de cremallera", texto: "Se abre y se cierra completo, nada se sale adentro del bolso." },
+      { titulo: "15 parches adentro", texto: "Para los días en que no puedes andar con la faja puesta." },
     ],
   },
 
@@ -96,17 +99,42 @@ export const PRODUCTO = {
 
   /**
    * Qué llega en el paquete. Lista vacía = la sección no se muestra.
-   * PENDIENTE: confirmar con el proveedor cuántos parches y cuántas toallas trae
-   * realmente el kit. Las cantidades de abajo son las que se ven en la foto, no un dato
-   * del proveedor: si no coinciden con lo que despachas, es publicidad engañosa.
+   *
+   * Las cantidades salen del material del proveedor («Faja Térmica Portátil ·
+   * Estuche Multiusos · 15 Parches Térmicos» + «Incluye Power Bank»).
+   *
+   * OJO: en las fotos del kit también aparecen toallas sanitarias y un paquete de
+   * bolsas «Desechos», pero el proveedor NO los lista como parte del combo. Están
+   * fuera de esta lista a propósito: si la web promete toallas y el paquete llega sin
+   * ellas, la clienta no paga al repartidor y pierdes producto y flete. Confírmalo con
+   * el proveedor y, si vienen incluidas, añádelas aquí.
    */
   contenido: [
-    { cantidad: 1, articulo: "Cinturón térmico de felpa, con velcro ajustable" },
-    { cantidad: 1, articulo: "Batería portátil y cable" },
-    { cantidad: 1, articulo: "Estuche con cierre REVIVEGROW" },
-    { cantidad: 2, articulo: "Parches térmicos menstruales" },
-    { cantidad: 3, articulo: "Toallas sanitarias" },
-    { cantidad: 1, articulo: "Paquete de bolsas para desechos" },
+    { cantidad: 1, articulo: "Faja térmica portátil, con velcro ajustable" },
+    { cantidad: 1, articulo: "Power bank y cable de carga" },
+    { cantidad: 1, articulo: "Estuche multiusos con cremallera" },
+    { cantidad: 15, articulo: "Parches térmicos menstruales" },
+  ],
+
+  /**
+   * LAS PIEZAS — el texto que acompaña a cada infografía del proveedor.
+   * El orden tiene que coincidir con el de las imágenes detalle-1, detalle-2, detalle-3.
+   * Se escribe en texto de verdad porque lo que está dentro de una imagen no lo lee
+   * Google ni un lector de pantalla.
+   */
+  piezas: [
+    {
+      titulo: "Faja térmica portátil",
+      rasgos: ["Cierre ajustable con velcro", "Botón de encendido, uno solo", "Felpa suave por dentro", "Incluye power bank y cable"],
+    },
+    {
+      titulo: "Estuche multiusos",
+      rasgos: ["Cierre de cremallera", "Costuras reforzadas", "Tela suave y resistente", "Tamaño compacto y ligero"],
+    },
+    {
+      titulo: "15 parches térmicos menstruales",
+      rasgos: ["Hasta 12 horas de calor", "Se activan con el aire", "Adhesivo para la ropa interior", "Pack de 15 unidades"],
+    },
   ],
 
   /**
@@ -122,15 +150,15 @@ export const PRODUCTO = {
       activo: true,
       archivo: "/media/video-1.mp4",
       poster: "/media/video-1-poster.jpg",
-      etiqueta: "Cómo usar la faja térmica",
-      pie: "Conecta la batería, enciende la faja y ajústala con el velcro.",
+      etiqueta: "Cómo se usa la faja",
+      pie: "Conectas el power bank, la enciendes y la ajustas con el velcro.",
     },
     {
       activo: true,
       archivo: "/media/video-2.mp4",
       poster: "/media/video-2-poster.jpg",
-      etiqueta: "Parches térmicos",
-      pie: "Sigue siempre las instrucciones de aplicación del fabricante.",
+      etiqueta: "Los parches, fuera de casa",
+      pie: "Se pegan a la ropa interior. Sigue las instrucciones del empaque.",
     },
     {
       activo: false,

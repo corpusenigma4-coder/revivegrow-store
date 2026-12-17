@@ -11,18 +11,22 @@
 
 :root {
   --blanco: #ffffff;
-  --crema: #faf8f4;
-  --arena: #f2ede4;
-  --linea: #e4ddd1;
+  --crema: #fbf8f6;
+  --arena: #f5ece9;
+  --linea: #ebdfdb;
 
-  --tinta: #1f1d1b;
-  --suave: #6b655e;
+  --tinta: #241b1d;
+  --suave: #6d5d60;
 
-  /* El color de la marca. Cambiar estos dos re-tematiza la tienda entera. */
-  --acento: #14543f;
-  --acento-hondo: #0e3d2e;
-  --acento-tenue: #e8efe9;
-  --oro: #b08d57;
+  /* El vinotinto y el dorado del logo ReviveGrow. Cambiar estos re-tematiza la tienda entera. */
+  --acento: #8a1c30;
+  --acento-hondo: #6d1526;
+  --acento-tenue: #f9edef;
+  --oro: #c3a265;
+
+  /* El rosado del producto: estuche, parches y empaques. */
+  --rosa: #d98b94;
+  --rosa-tenue: #fbf1f2;
 
   --serif: "Playfair Display Variable", "Playfair Fallback", Georgia, serif;
   --sans: "Inter Variable", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;

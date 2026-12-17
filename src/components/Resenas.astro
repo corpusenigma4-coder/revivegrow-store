@@ -1,35 +1,63 @@
 ---
 /**
- * Reseñas de clientes. Si la lista de src/data/resenas.ts está vacía,
- * la sección entera no se dibuja: es preferible no tener reseñas a tenerlas inventadas.
+ * Reseñas de clientas: promedio, desglose por estrellas y las opiniones.
+ *
+ * Si la lista de src/data/resenas.ts está vacía, la sección entera no se dibuja.
+ * Es preferible no tener reseñas a tenerlas inventadas: ver el comentario de ese archivo.
  */
 import Icon from "./Icon.astro";
-import { RESENAS, resumenResenas } from "../data/resenas";
+import { RESENAS, resumenResenas, desgloseResenas } from "../data/resenas";
 
 const resumen = resumenResenas();
-const estrellas = (n: number) => "★".repeat(Math.round(n)) + "☆".repeat(5 - Math.round(n));
+const desglose = desgloseResenas();
+
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+function fechaLegible(iso: string): string {
+  const [a, m, d] = iso.split("-").map(Number);
+  if (!a || !m || !d) return iso;
+  return `${d} de ${MESES[m - 1]} de ${a}`;
+}
 ---
 {resumen && (
-  <section class="seccion seccion--arena" id="resenas" aria-labelledby="resenas-titulo">
+  <section class="seccion seccion--blanca" id="resenas" aria-labelledby="resenas-titulo">
     <div class="contenedor">
       <div class="seccion__cabeza centrado">
         <span class="etiqueta">Lo que dicen</span>
-        <h2 id="resenas-titulo">Clientes que ya lo recibieron</h2>
-        <p>
-          <strong>{resumen.promedio.toFixed(1)}</strong> de 5 · {resumen.total}{" "}
-          {resumen.total === 1 ? "reseña" : "reseñas"}
-        </p>
+        <h2 id="resenas-titulo">Clientas que ya lo recibieron</h2>
+      </div>
+
+      <div class="resumen">
+        <div class="resumen__nota">
+          <p class="resumen__numero">{resumen.promedio.toFixed(1)}</p>
+          <p class="resumen__estrellas" aria-label={`${resumen.promedio.toFixed(1)} de 5 estrellas`}>
+            <span aria-hidden="true">{"★".repeat(Math.round(resumen.promedio))}{"☆".repeat(5 - Math.round(resumen.promedio))}</span>
+          </p>
+          <p class="suave chico">
+            {resumen.total} {resumen.total === 1 ? "reseña" : "reseñas"}
+            {resumen.verificadas > 0 && <> · {resumen.verificadas} verificada{resumen.verificadas === 1 ? "" : "s"}</>}
+          </p>
+        </div>
+
+        <ul class="barras">
+          {desglose.map((d) => (
+            <li>
+              <span class="barras__etiqueta">{d.estrellas} ★</span>
+              <span class="barras__pista"><span class="barras__relleno" style={`width: ${d.porcentaje}%`}></span></span>
+              <span class="barras__cantidad suave">{d.cantidad}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <ul class="resenas">
         {RESENAS.map((r) => (
           <li class="resenas__item" data-aparecer>
             <p class="resenas__estrellas" aria-label={`${r.estrellas} de 5 estrellas`}>
-              <span aria-hidden="true">{estrellas(r.estrellas)}</span>
+              <span aria-hidden="true">{"★".repeat(Math.round(r.estrellas))}{"☆".repeat(5 - Math.round(r.estrellas))}</span>
             </p>
             <p class="resenas__texto">{r.texto}</p>
             <p class="resenas__firma suave chico">
-              {r.nombre} · {r.lugar}
+              <strong>{r.nombre}</strong> · {r.lugar} · <time datetime={r.fecha}>{fechaLegible(r.fecha)}</time>
               {r.compraVerificada && (
                 <span class="resenas__verificada"><Icon name="check" size={13} /> Compra verificada</span>
               )}
@@ -42,11 +70,24 @@ const estrellas = (n: number) => "★".repeat(Math.round(n)) + "☆".repeat(5 - 
 )}
 
 <style>
+  .resumen { display: grid; gap: 24px; align-items: center; max-width: 620px; margin: 0 auto 36px; }
+  .resumen__nota { text-align: center; }
+  .resumen__numero { font-family: var(--serif); font-size: 54px; line-height: 1; }
+  .resumen__estrellas { color: var(--oro); letter-spacing: 3px; font-size: 20px; margin: 6px 0 4px; }
+
+  .barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .barras li { display: grid; grid-template-columns: 34px 1fr 26px; gap: 10px; align-items: center; font-size: 13px; }
+  .barras__etiqueta { color: var(--suave); white-space: nowrap; }
+  .barras__pista { height: 7px; border-radius: 99px; background: var(--arena); overflow: hidden; }
+  .barras__relleno { display: block; height: 100%; background: var(--oro); border-radius: 99px; }
+  .barras__cantidad { text-align: right; }
+  @media (min-width: 620px) { .resumen { grid-template-columns: 150px 1fr; gap: 34px; } }
+
   .resenas { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
-  .resenas__item { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio-g); padding: 22px; }
+  .resenas__item { background: var(--crema); border: 1px solid var(--linea); border-radius: var(--radio-g); padding: 22px; }
   .resenas__estrellas { color: var(--oro); letter-spacing: 2px; font-size: 16px; }
   .resenas__texto { margin-top: 10px; font-family: var(--serif); font-size: 18px; line-height: 1.45; }
-  .resenas__firma { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .resenas__firma { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .resenas__verificada { display: inline-flex; align-items: center; gap: 4px; color: var(--acento); font-weight: 600; }
-  @media (min-width: 820px) { .resenas { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; } }
+  @media (min-width: 820px) { .resenas { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; } }
 </style>

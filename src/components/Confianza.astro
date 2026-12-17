@@ -1,0 +1,77 @@
+---
+/**
+ * «Por qué puedes pedir sin miedo» — la prueba de confianza de una tienda nueva.
+ *
+ * Una tienda que recién abre no tiene cientos de reseñas, y el comprador ecuatoriano
+ * desconfía (con razón) de las que aparecen de la nada. Esta sección cambia el terreno:
+ * en vez de pedir que te crean, apoya la confianza en hechos verificables del propio
+ * trato — no pagas por adelantado, revisas antes de pagar, y hay garantía.
+ *
+ * Se muestra siempre. Cuando ya haya reseñas reales, conviven: esto responde al miedo,
+ * las reseñas dan la prueba social.
+ */
+import Icon from "./Icon.astro";
+import { TIENDA, whatsappVisible } from "../config/tienda";
+
+const wa = whatsappVisible();
+
+const PRUEBAS = [
+  {
+    icono: "efectivo" as const,
+    titulo: "No pagas nada hoy",
+    texto: "Ni tarjeta, ni transferencia, ni depósito. El dinero sale de tu bolsillo recién cuando el repartidor te entrega el kit.",
+  },
+  {
+    icono: "caja" as const,
+    titulo: "Lo revisas antes de pagar",
+    texto: "Abre el paquete delante del repartidor. Si no es lo que pediste o llegó dañado, no lo recibes y no pagas. Sin costo para ti.",
+  },
+  {
+    icono: "escudo" as const,
+    titulo: `${TIENDA.devoluciones.dias} días de garantía`,
+    texto: "Si ya pagaste y el producto llegó defectuoso o incompleto, lo cambiamos o te devolvemos el dinero. Es tu derecho, no un favor.",
+  },
+  {
+    icono: "whatsapp" as const,
+    titulo: "Te responde una persona",
+    texto: wa
+      ? `Escribe al ${wa} y te contesta alguien del equipo, no un robot. ${TIENDA.whatsapp.horario}.`
+      : `Te atendemos por WhatsApp con una persona real, no un robot. ${TIENDA.whatsapp.horario}.`,
+  },
+];
+---
+<section class="seccion seccion--arena" id="confianza" aria-labelledby="confianza-titulo">
+  <div class="contenedor">
+    <div class="seccion__cabeza centrado">
+      <span class="etiqueta">Sin riesgo para ti</span>
+      <h2 id="confianza-titulo">No te pedimos que confíes. Te lo demostramos.</h2>
+      <p>
+        Somos una tienda nueva en {TIENDA.pais}: todavía no tenemos cientos de reseñas y no
+        vamos a inventarlas. Por eso el trato es así de simple.
+      </p>
+    </div>
+
+    <ul class="pruebas">
+      {PRUEBAS.map((p) => (
+        <li class="prueba" data-aparecer>
+          <span class="prueba__icono"><Icon name={p.icono} size={24} /></span>
+          <div>
+            <h3>{p.titulo}</h3>
+            <p class="suave chico">{p.texto}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pruebas { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 900px; margin-inline: auto; }
+  .prueba { display: grid; grid-template-columns: 50px 1fr; gap: 16px; align-items: start;
+    background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio-g); padding: 20px 22px; }
+  .prueba__icono { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%;
+    background: var(--acento-tenue); color: var(--acento); }
+  .prueba h3 { font-size: 18px; }
+  .prueba p { margin-top: 6px; }
+  @media (min-width: 820px) { .pruebas { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
+</style>

@@ -1,0 +1,69 @@
+---
+/**
+ * «Pieza por pieza»: las infografías del proveedor, publicadas enteras.
+ *
+ * Son imágenes 16:9 con el texto ya incrustado, así que NO se recortan ni se meten en
+ * la galería cuadrada: se muestran completas y a buen tamaño, que es como se leen.
+ * Cada una va acompañada de las características en texto de verdad, porque el texto
+ * dentro de una imagen no lo lee Google, ni un lector de pantalla, ni se puede traducir.
+ *
+ * Si no hay infografías, la sección no aparece.
+ */
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import { infografias } from "../config/media";
+import { PRODUCTO } from "../config/producto";
+
+const laminas = infografias();
+const piezas = PRODUCTO.piezas;
+---
+{laminas.length > 0 && (
+  <section class="seccion seccion--blanca" id="piezas" aria-labelledby="piezas-titulo">
+    <div class="contenedor">
+      <div class="seccion__cabeza centrado">
+        <span class="etiqueta">Qué estás llevando</span>
+        <h2 id="piezas-titulo">Pieza por pieza</h2>
+        <p>Las tres partes del kit, con lo que hace cada una.</p>
+      </div>
+
+      <ol class="piezas">
+        {laminas.map((lamina, i) => {
+          const pieza = piezas[i];
+          return (
+            <li class="pieza" data-aparecer>
+              <div class="pieza__lamina">
+                <Image src={lamina.src} alt={lamina.alt} widths={[640, 960, 1344]}
+                  sizes="(min-width: 1000px) 920px, 100vw" loading="lazy" quality={82} />
+              </div>
+              {pieza && (
+                <div class="pieza__texto">
+                  <h3>{pieza.titulo}</h3>
+                  <ul class="pieza__rasgos">
+                    {pieza.rasgos.map((r) => (
+                      <li><Icon name="check" size={15} /> {r}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+)}
+
+<style>
+  .piezas { list-style: none; margin: 0; padding: 0; display: grid; gap: 44px; max-width: 920px; margin-inline: auto; }
+  .pieza { display: grid; gap: 18px; }
+  .pieza__lamina { border-radius: var(--radio-g); overflow: hidden; background: var(--arena); box-shadow: var(--sombra); }
+  /* Enteras, sin recortar: el texto incrustado se tiene que leer completo. */
+  .pieza__lamina :global(img) { width: 100%; height: auto; display: block; }
+  .pieza__texto h3 { font-size: 22px; }
+  .pieza__rasgos { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+  .pieza__rasgos li { display: flex; gap: 9px; align-items: flex-start; color: var(--suave); }
+  .pieza__rasgos :global(svg) { flex: none; margin-top: 4px; color: var(--acento); }
+  @media (min-width: 700px) {
+    .pieza__rasgos { grid-template-columns: repeat(2, 1fr); gap: 8px 28px; }
+  }
+</style>

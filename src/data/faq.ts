@@ -54,7 +54,28 @@ export const FAQ: Pregunta[] = [
     p: "¿Puedo pedir más de una unidad?",
     r: `Sí, en el formulario eliges la cantidad. Para pedidos de más de ${TIENDA.cantidadMaxima} unidades escríbenos directamente y coordinamos.`,
   },
-  // PENDIENTE: añadir aquí las preguntas propias del producto.
-  // Ejemplos de lo que la gente suele preguntar: cómo se usa, cada cuánto, si tiene
-  // contraindicaciones, qué incluye la caja, si trae garantía del fabricante.
+  {
+    p: "¿La faja necesita estar enchufada a la pared?",
+    r: "No. El kit <strong>incluye el power bank y el cable</strong>: la conectas a la batería y la usas donde estés, sin depender de un tomacorriente.",
+  },
+  {
+    p: "¿Cuánto dura el calor de los parches?",
+    r: "Según el fabricante, <strong>hasta 12 horas</strong> por parche. Se activan solos con el aire al abrir el sobre y se pegan a la ropa interior, no a la piel.",
+  },
+  {
+    p: "¿Cuántos parches vienen?",
+    r: "Un <strong>pack de 15 parches</strong> térmicos menstruales, dentro del estuche.",
+  },
+  {
+    p: "¿Se nota la faja debajo de la ropa?",
+    r: "Es delgada y se ajusta con velcro a la cintura, así que se disimula bien bajo un suéter o una blusa holgada. Debajo de ropa muy ceñida sí se marca.",
+  },
+  {
+    p: "¿Se puede lavar?",
+    r: "La faja lleva electrónica, así que <strong>no se sumerge en agua</strong>. Desconéctala del power bank y límpiala con un paño húmedo, siguiendo lo que indique el empaque.",
+  },
+  {
+    p: "¿Esto reemplaza al médico o a la pastilla?",
+    r: "No. El calor local ayuda a <strong>aliviar la molestia</strong>, nada más: no es un tratamiento médico ni cura nada. Si tus cólicos son muy fuertes, te incapacitan o cambiaron de un mes a otro, consulta con tu médico. Si estás embarazada, tienes alguna condición en la piel o problemas de sensibilidad, pregunta antes de usar calor.",
+  },
 ];
