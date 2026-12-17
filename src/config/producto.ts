@@ -32,17 +32,37 @@ export const PRODUCTO = {
   descripcion:
     "Una faja térmica con power bank incluido y 15 parches de hasta 12 horas de calor, todo en un estuche del tamaño de tu cartera. Para los días en que el cólico no te deja, pero igual tienes que salir.",
 
-  /** PENDIENTE: precio de una unidad en centavos. 2990 = $29,90. */
-  precioCentavos: null as number | null,
-  /** Precio tachado de referencia, solo si es real. null = no se muestra nada tachado. */
-  precioAntesCentavos: null as number | null,
+  /** Precio de una unidad en centavos. 2650 = $26,50. */
+  precioCentavos: 2650 as number | null,
+
+  /**
+   * Precio de referencia tachado, en centavos.
+   *
+   * $48,00 es el precio de lista del que sale el 45 % de descuento que anuncia el
+   * material del proveedor ($26,50 es un 44,8 % menos, que redondea a 45 %).
+   *
+   * OJO LEGAL: un precio tachado tiene que ser un precio que de verdad cobres o vayas
+   * a cobrar al terminar la promoción. Si nunca piensas venderlo a $48, esto es un
+   * «precio de referencia falso» y es la misma infracción que una reseña inventada
+   * (Ley Orgánica de Defensa del Consumidor). Para quitarlo, pon null: el porcentaje
+   * y el tachado desaparecen solos de toda la web.
+   */
+  precioAntesCentavos: 4800 as number | null,
 
   /**
    * PAQUETES — las opciones de cantidad del formulario.
-   * Se generan solos desde `precioCentavos` si se deja en `null` (1, 2 y 3 unidades).
-   * Para precios por volumen propios, se escribe la lista a mano aquí.
+   *
+   * Escritos a mano porque el pack de 2 tiene precio propio, no es el doble del de 1.
+   * El ahorro que muestra la web se calcula solo comparando contra comprar esa misma
+   * cantidad de unidades sueltas, así que nunca anuncia un ahorro que no exista.
+   *
+   *   1 unidad   $26,50
+   *   2 unidades $38,00  → dos sueltas costarían $53,00, ahorra $15,00 (28 %)
    */
-  paquetes: null as Paquete[] | null,
+  paquetes: [
+    { id: "x1", unidades: 1, nombre: "1 kit", detalle: "Para probarlo", precioCentavos: 2650 },
+    { id: "x2", unidades: 2, nombre: "2 kits", detalle: "El más pedido", precioCentavos: 3800, destacado: true },
+  ] as Paquete[] | null,
 
   /**
    * Los beneficios. `icono` sale de src/components/Icon.astro.

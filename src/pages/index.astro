@@ -14,13 +14,22 @@ import FormularioPedido from "../components/FormularioPedido.astro";
 import { TIENDA } from "../config/tienda";
 import { PRODUCTO, paquetes, tienePrecio } from "../config/producto";
 import { imagenCuadrada, ALT } from "../config/media";
-import { formatoUSD, costoEnvio, textoEnvio } from "../lib/pedido";
+import { formatoUSD, costoEnvio, textoEnvio, ahorroPaquete } from "../lib/pedido";
 import { FAQ } from "../data/faq";
 import { resumenResenas } from "../data/resenas";
 
 const lista = paquetes();
 const desde = lista.length > 0 ? Math.min(...lista.map((p) => p.precioCentavos)) : null;
 const precio = PRODUCTO.precioCentavos !== null ? formatoUSD(PRODUCTO.precioCentavos) : "Precio por confirmar";
+const antes = PRODUCTO.precioAntesCentavos;
+const hoy = PRODUCTO.precioCentavos;
+/* Solo hay descuento si el precio de lista es real y mayor: nunca se anuncia uno inventado. */
+const hayDescuento = antes !== null && hoy !== null && antes > hoy;
+const ahorroCentavos = hayDescuento ? antes! - hoy! : 0;
+const descuentoPct = hayDescuento ? Math.round((1 - hoy! / antes!) * 100) : 0;
+/* El pack de 2, para destacar el ahorro mayor en la portada. */
+const pack = lista.find((p) => p.destacado);
+const ahorroPack = pack ? ahorroPaquete(pack, lista) : null;
 const envio = costoEnvio(null);
 const envioGratis = envio.estado === "definido" && envio.centavos === 0;
 const resumen = resumenResenas();
@@ -80,9 +89,26 @@ const jsonLd = tienePrecio()
         <p class="portada__texto suave">{PRODUCTO.descripcion}</p>
 
         <div class="precio">
-          <span class="precio__valor">{precio}</span>
-          {PRODUCTO.precioAntesCentavos && PRODUCTO.precioCentavos && PRODUCTO.precioAntesCentavos > PRODUCTO.precioCentavos && (
-            <span class="precio__antes">{formatoUSD(PRODUCTO.precioAntesCentavos)}</span>
+          <div class="precio__linea">
+            <span class="precio__valor">{precio}</span>
+            {hayDescuento && (
+              <>
+                <span class="precio__antes">{formatoUSD(antes!)}</span>
+                <span class="precio__sello">−{descuentoPct}%</span>
+              </>
+            )}
+          </div>
+          {hayDescuento && (
+            <p class="precio__ahorro">
+              <Icon name="etiquetaPrecio" size={16} />
+              Ahorras <strong>{formatoUSD(ahorroCentavos)}</strong> sobre el precio de lista
+            </p>
+          )}
+          {ahorroPack && pack && (
+            <p class="precio__pack">
+              ¿Llevas <strong>{pack.nombre}</strong>? Te salen en {formatoUSD(pack.precioCentavos)} —
+              <strong> ahorras {formatoUSD(ahorroPack.ahorroCentavos)} más</strong>
+            </p>
           )}
         </div>
 
@@ -238,9 +264,16 @@ const jsonLd = tienePrecio()
   .portada__gancho { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--acento); margin-top: 12px; }
   .portada__texto { margin-top: 10px; max-width: 46ch; }
 
-  .precio { display: flex; align-items: baseline; gap: 12px; margin-top: 22px; }
-  .precio__valor { font-size: 34px; font-weight: 600; letter-spacing: -.01em; }
-  .precio__antes { color: var(--suave); text-decoration: line-through; font-size: 18px; }
+  .precio { margin-top: 22px; }
+  .precio__linea { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+  .precio__valor { font-size: 40px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+  .precio__antes { color: var(--suave); text-decoration: line-through; font-size: 19px; }
+  .precio__sello { background: var(--acento); color: var(--blanco); font-size: 13px; font-weight: 700;
+    letter-spacing: .04em; padding: 5px 10px; border-radius: 999px; }
+  .precio__ahorro { display: flex; align-items: center; gap: 7px; margin-top: 10px; font-size: 15px; color: var(--acento); }
+  .precio__ahorro :global(svg) { flex: none; }
+  .precio__pack { margin-top: 10px; padding: 11px 14px; background: var(--acento-tenue); border-radius: 12px;
+    font-size: 14.5px; color: var(--acento-hondo); }
 
   .garantias { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 11px; font-size: 15px; }
   .garantias li { display: flex; gap: 11px; align-items: flex-start; }
