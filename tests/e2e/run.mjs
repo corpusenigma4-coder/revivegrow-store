@@ -194,9 +194,15 @@ try {
       assert.match(visible, /\d+\s*valoraciones/, "no dice cuántas valoraciones respaldan la nota");
 
       // Y el detalle completo tiene que estar disponible, aunque sea tras el icono.
-      const detalle = (await bloque.locator(".nota__info p").innerText()).toLowerCase();
+      // Va con textContent y no innerText porque el <details> arranca cerrado.
+      const detalle = ((await bloque.locator(".nota__info p").textContent()) ?? "").toLowerCase();
       assert.ok(detalle.includes("no tenemos reseñas propias"),
         "no aclara que la valoración no es de nuestras clientas");
+
+      // Y al abrirlo, se tiene que poder leer de verdad.
+      await bloque.locator(".nota__info summary").click();
+      await page.waitForTimeout(200);
+      assert.ok(await bloque.locator(".nota__info p").isVisible(), "el detalle no se abre");
     }
     await ctx.close();
   });
