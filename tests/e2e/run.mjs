@@ -194,8 +194,10 @@ try {
       assert.match(visible, /\d+\s*valoraciones/, "no dice cuántas valoraciones respaldan la nota");
 
       // Y el detalle completo tiene que estar disponible, aunque sea tras el icono.
-      // Va con textContent y no innerText porque el <details> arranca cerrado.
-      const detalle = ((await bloque.locator(".nota__info p").textContent()) ?? "").toLowerCase();
+      // Va con textContent y no innerText porque el <details> arranca cerrado, y se
+      // normalizan los espacios porque el HTML conserva los saltos de línea del texto.
+      const crudo = (await bloque.locator(".nota__info p").textContent()) ?? "";
+      const detalle = crudo.replace(/\s+/g, " ").toLowerCase();
       assert.ok(detalle.includes("no tenemos reseñas propias"),
         "no aclara que la valoración no es de nuestras clientas");
 
