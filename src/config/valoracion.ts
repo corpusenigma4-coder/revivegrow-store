@@ -53,7 +53,7 @@ export const VALORACION = {
    * Qué se está valorando exactamente. Importante ser preciso: si lo valorado es la
    * faja y no el kit completo, hay que decirlo así.
    */
-  queSeValora: "el modelo de faja térmica del kit",
+  queSeValora: "la faja térmica de este kit",
 } as const;
 
 /**
