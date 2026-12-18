@@ -190,7 +190,8 @@ try {
       const texto = (await bloque.innerText()).toLowerCase();
       assert.match(texto, /valoraciones de .* en /, "la calificación no declara su fuente");
       assert.ok(texto.includes("no son reseñas de nuestras clientas"), "falta la aclaración de a quién pertenecen");
-      assert.ok(await bloque.locator("a[href^='http']").count() >= 1, "la fuente no es comprobable con un enlace");
+      // El enlace es opcional, pero la fuente tiene que estar nombrada sí o sí.
+      assert.match(texto, /aliexpress|alibaba|temu|amazon|mercado libre|proveedor/i, "no se nombra la tienda de origen");
     }
     await ctx.close();
   });

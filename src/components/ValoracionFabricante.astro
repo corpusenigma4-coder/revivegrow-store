@@ -1,12 +1,16 @@
 ---
 /**
- * Valoración del producto en la tienda del fabricante, CON la fuente a la vista.
+ * Valoración del producto en la tienda del proveedor, CON la fuente a la vista.
  *
- * Solo se dibuja cuando src/config/valoracion.ts tiene datos reales y completos.
- * La atribución no es decorativa: es lo que separa citar de inventar.
+ * Solo se dibuja cuando src/config/valoracion.ts tiene nota, total y fuente reales.
+ * La atribución no es decorativa: es lo que separa citar de inventar. Si además hay
+ * enlace, la cifra queda comprobable de un clic.
+ *
+ * Las estrellas se pintan con dos capas y un recorte por porcentaje, así un 4,7 se
+ * ve como 4 estrellas y media exacta, no redondeado a 5.
  */
 import Icon from "./Icon.astro";
-import { VALORACION, hayValoracion, notaVisible, totalVisible } from "../config/valoracion";
+import { VALORACION, hayValoracion, notaVisible, totalVisible, porcentajeEstrellas } from "../config/valoracion";
 
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 function fechaLegible(iso: string | null): string | null {
@@ -15,35 +19,50 @@ function fechaLegible(iso: string | null): string | null {
   return a && m && d ? `${d} de ${MESES[m - 1]} de ${a}` : iso;
 }
 
-const nota = VALORACION.nota ?? 0;
-const llenas = Math.floor(nota);
-const media = nota - llenas >= 0.3;
 const verificado = fechaLegible(VALORACION.verificadoEl);
+const pct = porcentajeEstrellas();
 ---
 {hayValoracion() && (
   <div class="valoracion">
-    <p class="valoracion__estrellas" aria-hidden="true">
-      {"★".repeat(llenas)}{media ? "⯨" : ""}{"☆".repeat(5 - llenas - (media ? 1 : 0))}
-    </p>
-    <p class="valoracion__nota">
-      <strong>{notaVisible()}</strong> de 5
-      <span class="suave"> · {totalVisible()} valoraciones</span>
-    </p>
-    <p class="valoracion__fuente chico suave">
-      <Icon name="documento" size={14} />
-      Valoraciones de <strong>{VALORACION.queSeValora}</strong> en{" "}
-      <a href={VALORACION.url!} target="_blank" rel="noopener nofollow">{VALORACION.fuente}</a>
-      {verificado && <>, consultadas el {verificado}</>}. No son reseñas de nuestras clientas.
+    <div class="valoracion__cabeza">
+      <span class="estrellas" role="img" aria-label={`${notaVisible()} de 5 estrellas`}>
+        <span class="estrellas__vacias" aria-hidden="true">★★★★★</span>
+        <span class="estrellas__llenas" style={`width: ${pct}%`} aria-hidden="true">★★★★★</span>
+      </span>
+      <p class="valoracion__nota">
+        <strong>{notaVisible()}</strong><span class="suave"> de 5</span>
+      </p>
+      <p class="valoracion__total">{totalVisible()} valoraciones</p>
+    </div>
+
+    <p class="valoracion__fuente">
+      <Icon name="documento" size={13} />
+      <span>
+        Valoraciones de {VALORACION.queSeValora} en{" "}
+        {VALORACION.url
+          ? <a href={VALORACION.url} target="_blank" rel="noopener nofollow">{VALORACION.fuente}</a>
+          : <strong>{VALORACION.fuente}</strong>}
+        {verificado && <>, consultadas el {verificado}</>}. No son reseñas de nuestras clientas.
+      </span>
     </p>
   </div>
 )}
 
 <style>
-  .valoracion { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio);
-    padding: 16px 18px; display: grid; gap: 4px; justify-items: center; text-align: center; }
-  .valoracion__estrellas { color: var(--oro); letter-spacing: 3px; font-size: 21px; line-height: 1; }
-  .valoracion__nota { font-size: 16px; }
+  .valoracion { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px 16px; }
+  .valoracion__cabeza { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+
+  /* Dos capas: las vacías de fondo y las llenas recortadas al porcentaje exacto. */
+  .estrellas { position: relative; display: inline-block; font-size: 19px; line-height: 1; letter-spacing: 2px; white-space: nowrap; }
+  .estrellas__vacias { color: var(--linea); }
+  .estrellas__llenas { position: absolute; inset: 0; overflow: hidden; color: var(--oro); }
+
+  .valoracion__nota { font-size: 15px; }
   .valoracion__nota strong { font-size: 19px; }
-  .valoracion__fuente { margin-top: 6px; line-height: 1.5; max-width: 52ch; }
-  .valoracion__fuente :global(svg) { vertical-align: -2px; margin-right: 3px; }
+  .valoracion__total { font-size: 14px; color: var(--suave); }
+  .valoracion__total::before { content: "·"; margin-right: 8px; color: var(--linea); }
+
+  .valoracion__fuente { display: flex; gap: 7px; align-items: flex-start; margin-top: 9px; padding-top: 9px;
+    border-top: 1px solid var(--linea); font-size: 12.5px; line-height: 1.5; color: var(--suave); }
+  .valoracion__fuente :global(svg) { flex: none; margin-top: 3px; }
 </style>
