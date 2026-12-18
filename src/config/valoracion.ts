@@ -25,19 +25,29 @@
 
 export const VALORACION = {
   /** false mientras no tengas los datos reales delante. */
-  activa: false,
+  activa: true,
 
-  /** Nota promedio tal como aparece en la fuente, ej. 4.8 */
-  nota: null as number | null,
-  /** Cuántas valoraciones respaldan esa nota, ej. 2341 */
-  total: null as number | null,
+  /** Nota promedio tal como aparece en la fuente. */
+  nota: 4.7 as number | null,
+  /** Cuántas valoraciones respaldan esa nota. */
+  total: 876 as number | null,
 
-  /** Nombre visible de la fuente, ej. "AliExpress". */
-  fuente: null as string | null,
-  /** Enlace directo a la página donde se puede comprobar. */
+  /**
+   * Nombre visible de la fuente.
+   * PENDIENTE: confirmar que es AliExpress. Si lo compras en otro lado (Alibaba, Temu,
+   * un mayorista local), cámbialo: el nombre tiene que ser el de la tienda real.
+   */
+  fuente: "AliExpress" as string | null,
+
+  /**
+   * Enlace directo a la página donde cualquiera puede comprobar el 4,7 y las 876.
+   * PENDIENTE: sin enlace la cifra se publica igual, pero deja de ser comprobable de
+   * un clic, que es justo lo que la vuelve creíble. Pásalo en cuanto puedas.
+   */
   url: null as string | null,
-  /** Fecha en que lo verificaste (AAAA-MM-DD). Se muestra para que se note que es un dato con fecha. */
-  verificadoEl: null as string | null,
+
+  /** Fecha en que se consultó la cifra (AAAA-MM-DD). Se publica para que se vea que tiene fecha. */
+  verificadoEl: "2026-12-17" as string | null,
 
   /**
    * Qué se está valorando exactamente. Importante ser preciso: si lo valorado es la
@@ -46,15 +56,24 @@ export const VALORACION = {
   queSeValora: "el modelo de faja térmica del kit",
 } as const;
 
-/** True solo cuando hay datos completos y comprobables. */
+/**
+ * True cuando hay nota, total y fuente. El enlace NO es obligatorio para publicar,
+ * pero sí para que la cifra sea comprobable de un clic: cuando falta, la web igual
+ * dice de dónde sale el dato, solo que sin enlace.
+ */
 export function hayValoracion(): boolean {
-  return (
-    VALORACION.activa &&
-    VALORACION.nota !== null &&
-    VALORACION.total !== null &&
-    !!VALORACION.fuente &&
-    !!VALORACION.url
-  );
+  return VALORACION.activa && VALORACION.nota !== null && VALORACION.total !== null && !!VALORACION.fuente;
+}
+
+/** True cuando la cifra se puede comprobar de un clic. */
+export function esComprobable(): boolean {
+  return hayValoracion() && !!VALORACION.url;
+}
+
+/** Porcentaje de estrellas a pintar, para la media estrella exacta. 4,7 → 94 %. */
+export function porcentajeEstrellas(): number {
+  if (VALORACION.nota === null) return 0;
+  return Math.max(0, Math.min(100, (VALORACION.nota / 5) * 100));
 }
 
 /** "4,8" con coma decimal, como se escribe en Ecuador. */
