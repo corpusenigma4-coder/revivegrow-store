@@ -1,13 +1,16 @@
 ---
 /**
- * Valoración del producto en la tienda del proveedor, CON la fuente a la vista.
+ * Valoración del producto en la tienda del proveedor.
+ *
+ * La fuente va NOMBRADA junto a la cifra («4,7 en AliExpress»), que es como la citan
+ * los sitios serios, en vez de un párrafo de descargo debajo. El detalle completo
+ * (fecha de consulta y a quién pertenecen las opiniones) queda a un clic, para quien
+ * quiera comprobarlo, sin ensuciar el bloque.
+ *
+ * Las estrellas se pintan con dos capas y un recorte por porcentaje, así un 4,7 se ve
+ * como cuatro estrellas y media exacta en vez de redondearse a cinco.
  *
  * Solo se dibuja cuando src/config/valoracion.ts tiene nota, total y fuente reales.
- * La atribución no es decorativa: es lo que separa citar de inventar. Si además hay
- * enlace, la cifra queda comprobable de un clic.
- *
- * Las estrellas se pintan con dos capas y un recorte por porcentaje, así un 4,7 se
- * ve como 4 estrellas y media exacta, no redondeado a 5.
  */
 import Icon from "./Icon.astro";
 import { VALORACION, hayValoracion, notaVisible, totalVisible, porcentajeEstrellas } from "../config/valoracion";
@@ -21,49 +24,57 @@ function fechaLegible(iso: string | null): string | null {
 
 const verificado = fechaLegible(VALORACION.verificadoEl);
 const pct = porcentajeEstrellas();
-/* Se arma aquí para que no quede un espacio suelto antes de la coma. */
-const cierreFrase = `${verificado ? `, consultadas el ${verificado}` : ""}. No son reseñas de nuestras clientas.`;
 ---
 {hayValoracion() && (
-  <div class="valoracion">
-    <div class="valoracion__cabeza">
-      <span class="estrellas" role="img" aria-label={`${notaVisible()} de 5 estrellas`}>
-        <span class="estrellas__vacias" aria-hidden="true">★★★★★</span>
-        <span class="estrellas__llenas" style={`width: ${pct}%`} aria-hidden="true">★★★★★</span>
-      </span>
-      <p class="valoracion__nota">
-        <strong>{notaVisible()}</strong><span class="suave"> de 5</span>
-      </p>
-      <p class="valoracion__total">{totalVisible()} valoraciones</p>
-    </div>
+  <div class="nota">
+    <span class="nota__estrellas" role="img" aria-label={`${notaVisible()} de 5 estrellas`}>
+      <span class="nota__vacias" aria-hidden="true">★★★★★</span>
+      <span class="nota__llenas" style={`width: ${pct}%`} aria-hidden="true">★★★★★</span>
+    </span>
 
-    <p class="valoracion__fuente">
-      <Icon name="documento" size={13} />
-      <span>
-        Valoraciones de {VALORACION.queSeValora} en{" "}
-        {VALORACION.url
-          ? <a href={VALORACION.url} target="_blank" rel="noopener nofollow">{VALORACION.fuente}</a>
-          : <strong>{VALORACION.fuente}</strong>}<>{cierreFrase}</>
-      </span>
-    </p>
+    <strong class="nota__valor">{notaVisible()}</strong>
+
+    <span class="nota__fuente">
+      en {VALORACION.url
+        ? <a href={VALORACION.url} target="_blank" rel="noopener nofollow">{VALORACION.fuente}</a>
+        : VALORACION.fuente}
+    </span>
+
+    <span class="nota__sep" aria-hidden="true">·</span>
+    <span class="nota__total">{totalVisible()} valoraciones</span>
+
+    <details class="nota__info">
+      <summary aria-label="Qué son estas valoraciones"><Icon name="info" size={14} /></summary>
+      <p>
+        Es la valoración de {VALORACION.queSeValora} en {VALORACION.fuente}
+        {verificado && <>, consultada el {verificado}</>}. Todavía no tenemos reseñas
+        propias: te las mostraremos aquí en cuanto nuestras primeras clientas las escriban.
+      </p>
+    </details>
   </div>
 )}
 
 <style>
-  .valoracion { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px 16px; }
-  .valoracion__cabeza { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+  .nota { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font-size: 14.5px; color: var(--suave); }
 
   /* Dos capas: las vacías de fondo y las llenas recortadas al porcentaje exacto. */
-  .estrellas { position: relative; display: inline-block; font-size: 19px; line-height: 1; letter-spacing: 2px; white-space: nowrap; }
-  .estrellas__vacias { color: var(--linea); }
-  .estrellas__llenas { position: absolute; inset: 0; overflow: hidden; color: var(--oro); }
+  .nota__estrellas { position: relative; display: inline-block; font-size: 17px; line-height: 1; letter-spacing: 1.5px; white-space: nowrap; }
+  .nota__vacias { color: var(--linea); }
+  .nota__llenas { position: absolute; inset: 0; overflow: hidden; color: var(--oro); }
 
-  .valoracion__nota { font-size: 15px; }
-  .valoracion__nota strong { font-size: 19px; }
-  .valoracion__total { font-size: 14px; color: var(--suave); }
-  .valoracion__total::before { content: "·"; margin-right: 8px; color: var(--linea); }
+  .nota__valor { font-size: 16px; color: var(--tinta); }
+  .nota__fuente a { font-weight: 600; }
+  .nota__sep { color: var(--linea); }
 
-  .valoracion__fuente { display: flex; gap: 7px; align-items: flex-start; margin-top: 9px; padding-top: 9px;
-    border-top: 1px solid var(--linea); font-size: 12.5px; line-height: 1.5; color: var(--suave); }
-  .valoracion__fuente :global(svg) { flex: none; margin-top: 3px; }
+  /* El detalle, a un clic: un icono discreto que no compite con el precio. */
+  .nota__info { position: relative; display: inline-flex; }
+  .nota__info summary { list-style: none; cursor: pointer; display: grid; place-items: center;
+    width: 22px; height: 22px; border-radius: 50%; color: var(--suave); }
+  .nota__info summary::-webkit-details-marker { display: none; }
+  .nota__info summary:hover { background: var(--arena); color: var(--tinta); }
+  .nota__info[open] summary { background: var(--arena); color: var(--tinta); }
+  .nota__info p { position: absolute; z-index: 20; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+    width: min(19rem, 76vw); background: var(--blanco); border: 1px solid var(--linea); border-radius: 12px;
+    box-shadow: var(--sombra); padding: 12px 14px; font-size: 13px; line-height: 1.5; color: var(--suave); }
+  @media (max-width: 520px) { .nota__info p { left: auto; right: 0; transform: none; } }
 </style>

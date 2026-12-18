@@ -1,0 +1,52 @@
+---
+/**
+ * Franja de garantías: una tira fina bajo la portada con los cuatro argumentos que
+ * cierran la venta. En móvil se desliza con el dedo en vez de apilarse, para no
+ * empujar el resto de la página hacia abajo.
+ */
+import Icon from "./Icon.astro";
+import { TIENDA } from "../config/tienda";
+import { costoEnvio } from "../lib/pedido";
+
+const envio = costoEnvio(null);
+const gratis = envio.estado === "definido" && envio.centavos === 0;
+
+const PUNTOS = [
+  { icono: "efectivo" as const, titulo: "Pago contra entrega", texto: "Pagas al recibir" },
+  { icono: "camion" as const, titulo: gratis ? "Envío gratis" : "Envío a todo el país", texto: `${TIENDA.envio.plazo}` },
+  { icono: "escudo" as const, titulo: `Garantía ${TIENDA.devoluciones.dias} días`, texto: "Cambio o devolución" },
+  { icono: "whatsapp" as const, titulo: "Atención real", texto: "Te responde una persona" },
+];
+---
+<section class="franja" aria-label="Garantías de compra">
+  <div class="contenedor">
+    <ul>
+      {PUNTOS.map((p) => (
+        <li>
+          <Icon name={p.icono} size={21} />
+          <span>
+            <strong>{p.titulo}</strong>
+            <span class="franja__texto">{p.texto}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .franja { background: var(--blanco); border-block: 1px solid var(--linea); padding-block: 16px; }
+  .franja ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 26px; }
+  .franja li { display: flex; align-items: center; gap: 11px; flex: none; }
+  .franja :global(svg) { color: var(--acento); flex: none; }
+  .franja strong { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+  .franja__texto { display: block; font-size: 12.5px; color: var(--suave); white-space: nowrap; }
+
+  @media (max-width: 899px) {
+    /* Se desliza en vez de apilarse: mantiene la portada corta en el móvil. */
+    .franja ul { overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--margen) * -1);
+      padding-inline: var(--margen); gap: 22px; }
+    .franja ul::-webkit-scrollbar { display: none; }
+  }
+  @media (min-width: 900px) { .franja ul { justify-content: space-between; gap: 18px; } }
+</style>

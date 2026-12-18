@@ -185,13 +185,26 @@ try {
   await t("toda calificación publicada dice de dónde sale", async () => {
     const { ctx, page } = await abrir();
     await page.goto(BASE + "/");
-    const bloque = page.locator(".valoracion");
+    const bloque = page.locator(".nota");
     if ((await bloque.count()) > 0) {
-      const texto = (await bloque.innerText()).toLowerCase();
-      assert.match(texto, /valoraciones de .* en /, "la calificación no declara su fuente");
-      assert.ok(texto.includes("no son reseñas de nuestras clientas"), "falta la aclaración de a quién pertenecen");
-      // El enlace es opcional, pero la fuente tiene que estar nombrada sí o sí.
-      assert.match(texto, /aliexpress|alibaba|temu|amazon|mercado libre|proveedor/i, "no se nombra la tienda de origen");
+      // La fuente tiene que estar NOMBRADA junto a la cifra, visible sin abrir nada.
+      const visible = (await bloque.first().innerText()).toLowerCase();
+      assert.match(visible, /\ben\s+(aliexpress|alibaba|temu|amazon|mercado libre)/i,
+        "la cifra no nombra la tienda de origen junto al número");
+      assert.match(visible, /\d+\s*valoraciones/, "no dice cuántas valoraciones respaldan la nota");
+
+      // Y el detalle completo tiene que estar disponible, aunque sea tras el icono.
+      // Va con textContent y no innerText porque el <details> arranca cerrado, y se
+      // normalizan los espacios porque el HTML conserva los saltos de línea del texto.
+      const crudo = (await bloque.locator(".nota__info p").textContent()) ?? "";
+      const detalle = crudo.replace(/\s+/g, " ").toLowerCase();
+      assert.ok(detalle.includes("no tenemos reseñas propias"),
+        "no aclara que la valoración no es de nuestras clientas");
+
+      // Y al abrirlo, se tiene que poder leer de verdad.
+      await bloque.locator(".nota__info summary").click();
+      await page.waitForTimeout(200);
+      assert.ok(await bloque.locator(".nota__info p").isVisible(), "el detalle no se abre");
     }
     await ctx.close();
   });
@@ -227,7 +240,7 @@ try {
     await page.goto(BASE + "/");
     const cuerpo = await page.locator("body").innerText();
     const hayResenas = (await page.locator("#resenas").count()) > 0;
-    const hayValoracion = (await page.locator(".valoracion").count()) > 0;
+    const hayValoracion = (await page.locator(".nota").count()) > 0;
     // Sin reseñas propias ni valoración atribuida, no puede aparecer ninguna nota.
     if (!hayResenas && !hayValoracion) {
       assert.ok(!cuerpo.includes("★"), "aparecen estrellas sin reseñas ni valoración atribuida");
