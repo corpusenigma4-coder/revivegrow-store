@@ -1,0 +1,74 @@
+---
+/**
+ * Urgencia con datos reales: stock disponible y cuenta atrás hasta el corte de despacho.
+ * Los números salen de src/config/urgencia.ts. Arranca oculto: solo se muestra en el
+ * navegador cuando el dato está vigente, así no hay afirmaciones sin fecha.
+ */
+import Icon from "./Icon.astro";
+interface Props { compacta?: boolean }
+const { compacta = false } = Astro.props;
+---
+<div class:list={["urgencia", { "urgencia--compacta": compacta }]} data-urgencia hidden>
+  <p class="urgencia__stock" data-stock hidden>
+    <Icon name="caja" size={18} />
+    <span>Quedan solo <strong data-stock-n></strong> kits disponibles</span>
+  </p>
+  <p class="urgencia__despacho" data-despacho hidden>
+    <Icon name="reloj" size={18} />
+    <span><span data-d-antes></span><strong data-d-valor></strong><span data-d-despues></span></span>
+  </p>
+</div>
+
+<style>
+  .urgencia { display: grid; gap: 8px; margin-top: 16px; }
+  .urgencia--compacta { margin-top: 0; }
+  .urgencia[hidden], .urgencia p[hidden] { display: none; }
+  .urgencia p { display: flex; gap: 9px; align-items: flex-start; padding: 10px 13px; border-radius: 12px; font-size: 14.5px; line-height: 1.45; }
+  .urgencia :global(svg) { flex: none; margin-top: 2px; }
+  .urgencia__stock { background: #fdf0f1; border: 1px solid #f3d3d6; color: var(--acento-hondo); }
+  .urgencia__despacho { background: var(--acento-tenue); border: 1px solid #efd9dc; color: var(--acento-hondo); }
+</style>
+
+<script>
+  import { URGENCIA } from "../config/urgencia";
+  import { estadoDespacho, formatoRestante, stockVigente } from "../lib/urgencia";
+
+  const bloques = document.querySelectorAll<HTMLElement>("[data-urgencia]");
+
+  function pintar() {
+    const ahora = new Date();
+    const stock = stockVigente(URGENCIA.stock, ahora);
+    const despacho = URGENCIA.despacho.activo ? estadoDespacho(ahora, URGENCIA.despacho) : null;
+
+    bloques.forEach((b) => {
+      const s = b.querySelector<HTMLElement>("[data-stock]");
+      const d = b.querySelector<HTMLElement>("[data-despacho]");
+      if (s) {
+        s.hidden = !stock.mostrar;
+        const n = s.querySelector("[data-stock-n]");
+        if (n && stock.mostrar) n.textContent = String(stock.disponible);
+      }
+      if (d) {
+        d.hidden = !despacho;
+        const antes = d.querySelector("[data-d-antes]");
+        const valor = d.querySelector("[data-d-valor]");
+        const despues = d.querySelector("[data-d-despues]");
+        if (despacho && antes && valor && despues) {
+          if (despacho.tipo === "hoy") {
+            antes.textContent = "Pide en los próximos ";
+            valor.textContent = formatoRestante(despacho.segundos);
+            despues.textContent = " y lo despachamos hoy mismo.";
+          } else {
+            antes.textContent = "Los pedidos de ahora se despachan ";
+            valor.textContent = despacho.cuando;
+            despues.textContent = ".";
+          }
+        }
+      }
+      b.hidden = !(stock.mostrar || despacho);
+    });
+  }
+
+  pintar();
+  setInterval(pintar, 1000);
+</script>
