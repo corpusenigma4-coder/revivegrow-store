@@ -21,6 +21,8 @@ function fechaLegible(iso: string | null): string | null {
 
 const verificado = fechaLegible(VALORACION.verificadoEl);
 const pct = porcentajeEstrellas();
+/* Se arma aquí para que no quede un espacio suelto antes de la coma. */
+const cierreFrase = `${verificado ? `, consultadas el ${verificado}` : ""}. No son reseñas de nuestras clientas.`;
 ---
 {hayValoracion() && (
   <div class="valoracion">
@@ -41,8 +43,7 @@ const pct = porcentajeEstrellas();
         Valoraciones de {VALORACION.queSeValora} en{" "}
         {VALORACION.url
           ? <a href={VALORACION.url} target="_blank" rel="noopener nofollow">{VALORACION.fuente}</a>
-          : <strong>{VALORACION.fuente}</strong>}
-        {verificado && <>, consultadas el {verificado}</>}. No son reseñas de nuestras clientas.
+          : <strong>{VALORACION.fuente}</strong>}<>{cierreFrase}</>
       </span>
     </p>
   </div>
