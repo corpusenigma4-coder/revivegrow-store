@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Galeria from "../components/Galeria.astro";
+import Franja from "../components/Franja.astro";
 import AntesDespues from "../components/AntesDespues.astro";
 import PiezaPorPieza from "../components/PiezaPorPieza.astro";
 import Demostracion from "../components/Demostracion.astro";
@@ -38,7 +39,18 @@ const resumen = resumenResenas();
 const fotoEstuche = imagenCuadrada("producto-4");
 const fotoCierre = imagenCuadrada("cierre");
 
-const jsonLd = tienePrecio()
+/* Las preguntas frecuentes, para que Google pueda mostrarlas desplegadas en el buscador. */
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.p,
+    acceptedAnswer: { "@type": "Answer", text: f.r.replace(/<[^>]+>/g, "") },
+  })),
+};
+
+const productoLd = tienePrecio()
   ? [{
       "@context": "https://schema.org",
       "@type": "Product",
@@ -53,11 +65,15 @@ const jsonLd = tienePrecio()
         availability: "https://schema.org/InStock",
         url: TIENDA.url,
       },
+      /* El aggregateRating solo aparece con reseñas PROPIAS. Usar aquí la valoración
+         de un tercero expone a una penalización manual de Google. */
       ...(resumen
         ? { aggregateRating: { "@type": "AggregateRating", ratingValue: resumen.promedio.toFixed(1), reviewCount: resumen.total } }
         : {}),
     }]
   : [];
+
+const jsonLd = [...productoLd, faqLd];
 ---
 <Base
   titulo={`${PRODUCTO.nombre} | Pago contra entrega en Ecuador`}
@@ -123,6 +139,9 @@ const jsonLd = tienePrecio()
       </div>
     </div>
   </section>
+
+  <!-- Franja de garantías -->
+  <Franja />
 
   <!-- 2 · Beneficios -->
   <section class="seccion seccion--blanca" aria-labelledby="beneficios-titulo">
