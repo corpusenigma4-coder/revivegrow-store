@@ -235,6 +235,21 @@ try {
     await ctx.close();
   });
 
+  await t("clientas: solo nombres, sin frases, estrellas ni compra verificada", async () => {
+    const { ctx, page } = await abrir();
+    await page.goto(BASE + "/");
+    const seccion = page.locator("#clientas");
+    assert.equal(await seccion.count(), 1, "falta la sección de clientas");
+    const texto = (await seccion.textContent()) ?? "";
+    assert.ok(!texto.includes("★"), "la sección de clientas muestra estrellas");
+    assert.ok(!/verificada/i.test(texto), "la sección de clientas dice compra verificada");
+    assert.ok(!/["“”]/.test(texto), "la sección de clientas contiene frases entre comillas");
+    // Por privacidad, por defecto solo nombre e inicial del apellido: «María Z.»
+    assert.match(texto, /María Z\./, "no aparece el formato nombre + inicial");
+    assert.ok(!texto.includes("Zambrano"), "se publica el apellido completo sin haberlo activado");
+    await ctx.close();
+  });
+
   await t("sin reseñas reales no se inventan estrellas en ninguna parte", async () => {
     const { ctx, page } = await abrir();
     await page.goto(BASE + "/");

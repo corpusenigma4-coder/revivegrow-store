@@ -1,0 +1,52 @@
+---
+/**
+ * «Algunas de nuestras clientas»: solo nombres, como prueba de que hay personas reales
+ * detrás de la tienda. No atribuye opiniones, estrellas ni compras verificadas a nadie.
+ * Se muestran las primeras y el resto queda tras «Ver todas» para no alargar la página.
+ */
+import { CLIENTAS, nombreVisible } from "../data/clientas";
+
+const VISIBLES = 14;
+const nombres = CLIENTAS.map(nombreVisible);
+const primeras = nombres.slice(0, VISIBLES);
+const resto = nombres.slice(VISIBLES);
+---
+{nombres.length > 0 && (
+  <section class="seccion seccion--blanca" id="clientas" aria-labelledby="clientas-titulo">
+    <div class="contenedor angosto">
+      <div class="seccion__cabeza centrado">
+        <span class="etiqueta">Detrás de la tienda</span>
+        <h2 id="clientas-titulo">Algunas de nuestras clientas</h2>
+        <p>Mujeres de todo el Ecuador que ya confiaron en ReviveGrow.</p>
+      </div>
+
+      <ul class="nombres" data-aparecer>
+        {primeras.map((n) => <li>{n}</li>)}
+      </ul>
+
+      {resto.length > 0 && (
+        <details class="mas">
+          <summary><span class="mas__abrir">Ver todas</span><span class="mas__cerrar">Ver menos</span></summary>
+          <ul class="nombres nombres--resto">
+            {resto.map((n) => <li>{n}</li>)}
+          </ul>
+        </details>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+  .nombres { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+  .nombres li { background: var(--crema); border: 1px solid var(--linea); border-radius: 999px; padding: 7px 15px; font-size: 14.5px; color: var(--tinta); }
+  .nombres--resto { margin-top: 9px; }
+
+  .mas { margin-top: 14px; text-align: center; }
+  .mas summary { list-style: none; cursor: pointer; display: inline-block; padding: 9px 20px; border-radius: 999px;
+    border: 1px solid var(--linea); font-size: 14px; font-weight: 600; color: var(--acento); }
+  .mas summary::-webkit-details-marker { display: none; }
+  .mas summary:hover { background: var(--acento-tenue); }
+  .mas__cerrar { display: none; }
+  .mas[open] .mas__abrir { display: none; }
+  .mas[open] .mas__cerrar { display: inline; }
+</style>
