@@ -250,6 +250,36 @@ try {
     await ctx.close();
   });
 
+  await t("urgencia: cuenta atrás hasta el corte y stock vigente, sin visitantes inventados", async () => {
+    const { ctx, page } = await abrir();
+    // Viernes 18/12/2026, 14:00 en Ecuador: falta 1 h para el corte de las 15:00.
+    await page.clock.setFixedTime(new Date("2026-12-18T19:00:00Z"));
+    await page.goto(BASE + "/");
+    await page.waitForTimeout(400);
+    const despacho = page.locator("[data-despacho]").first();
+    assert.ok(await despacho.isVisible(), "no aparece la cuenta atrás de despacho");
+    const t1 = (await despacho.innerText()).replace(/\s+/g, " ");
+    assert.match(t1, /1 h 00 min/, "la cuenta atrás no calcula el tiempo al corte");
+    assert.match(t1, /despachamos hoy/);
+    const stock = page.locator("[data-stock]").first();
+    assert.ok(await stock.isVisible(), "no aparece el stock vigente");
+    assert.match(await stock.innerText(), /Quedan solo 9 kits/);
+    const cuerpo = (await page.locator("body").innerText()).toLowerCase();
+    for (const falso of ["visitantes", "personas viendo", "viendo ahora", "ahora mismo"]) {
+      assert.ok(!cuerpo.includes(falso), `aparece "${falso}", un dato que no se puede respaldar`);
+    }
+    await ctx.close();
+  });
+
+  await t("urgencia: un stock sin actualizar se oculta solo", async () => {
+    const { ctx, page } = await abrir();
+    await page.clock.setFixedTime(new Date("2027-03-01T15:00:00Z"));
+    await page.goto(BASE + "/");
+    await page.waitForTimeout(400);
+    assert.ok(!(await page.locator("[data-stock]").first().isVisible()), "el stock viejo sigue publicado");
+    await ctx.close();
+  });
+
   await t("sin reseñas reales no se inventan estrellas en ninguna parte", async () => {
     const { ctx, page } = await abrir();
     await page.goto(BASE + "/");

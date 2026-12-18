@@ -8,6 +8,8 @@ import { existsSync } from "node:fs";
 import { PRODUCTO, tienePrecio } from "../src/config/producto.ts";
 import { HUECOS } from "../src/config/huecos.ts";
 import { hayValoracion } from "../src/config/valoracion.ts";
+import { URGENCIA } from "../src/config/urgencia.ts";
+import { stockVigente } from "../src/lib/urgencia.ts";
 import { RESENAS } from "../src/data/resenas.ts";
 
 /* ----------------------------------------------------------- imágenes */
@@ -37,6 +39,11 @@ const revisar: [boolean, string][] = [
   [RESENAS.length > 0, "Primeras reseñas reales de clientas (src/data/resenas.ts) — pídelas por WhatsApp tras cada entrega"],
   [!!TIENDA.metaPixelId, "Píxel de Meta, si vas a hacer publicidad (TIENDA.metaPixelId) — opcional"],
 ];
+
+revisar.push([
+  URGENCIA.stock.disponible === null || stockVigente(URGENCIA.stock).reciente,
+  `El stock publicado (${URGENCIA.stock.disponible} kits, al ${URGENCIA.stock.actualizadoEl}) ya venció y la web lo oculta: actualiza URGENCIA.stock.disponible y actualizadoEl`,
+]);
 
 const faltan = revisar.filter(([ok]) => !ok);
 
