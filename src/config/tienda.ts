@@ -37,7 +37,8 @@ export const TIENDA = {
    * Mientras sea `null`, el formulario avisa que los pedidos aún no se reciben.
    */
   whatsapp: {
-    numero: "593960702682" as string | null,
+    // Sin número, el formulario queda cerrado y no se publica ningún WhatsApp.
+    numero: null as string | null,
     /** Cómo se muestra en la web. Si es null se calcula desde `numero`. */
     visible: null as string | null,
     /** Horario de atención que se muestra junto al botón. */

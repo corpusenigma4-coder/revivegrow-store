@@ -217,7 +217,7 @@ try {
       sessionStorage.setItem("rg-pedido-v1", JSON.stringify({
         numero: "RG-261217-ABCDE",
         mensaje: "Hola REVIVEGROW, soy María",
-        enlace: "https://wa.me/593960702682?text=hola",
+        enlace: "https://wa.me/593900000000?text=hola",
         total: "$59,80",
         creadoEl: Date.now(),
         nombre: "María",
