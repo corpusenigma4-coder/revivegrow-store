@@ -289,11 +289,11 @@ export const PAGINAS_LEGALES: PaginaLegal[] = [
         bloques: [
           {
             tipo: "p",
-            html: "Esta web es un sitio estático: <strong>no guarda tus datos en ninguna base de datos</strong>. Cuando pulsas «Pedir por WhatsApp», tus datos viajan dentro del mensaje que tú envías a nuestro WhatsApp, y quedan en ese chat.",
+            html: "Esta web es un sitio estático y no tiene base de datos propia. Cuando pulsas «Pedir por WhatsApp», tu pedido (nombre, celular, dirección y detalle) se envía a dos lugares: al mensaje que tú mandas a nuestro WhatsApp y, como respaldo, a nuestro correo mediante el servicio de formularios FormSubmit (formsubmit.co). Así no perdemos tu pedido si falla un teléfono.",
           },
           {
             tipo: "p",
-            html: "Eso significa que el mensaje pasa por WhatsApp (Meta Platforms), con sus propias condiciones y servidores fuera de Ecuador. Compartimos con el servicio de mensajería (courier) únicamente lo indispensable para entregarte el pedido: nombre, celular y dirección.",
+            html: "Eso significa que tu pedido pasa por WhatsApp (Meta Platforms) y por FormSubmit, cada uno con sus propias condiciones y servidores fuera de Ecuador. Compartimos con el servicio de mensajería (courier) únicamente lo indispensable para entregarte el pedido: nombre, celular y dirección.",
           },
         ],
       },
@@ -316,7 +316,7 @@ export const PAGINAS_LEGALES: PaginaLegal[] = [
         bloques: [
           {
             tipo: "p",
-            html: "El historial del pedido permanece en el chat de WhatsApp mientras sea necesario para la garantía y para cumplir la ley. Puedes pedirnos que borremos la conversación cuando ya no haya un pedido abierto.",
+            html: "El historial del pedido permanece en el chat de WhatsApp y en nuestro correo mientras sea necesario para la garantía y para cumplir la ley. Puedes pedirnos que borremos la conversación y el correo cuando ya no haya un pedido abierto.",
           },
         ],
       },

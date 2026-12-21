@@ -126,3 +126,12 @@ Esa versión no se perdió: sigue en el historial de git y en sus ramas. Para ve
 ```bash
 git checkout 65e6442     # último commit de la tienda del Reino Unido
 ```
+
+## Respaldo de pedidos por correo
+
+Cada pedido, además de ir por WhatsApp, se envía a `TIENDA.respaldo.correo` mediante
+FormSubmit, para que perder el teléfono no signifique perder los pedidos.
+
+**Hay que activarlo una vez:** la primera vez FormSubmit manda un correo con un botón
+*Activate*. Hasta pulsarlo no llegan pedidos. Haz un pedido de prueba y confírmalo antes
+de abrir anuncios. Las pruebas automáticas nunca mandan correos reales.

@@ -45,13 +45,19 @@ try {
     const ctx = await navegador.newContext({ ...opciones, locale: "es-EC" });
     // Nunca salimos a Meta de verdad desde las pruebas.
     await ctx.route(/facebook\.(net|com)/, (r) => r.abort());
+    // Tampoco mandamos correos reales: guardamos lo que se habría enviado al respaldo.
+    const respaldos = [];
+    await ctx.route(/formsubmit\.co/, async (r) => {
+      respaldos.push(r.request().postData() ?? "");
+      await r.fulfill({ status: 200, contentType: "application/json", body: '{"success":"true"}' });
+    });
     const page = await ctx.newPage();
     const errores = [];
     page.on("pageerror", (e) => errores.push(e.message));
     page.on("console", (m) => {
       if (m.type() === "error" && !/ERR_FAILED|net::/.test(m.text())) errores.push(m.text());
     });
-    return { ctx, page, errores };
+    return { ctx, page, errores, respaldos };
   };
 
   const recorrer = async (page) => {
@@ -277,6 +283,32 @@ try {
     await page.goto(BASE + "/");
     await page.waitForTimeout(400);
     assert.ok(!(await page.locator("[data-stock]").first().isVisible()), "el stock viejo sigue publicado");
+    await ctx.close();
+  });
+
+  await t("pedido: cada pedido se respalda por correo con todos los datos de despacho", async () => {
+    const { ctx, page, respaldos } = await abrir();
+    await page.goto(BASE + "/#pedido");
+    await page.locator("[data-enviar]").evaluate((b) => b.removeAttribute("disabled"));
+    await page.locator('[name="nombre"]').fill("Juan Pérez");
+    await page.locator('[name="celular"]').fill("0991234567");
+    await page.locator('[name="provincia"]').selectOption("Pichincha");
+    await page.locator('[name="ciudad"]').fill("Quito");
+    await page.locator('[name="direccion"]').fill("Av. Amazonas N34-120 y Juan Pablo Sanz");
+    await page.locator('[name="referencia"]').fill("Edificio blanco junto a la farmacia");
+    await page.locator('[name="acepta"]').check();
+    await page.evaluate(() => { window.open = () => null; });
+    await page.locator("[data-enviar]").click();
+    await page.waitForTimeout(800);
+    assert.equal(respaldos.length, 1, "el pedido no se envió al respaldo por correo");
+    const datos = JSON.parse(respaldos[0]);
+    assert.match(datos["Pedido"], /^RG-\d{6}-[A-Z2-9]{5}$/);
+    assert.equal(datos["Nombre"], "Juan Pérez");
+    assert.equal(datos["Celular"], "099 123 4567");
+    assert.equal(datos["Provincia"], "Pichincha");
+    assert.equal(datos["Escribirle por WhatsApp"], "https://wa.me/593991234567");
+    assert.ok(datos["Direccion"].includes("Amazonas"));
+    assert.match(datos["Total a cobrar al recibir"], /\$/);
     await ctx.close();
   });
 

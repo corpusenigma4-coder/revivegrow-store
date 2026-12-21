@@ -84,6 +84,16 @@ export const TIENDA = {
   /** Píxel de Meta. Carga solo después de que el visitante acepte las cookies. */
   metaPixelId: null as string | null,
 
+  /**
+   * RESPALDO POR CORREO. Cada pedido, además de ir por WhatsApp, llega a este correo, para
+   * que perder el teléfono no signifique perder los pedidos. Ver src/scripts/respaldo.ts.
+   * Hay que activarlo una vez desde el correo que envía FormSubmit.
+   */
+  respaldo: {
+    activo: true,
+    correo: "corpusenigma4@gmail.com",
+  },
+
   /** Máximo de unidades por pedido. */
   cantidadMaxima: 6,
 } as const;

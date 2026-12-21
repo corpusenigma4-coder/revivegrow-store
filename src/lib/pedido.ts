@@ -272,6 +272,31 @@ export function entregaEstimada(fecha: Date): string {
   return textoRangoEntrega(rangoEntrega(fecha));
 }
 
+/**
+ * El pedido tal como llega al correo de respaldo: todo lo necesario para despachar, un
+ * enlace para escribirle a la clienta con un toque y el mensaje completo de WhatsApp.
+ */
+export function cargaRespaldo({ numero, fecha, datos, paquete }: ResumenPedido): Record<string, string> {
+  const t = totalPedido(paquete, datos.provincia);
+  return {
+    "Pedido": numero,
+    "Fecha": fechaEcuador(fecha),
+    "Nombre": datos.nombre,
+    "Celular": celularVisible(datos.celular),
+    "Escribirle por WhatsApp": `https://wa.me/593${datos.celular.slice(1)}`,
+    "Provincia": datos.provincia,
+    "Ciudad": datos.ciudad,
+    "Direccion": datos.direccion,
+    "Referencia": datos.referencia,
+    "Cantidad": paquete.nombre,
+    "Precio": formatoUSD(paquete.precioCentavos),
+    "Envio": textoEnvio(t.envio),
+    "Total a cobrar al recibir": textoTotal(t),
+    "Entrega estimada": textoRangoEntrega(rangoEntrega(fecha)),
+    "Mensaje": mensajePedido({ numero, fecha, datos, paquete }),
+  };
+}
+
 /** Enlace de WhatsApp con el pedido ya escrito. null si todavía no hay número configurado. */
 export function enlaceWhatsapp(mensaje: string, numero: string | null = whatsappNumero()): string | null {
   if (!numero) return null;
