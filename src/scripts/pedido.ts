@@ -8,10 +8,11 @@
 import { paquetes } from "../config/producto";
 import {
   validarPedido, paquetePorId, totalPedido, textoEnvio, textoTotal, formatoUSD,
-  numeroPedido, mensajePedido, enlaceWhatsapp, entregaEstimada, type Campo,
+  numeroPedido, mensajePedido, enlaceWhatsapp, entregaEstimada, cargaRespaldo, type Campo,
 } from "../lib/pedido";
 import { ruta } from "../lib/ruta";
 import { medir } from "./seguimiento";
+import { respaldarPedido } from "./respaldo";
 
 /** Clave donde viaja el pedido hasta la página de confirmación. */
 export const CLAVE_PEDIDO = "rg-pedido-v1";
@@ -157,6 +158,10 @@ export function iniciarFormularioPedido() {
       cantidad: r.paquete.nombre,
     });
     medir("Lead", { numero_pedido: numero });
+
+    // Respaldo por correo: el pedido queda guardado aunque el WhatsApp falle, se pierda
+    // el teléfono o la clienta cierre WhatsApp sin enviar el mensaje.
+    respaldarPedido(cargaRespaldo({ numero, fecha: ahora, datos: r.datos, paquete: r.paquete }));
 
     if (!enlace) {
       if (fallo) {

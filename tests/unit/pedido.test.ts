@@ -8,7 +8,7 @@ import {
   formatoUSD, normalizarCelular, celularVisible, limpiarTexto,
   costoEnvio, totalPedido, textoEnvio, textoTotal,
   numeroPedido, validarPedido, mensajePedido, enlaceWhatsapp,
-  rangoEntrega, textoRangoEntrega, ahorroPaquete, type Paquete,
+  rangoEntrega, textoRangoEntrega, ahorroPaquete, cargaRespaldo, type Paquete,
 } from "../../src/lib/pedido.ts";
 import { PROVINCIAS } from "../../src/lib/provincias.ts";
 
@@ -219,4 +219,23 @@ test("enlaceWhatsapp no se rompe con tildes ni saltos de línea", () => {
   const url = enlaceWhatsapp("Pedido\nDirección: Av. Amazonas", "593991234567");
   assert.ok(url?.includes("%0A"));
   assert.ok(url?.includes("Direcci%C3%B3n"));
+});
+
+/* ------------------------------------------------------- respaldo por correo */
+
+test("cargaRespaldo trae todo lo necesario para despachar y un enlace para escribirle", () => {
+  const r = validarPedido(VALIDO, PAQUETES);
+  assert.ok(r.paquete);
+  const carga = cargaRespaldo({ numero: "RG-261217-ABCDE", fecha: new Date("2026-12-17T15:00:00Z"), datos: r.datos, paquete: r.paquete });
+  assert.equal(carga["Pedido"], "RG-261217-ABCDE");
+  assert.equal(carga["Nombre"], "Juan Pérez");
+  assert.equal(carga["Celular"], "099 123 4567");
+  assert.equal(carga["Escribirle por WhatsApp"], "https://wa.me/593991234567");
+  assert.equal(carga["Provincia"], "Pichincha");
+  assert.ok(carga["Direccion"].includes("Amazonas"));
+  assert.ok(carga["Mensaje"].includes("RG-261217-ABCDE"));
+  for (const [clave, valor] of Object.entries(carga)) {
+    assert.equal(typeof valor, "string", `${clave} no es texto`);
+    assert.ok(valor.length > 0, `${clave} viene vacío`);
+  }
 });
