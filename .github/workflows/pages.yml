@@ -1,6 +1,9 @@
-# Publica la landing (vista previa) en GitHub Pages en cada cambio de main, para tenerla siempre
-# lista para ver. GitHub solo permite desplegar Pages desde main (regla del entorno github-pages).
-# También se puede lanzar a mano desde la pestaña Actions.
+# Publica la tienda en GitHub Pages en cada cambio de main. GitHub solo permite desplegar
+# Pages desde main (regla del entorno github-pages). También se puede lanzar a mano.
+#
+#   revivegrow.store/      → la tienda de Ecuador (contra entrega + WhatsApp)
+#   revivegrow.store/uk/   → la tienda del Reino Unido, recuperada del commit 65e6442
+#                            (etiqueta tienda-uk-final): Christmas Wellness Gift Set, £, PayPal.
 name: Publicar landing en GitHub Pages
 on:
   push:
@@ -31,6 +34,38 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      # ── Tienda del Reino Unido en /uk/ ──────────────────────────────────────────
+      # Los tres pasos llevan continue-on-error: si algo de la tienda vieja falla, la
+      # tienda de Ecuador se publica igual. La de Ecuador nunca depende de esta.
+      - name: Traer la tienda del Reino Unido (commit 65e6442)
+        id: uk_checkout
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: 65e644282ce229f3647c52a4b829d06f2f26d24c
+          path: tienda-uk
+      - name: Compilar la tienda del Reino Unido bajo /uk/
+        id: uk_build
+        if: steps.uk_checkout.outcome == 'success'
+        continue-on-error: true
+        working-directory: tienda-uk
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/uk
+        run: |
+          npm ci
+          # Fuera de Google: dos tiendas distintas en el mismo dominio competirían entre sí.
+          sed -i 's|content={noindex ? "noindex, follow" : "index, follow"}|content="noindex, nofollow"|' src/layouts/Base.astro
+          grep -q 'content="noindex, nofollow"' src/layouts/Base.astro
+          npm run build
+      - name: Publicar la tienda del Reino Unido en dist/uk
+        if: steps.uk_build.outcome == 'success'
+        run: |
+          mkdir -p dist/uk
+          cp -a tienda-uk/dist/. dist/uk/
+          test -f dist/uk/index.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -44,4 +79,4 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
       - name: Dirección publicada
-        run: echo "Landing publicada en ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Tienda publicada en ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
